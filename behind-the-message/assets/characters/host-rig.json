@@ -1,0 +1,47 @@
+{
+  "version": "2.0",
+  "style": "editorial-flat-vector",
+  "zOrder": ["arm-left", "arm-right", "body", "head"],
+  "body": {
+    "file": "host-body.png",
+    "width": 320,
+    "height": 700,
+    "neckAnchor": [160, 30],
+    "shoulderLeft": [88, 106],
+    "shoulderRight": [232, 106]
+  },
+  "head": {
+    "file": "host-head.png",
+    "width": 260,
+    "height": 280,
+    "pivot": [130, 246],
+    "faceFeatures": {
+      "leftEye": [99, 156],
+      "rightEye": [161, 156],
+      "leftBrow": [99, 128],
+      "rightBrow": [161, 125],
+      "nose": [129, 173],
+      "mouth": [130, 212]
+    },
+    "palette": {
+      "eye": "#0F172A",
+      "brow": "#1E293B",
+      "noseShadow": "#C87D4B",
+      "mouthInterior": "#9F3A38",
+      "tongue": "#E07A70",
+      "teeth": "#FFFFFF"
+    }
+  },
+  "armLeft": {
+    "file": "host-arm-left.png",
+    "width": 140,
+    "height": 320,
+    "pivot": [70, 48]
+  },
+  "armRight": {
+    "file": "host-arm-right.png",
+    "width": 140,
+    "height": 320,
+    "pivot": [70, 48]
+  }
+}

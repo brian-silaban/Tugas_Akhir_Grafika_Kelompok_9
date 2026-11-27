@@ -1,0 +1,391 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-38 0 560 960" width="560" height="960">
+  <!-- Editorial Flat-Vector 2D Character: Host ("Behind the Message") -->
+
+  <!-- 1. Back Hair Silhouette -->
+  <g id="back-hair">
+    <path d="M 205,196
+             C 192,140 212,72 284,64
+             C 356,56 382,118 369,194
+             C 363,216 350,228 336,232
+             L 234,232
+             C 218,226 210,214 205,196 Z"
+          fill="#1E293B"/>
+  </g>
+
+  <!-- 2. Legs & Sneakers -->
+  <g id="legs">
+    <!-- Left Leg (viewer-left, relaxed slight step outward) -->
+    <path d="M 216,566
+             L 292,566
+             L 285,680
+             L 262,866
+             C 250,870 226,870 216,864
+             L 214,704
+             Z"
+          fill="#1E293B"/>
+    <!-- Left leg inner shadow -->
+    <path d="M 268,566
+             L 292,566
+             L 285,680
+             L 262,866
+             L 249,867
+             L 266,682
+             Z"
+          fill="#0F172A"/>
+    <!-- Left trouser cuff -->
+    <path d="M 213,854 Q 239,862 264,854 L 263,868 Q 238,874 214,867 Z" fill="#0F172A"/>
+
+    <!-- Right Leg (viewer-right, planted weight) -->
+    <path d="M 284,566
+             L 358,566
+             L 360,702
+             L 354,868
+             C 340,873 318,873 308,868
+             L 304,698
+             L 284,616
+             Z"
+          fill="#1E293B"/>
+    <!-- Right leg subtle crease & inner shadow -->
+    <path d="M 284,566
+             L 308,566
+             L 318,696
+             L 322,870
+             L 308,868
+             L 304,698
+             L 284,616
+             Z"
+          fill="#0F172A"/>
+    <!-- Subtle knee fold hints -->
+    <path d="M 225,716 Q 244,721 258,714" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 318,718 Q 336,723 350,717" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <!-- Right trouser cuff -->
+    <path d="M 306,856 Q 331,863 356,856 L 355,870 Q 331,876 307,870 Z" fill="#0F172A"/>
+
+    <!-- Left Sneaker (viewer-left, angled slightly outward) -->
+    <g id="shoe-left">
+      <!-- Tongue & ankle collar -->
+      <path d="M 215,863 C 228,854 252,854 261,865 L 256,884 L 214,884 Z" fill="#1D4ED8"/>
+      <!-- Cyan heel tab -->
+      <path d="M 255,861 L 264,861 L 262,874 L 255,874 Z" fill="#38BDF8"/>
+      <!-- Main sneaker upper -->
+      <path d="M 262,866
+               C 267,878 268,892 266,902
+               L 170,903
+               C 162,894 166,884 182,879
+               L 214,866
+               C 228,874 247,874 262,866 Z"
+            fill="#2563EB"/>
+      <!-- Upper quarter shadow -->
+      <path d="M 244,872 L 262,866 C 267,878 268,892 266,902 L 236,902 Z" fill="#1D4ED8"/>
+      <!-- White laces -->
+      <rect x="204" y="872" width="15" height="4.2" rx="2.1" transform="rotate(-18 211 874)" fill="#F8FAFC"/>
+      <rect x="189" y="881" width="15" height="4.2" rx="2.1" transform="rotate(-18 196 883)" fill="#F8FAFC"/>
+      <!-- Crisp white midsole -->
+      <path d="M 166,900 L 268,900 C 270,910 266,916 254,916 L 176,916 C 166,916 163,908 166,900 Z" fill="#F8FAFC"/>
+      <!-- Bottom outsole trim -->
+      <path d="M 169,911 L 265,911 C 264,915 260,917 253,917 L 177,917 C 171,917 169,914 169,911 Z" fill="#CBD5E1"/>
+    </g>
+
+    <!-- Right Sneaker (viewer-right, front-3/4 planted) -->
+    <g id="shoe-right">
+      <!-- Tongue -->
+      <path d="M 310,864 C 322,854 344,854 353,864 L 352,882 L 310,882 Z" fill="#1D4ED8"/>
+      <!-- Main sneaker upper -->
+      <path d="M 308,867
+               C 322,875 342,875 355,867
+               L 372,887
+               C 379,895 378,904 374,907
+               L 304,907
+               C 300,896 302,880 308,867 Z"
+            fill="#2563EB"/>
+      <!-- Side accent shadow -->
+      <path d="M 308,867 L 325,874 L 324,907 L 304,907 C 300,896 302,880 308,867 Z" fill="#1D4ED8"/>
+      <!-- Cyan top eyelet dot -->
+      <circle cx="332" cy="864" r="3.5" fill="#38BDF8"/>
+      <!-- White laces -->
+      <rect x="321" y="875" width="22" height="4.5" rx="2.2" fill="#F8FAFC"/>
+      <rect x="323" y="884" width="22" height="4.5" rx="2.2" fill="#F8FAFC"/>
+      <!-- Crisp white midsole -->
+      <path d="M 302,903 L 377,903 C 380,912 376,918 366,918 L 312,918 C 303,918 300,911 302,903 Z" fill="#F8FAFC"/>
+      <!-- Bottom outsole trim -->
+      <path d="M 305,913 L 375,913 C 374,917 370,919 364,919 L 314,919 C 308,919 306,916 305,913 Z" fill="#CBD5E1"/>
+    </g>
+  </g>
+
+  <!-- 3. Left Arm (viewer-right, relaxed arm with hand tucked into pocket) -->
+  <g id="arm-left-back">
+    <!-- Upper sleeve & bent forearm -->
+    <path d="M 358,322
+             C 388,332 406,374 410,424
+             C 412,446 406,466 392,482
+             L 366,512
+             L 340,492
+             L 363,450
+             C 365,422 356,384 344,354
+             Z"
+          fill="#2563EB"/>
+    <!-- Inner sleeve shadow -->
+    <path d="M 354,350
+             C 366,382 372,418 369,448
+             L 346,496
+             L 340,492
+             L 363,450
+             C 365,422 356,384 344,354
+             Z"
+          fill="#1D4ED8"/>
+    <!-- Elbow crease -->
+    <path d="M 378,434 Q 391,440 398,432" fill="none" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Ribbed cuff -->
+    <path d="M 339,486 L 370,509 L 361,521 L 330,498 Z" fill="#1D4ED8"/>
+    <!-- Hand tucked naturally into hoodie pocket -->
+    <path d="M 333,502
+             L 357,518
+             L 347,534
+             C 339,538 327,533 324,524
+             L 325,510
+             Z"
+          fill="#F2B482"/>
+    <path d="M 333,502 C 330,508 328,516 330,524 L 324,524 L 325,510 Z" fill="#D9915E"/>
+  </g>
+
+  <!-- 4. Torso (Open Royal-Blue Hoodie + White T-Shirt) -->
+  <g id="torso">
+    <!-- White T-Shirt Base -->
+    <path d="M 244,300
+             L 328,300
+             L 340,564
+             L 232,564
+             Z"
+          fill="#F8FAFC"/>
+    <!-- Subtle shirt shadow on left & neck fold -->
+    <path d="M 244,300 L 266,300 L 260,564 L 232,564 Z" fill="#E2E8F0"/>
+    <!-- Shirt neck shadow -->
+    <path d="M 258,300 Q 286,334 314,300 L 314,308 Q 286,340 258,308 Z" fill="#CBD5E1"/>
+
+    <!-- Back Hood Interior Behind Neck -->
+    <path d="M 226,302
+             C 238,274 260,264 286,264
+             C 312,264 334,274 346,302
+             L 326,316
+             L 246,316
+             Z"
+          fill="#1E40AF"/>
+
+    <!-- Left Hoodie Panel (viewer-left) -->
+    <path d="M 246,300
+             C 226,304 202,312 192,334
+             L 202,438
+             L 208,554
+             L 254,554
+             L 258,314
+             Z"
+          fill="#2563EB"/>
+    <!-- Left panel inner edge shadow -->
+    <path d="M 246,300 L 258,314 L 254,554 L 243,554 L 245,314 Z" fill="#1D4ED8"/>
+
+    <!-- Right Hoodie Panel (viewer-right) -->
+    <path d="M 326,300
+             C 346,304 370,314 378,338
+             L 368,448
+             L 362,554
+             L 318,554
+             L 314,314
+             Z"
+          fill="#2563EB"/>
+    <!-- Right panel subtle outer cel shadow -->
+    <path d="M 360,318 C 368,325 375,332 378,338 L 368,448 L 362,554 L 348,554 L 354,444 Z" fill="#1D4ED8"/>
+
+    <!-- Rolled Hood Collar -->
+    <path d="M 244,284
+             C 220,288 212,306 226,326
+             C 238,342 250,336 256,318
+             C 256,304 252,292 244,284 Z"
+          fill="#3B82F6"/>
+    <path d="M 328,284
+             C 352,288 360,306 346,326
+             C 334,342 322,336 316,318
+             C 316,304 320,292 328,284 Z"
+          fill="#3B82F6"/>
+
+    <!-- Ribbed Bottom Waistband -->
+    <path d="M 207,550 L 256,550 L 256,574 Q 230,578 209,572 Z" fill="#1D4ED8"/>
+    <path d="M 316,550 L 364,550 L 362,572 Q 340,578 316,574 Z" fill="#1D4ED8"/>
+
+    <!-- Kangaroo Pocket Halves -->
+    <path d="M 208,476 L 236,476 L 244,548 L 208,548 Z" fill="#1D4ED8"/>
+    <path d="M 235,476 L 244,548" fill="none" stroke="#1E40AF" stroke-width="3" stroke-linecap="round"/>
+
+    <path d="M 364,476 L 336,476 L 328,548 L 362,548 Z" fill="#1D4ED8"/>
+    <path d="M 337,476 L 328,548" fill="none" stroke="#1E40AF" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Zipper Tracks -->
+    <rect x="251" y="334" width="5" height="236" rx="2.5" fill="#CBD5E1"/>
+    <rect x="315" y="334" width="5" height="236" rx="2.5" fill="#CBD5E1"/>
+    <!-- Zipper pull -->
+    <rect x="314" y="556" width="7" height="14" rx="3" fill="#94A3B8"/>
+
+    <!-- Drawstrings + Warm Gold Aglets -->
+    <path d="M 250,322 C 248,350 246,376 245,394" fill="none" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="242.5" y="391" width="5" height="9" rx="2" fill="#F59E0B"/>
+    <path d="M 322,322 C 324,350 326,376 327,394" fill="none" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="324.5" y="391" width="5" height="9" rx="2" fill="#F59E0B"/>
+
+    <!-- Cyan Shield Tech Emblem on Chest -->
+    <g id="chest-emblem" transform="translate(345, 384)">
+      <path d="M 0,-12 L 11,-7 L 9,6 C 8,10 4,13 0,15 C -4,13 -8,10 -9,6 L -11,-7 Z" fill="#38BDF8"/>
+      <path d="M 0,-12 L 0,15 C -4,13 -8,10 -9,6 L -11,-7 Z" fill="#7DD3FC"/>
+    </g>
+  </g>
+
+  <!-- 5. Right Arm (viewer-left, raised in warm friendly wave) -->
+  <g id="arm-right-wave">
+    <!-- Continuous smooth bent sleeve from shoulder to elbow to wrist -->
+    <path d="M 208,324
+             C 182,334 152,374 132,418
+             C 122,442 135,456 154,442
+             C 170,428 188,396 206,368
+             Z"
+          fill="#2563EB"/>
+    <path d="M 157,436
+             C 145,454 121,452 115,428
+             L 94,322
+             L 132,316
+             L 158,412
+             C 160,422 160,431 157,436 Z"
+          fill="#2563EB"/>
+    <!-- Smooth forearm inner shadow -->
+    <path d="M 132,316 L 158,412 C 156,423 151,432 145,436 C 147,424 146,414 143,404 L 122,318 Z" fill="#1D4ED8"/>
+    <!-- Elbow crease -->
+    <path d="M 135,416 Q 145,424 155,414" fill="none" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Ribbed Wrist Cuff -->
+    <rect x="89" y="308" width="46" height="16" rx="6" transform="rotate(-9 112 316)" fill="#1D4ED8"/>
+
+    <!-- Wrist & Sleek Smartwatch -->
+    <path d="M 96,294 L 125,290 L 128,312 L 99,316 Z" fill="#F2B482"/>
+    <rect x="94" y="294" width="33" height="11" rx="4" transform="rotate(-8 110 300)" fill="#0F172A"/>
+    <rect x="103" y="293" width="14" height="12" rx="3" transform="rotate(-8 110 299)" fill="#1E293B"/>
+    <rect x="106" y="295" width="8" height="8" rx="1.5" transform="rotate(-8 110 299)" fill="#38BDF8"/>
+
+    <!-- Clean Expressive Waving Hand (Flat-Vector 2D Animation Style) -->
+    <g id="waving-hand" transform="translate(107, 266) rotate(-8)">
+      <!-- Thumb (inner right side) -->
+      <path d="M 14,12
+               C 25,6 34,-4 31,-13
+               C 28,-20 19,-18 14,-8
+               L 8,4 Z"
+            fill="#F2B482"/>
+      <!-- Soft thumb shadow -->
+      <path d="M 14,12 L 8,4 L 12,-3 C 16,2 17,7 14,12 Z" fill="#D9915E"/>
+
+      <!-- Pinky, Ring, Middle, Index gently fanned & naturally tapered -->
+      <!-- Index -->
+      <path d="M -1,-10 L -2,-38 C -2,-44 7,-44 7,-38 L 9,-8 Z" fill="#F2B482"/>
+      <!-- Middle -->
+      <path d="M -9,-9 L -12,-42 C -12,-48 -3,-48 -3,-42 L 0,-9 Z" fill="#F2B482"/>
+      <!-- Ring -->
+      <path d="M -17,-6 L -22,-36 C -22,-42 -13,-42 -13,-36 L -8,-7 Z" fill="#F2B482"/>
+      <!-- Pinky -->
+      <path d="M -23,-1 L -30,-25 C -30,-30 -22,-31 -21,-26 L -15,-3 Z" fill="#F2B482"/>
+
+      <!-- Smooth Palm -->
+      <path d="M -23,-4
+               C -25,14 -14,26 2,26
+               C 16,26 22,15 19,2
+               C 16,-8 4,-14 -10,-12
+               C -18,-11 -22,-8 -23,-4 Z"
+            fill="#F2B482"/>
+      <!-- Subtle palm crease & warmth -->
+      <path d="M -12,6 Q 1,2 11,11" fill="none" stroke="#D9915E" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M -10,-8 C -10,-1 -10,2 -10,2" fill="none" stroke="#D9915E" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 6. Neck -->
+  <g id="neck">
+    <path d="M 264,248 L 308,248 L 311,306 Q 286,320 261,306 Z" fill="#F2B482"/>
+    <!-- Curved chin cast shadow -->
+    <path d="M 264,248 L 308,248 L 309,274 Q 286,288 263,274 Z" fill="#D9915E"/>
+  </g>
+
+  <!-- 7. Head & Front Hair -->
+  <g id="head">
+    <!-- Left Ear (viewer-left) -->
+    <ellipse cx="207" cy="193" rx="13" ry="19" fill="#F2B482"/>
+    <path d="M 209,184 C 202,186 202,199 209,202" fill="none" stroke="#D9915E" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Right Ear (viewer-right) -->
+    <ellipse cx="364" cy="192" rx="13" ry="19" fill="#F2B482"/>
+    <path d="M 362,183 C 369,185 369,198 362,201" fill="none" stroke="#D9915E" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Organic Jaw & Face Base -->
+    <path d="M 212,150
+             C 212,102 246,84 286,84
+             C 326,84 360,102 360,150
+             L 360,186
+             C 360,230 326,266 286,266
+             C 246,266 212,230 212,186 Z"
+          fill="#F2B482"/>
+
+    <!-- Soft Warm Cheek Blush -->
+    <ellipse cx="235" cy="208" rx="16" ry="8.5" fill="#F4978E" opacity="0.28"/>
+    <ellipse cx="337" cy="208" rx="16" ry="8.5" fill="#F4978E" opacity="0.28"/>
+
+    <!-- Stylish Layered Modern Short Hair -->
+    <g id="hair-front">
+      <path d="M 212,182
+               L 204,178
+               C 201,146 208,108 228,84
+               C 246,62 278,52 310,56
+               C 302,48 314,42 324,52
+               C 348,58 368,82 372,118
+               C 374,144 371,164 366,180
+               L 358,182
+               C 358,154 352,130 338,118
+               C 316,126 286,124 260,114
+               C 246,124 230,130 220,138
+               C 216,154 214,168 212,182 Z"
+            fill="#1E293B"/>
+      <!-- Lively top tuft -->
+      <path d="M 260,64 C 272,44 294,40 310,56 C 292,54 276,58 260,64 Z" fill="#1E293B"/>
+      <path d="M 232,82 C 236,64 252,54 268,62 C 254,65 242,72 232,82 Z" fill="#1E293B"/>
+      <!-- Crisp flat highlight lock -->
+      <path d="M 244,90 C 268,72 308,70 338,86 C 314,80 274,81 244,90 Z" fill="#334155"/>
+    </g>
+  </g>
+
+  <!-- 8. Expressive 2D Cartoon Face -->
+  <g id="face">
+    <!-- Eyebrows (slightly asymmetric for warm personality) -->
+    <path d="M 240,152 Q 255,144 269,150" fill="none" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 303,148 Q 318,139 334,149" fill="none" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
+
+    <!-- Eyes (clean flat oval + crisp catchlights, zero AI gloss) -->
+    <ellipse cx="255" cy="176" rx="9.5" ry="12" fill="#0F172A"/>
+    <circle cx="251.5" cy="171.5" r="3.4" fill="#FFFFFF"/>
+    <circle cx="258" cy="181" r="1.4" fill="#FFFFFF"/>
+
+    <ellipse cx="317" cy="176" rx="9.5" ry="12" fill="#0F172A"/>
+    <circle cx="313.5" cy="171.5" r="3.4" fill="#FFFFFF"/>
+    <circle cx="320" cy="181" r="1.4" fill="#FFFFFF"/>
+
+    <!-- Minimalist Nose Shadow -->
+    <path d="M 285,180 C 280,194 278,202 288,206" fill="none" stroke="#C87D4B" stroke-width="3.6" stroke-linecap="round"/>
+
+    <!-- Warm Genuine Open Smile -->
+    <defs>
+      <clipPath id="mouth-clip">
+        <path d="M 262,222 Q 286,227 310,222 C 308,246 296,250 286,250 C 276,250 264,246 262,222 Z"/>
+      </clipPath>
+    </defs>
+    <!-- Mouth interior -->
+    <path d="M 262,222 Q 286,227 310,222 C 308,246 296,250 286,250 C 276,250 264,246 262,222 Z" fill="#9F3A38"/>
+    <!-- Upper teeth & tongue clipped cleanly inside -->
+    <g clip-path="url(#mouth-clip)">
+      <path d="M 260,218 L 312,218 L 312,232 Q 286,235 260,232 Z" fill="#FFFFFF"/>
+      <ellipse cx="286" cy="249" rx="16" ry="8" fill="#E07A70"/>
+    </g>
+    <!-- Subtle chin hint -->
+    <path d="M 278,257 Q 286,260 294,257" fill="none" stroke="#D9915E" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
