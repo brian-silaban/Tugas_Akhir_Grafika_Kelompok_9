@@ -23,6 +23,29 @@
       "nose": [129, 173],
       "mouth": [130, 212]
     },
+    "faceSprites": {
+      "eyes": {
+        "width": 140,
+        "height": 100,
+        "offsetOnHead": [60, 104],
+        "files": {
+          "open": "face/eyes-open.png",
+          "blink": "face/eyes-blink.png",
+          "happy": "face/eyes-happy.png"
+        }
+      },
+      "mouth": {
+        "width": 80,
+        "height": 60,
+        "offsetOnHead": [90, 190],
+        "files": {
+          "idle": "face/mouth-idle.png",
+          "talkSmall": "face/mouth-talk-small.png",
+          "talkOpen": "face/mouth-talk-open.png",
+          "talkO": "face/mouth-talk-o.png"
+        }
+      }
+    },
     "palette": {
       "eye": "#0F172A",
       "brow": "#1E293B",

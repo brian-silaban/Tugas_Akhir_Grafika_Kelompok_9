@@ -17,7 +17,7 @@
 ## 2. Pembagian Tugas Anggota (Seimbang & Siap Presentasi)
 * **Anggota 1 — Brian Decon Christoffel Silaban (Story, Riset & Scene 1–2):** Finalisasi naskah/VO, akurasi istilah E2EE, implementasi `scene1.js` & `scene2.js`.
 * **Anggota 2 — Samuel Halasson Lumbantoruan (Lead Engine & Scene 3–4):** Bangun engine `timeline.js`, helper `animation.js`, rigging 2D Host, export video Canvas, implementasi `scene3.js` & `scene4.js`.
-* **Anggota 3 — Leo Sahputra Perangin-angin (Visual Asset, Editing & Scene 5–6):** Buat 11 aset PNG transparan, implementasi `scene5.js` & `scene6.js`, siapkan VO, SFX, BGM, dan subtitle di CapCut.
+* **Anggota 3 — Leo Sahputra Perangin-angin (Visual Asset, Editing & Scene 5–6):** Siapkan paket aset visual (karakter, ikon, & latar belakang), implementasi `scene5.js` & `scene6.js`, siapkan VO, SFX, BGM, dan subtitle di CapCut.
 
 ---
 
@@ -87,27 +87,54 @@
 
 ---
 
-## 4. Daftar Aset PNG Transparan (11 File)
+## 4. Daftar Aset Proyek (`assets/`)
 
-Simpan di folder `behind-the-message/assets/`:
+Seluruh aset disimpan langsung di dalam folder `assets/`:
 
-### `assets/characters/` (1 Karakter Host — Rigging 2D)
-1. `host-body.png` — Badan + kaki (tanpa kepala & kedua lengan).
-2. `host-head.png` — Kepala + rambut POLOS (tanpa mata, alis, mulut).
-3. `host-arm-left.png` — Lengan kiri lurus ke bawah, pangkal bahu membulat.
-4. `host-arm-right.png` — Lengan kanan lurus ke bawah, pangkal bahu membulat.
+### `assets/backgrounds/` (3 Latar Belakang *Widescreen* — `1920 × 1080 px`)
+1. `bg-cafe.png` — Kafe hangat bernuansa krem terang + router Wi-Fi (Scene 1 awal).
+2. `bg-network.png` — Latar jaringan indigo modern *"di balik layar"* dengan area bawah bersih untuk *subtitle* (Scene 1 *zoom-out*, Scene 3, 5, 6).
+3. `bg-network-danger.png` — Variasi latar jaringan dengan aksen merah lembut & radar samar di zona penyadap (Scene 2 & Scene 4).
 
-### `assets/icons/` (Objek & Ikon)
-5. `phone-frame.png` — Bingkai HP (bagian layar transparan).
-6. `laptop-red.png` — Laptop Merah Penyadap (bagian layar gelap/transparan).
-7. `server-rack.png` — Ikon Server.
-8. `lock-closed.png` — Gembok terkunci.
-9. `lock-open.png` — Gembok terbuka.
-10. `key-gold.png` — Kunci enkripsi.
-11. `shield-check.png` — Perisai keamanan.
+### `assets/characters/` (1 Karakter Host *Flat-Vector* — Rigging 2D & Referensi)
+1. `host-body.png` — Badan hoodie biru + leher + celana + *sneakers* (`320 × 700 px`).
+2. `host-head.png` — Kepala + rambut + telinga POLOS tanpa mata/mulut (`260 × 280 px`).
+3. `host-arm-left.png` — Lengan kiri lurus ke bawah, 5 jari anatomis + *smartwatch* (`140 × 320 px`).
+4. `host-arm-right.png` — Lengan kanan lurus ke bawah, 5 jari anatomis simetris (`140 × 320 px`).
+5. `host-full.png` & `host-full.svg` — Referensi karakter utuh PNG transparan (`560 × 960 px`) + sumber vektor SVG editable.
+6. `host-rig.json` — Metadata koordinat *pivot*, *anchor* bahu/leher, palet, dan posisi *faceSprites*.
+
+### `assets/characters/face/` (7 *Sprite* Ekspresi Wajah Host)
+1. `eyes-open.png` — Mata terbuka normal + alis + bayangan hidung (`140 × 100 px`).
+2. `eyes-blink.png` — Mata berkedip tertutup (`140 × 100 px`).
+3. `eyes-happy.png` — Mata tersenyum ceria `^ ^` (`140 × 100 px`).
+4. `mouth-idle.png` — Senyum ramah tertutup saat diam (`80 × 60 px`).
+5. `mouth-talk-small.png` — Mulut terbuka tipis untuk suara ringan (`80 × 60 px`).
+6. `mouth-talk-open.png` — Mulut terbuka lebar dengan gigi & lidah (`80 × 60 px`).
+7. `mouth-talk-o.png` — Mulut membulat untuk vokal *"o/u"* (`80 × 60 px`).
+
+### `assets/icons/` (15 Objek & Ikon PNG Transparan)
+**Ikon Utama (7 File):**
+1. `phone-frame.png` — Bingkai HP (bagian layar transparan).
+2. `laptop-red.png` — Laptop Merah Penyadap (bagian layar gelap/transparan).
+3. `server-rack.png` — Ikon Server.
+4. `lock-closed.png` — Gembok terkunci.
+5. `lock-open.png` — Gembok terbuka.
+6. `key-gold.png` — Kunci enkripsi.
+7. `shield-check.png` — Perisai keamanan.
+
+**Ikon Pendukung Cerita (8 File):**
+8. `wifi-signal.png` — Sinyal Wi-Fi kafe (Scene 1).
+9. `eye-open.png` — Ikon mata terbuka saat pesan polos diintip (Scene 2).
+10. `capsule-encrypted.png` — Kapsul pesan terenkripsi bersegel gembok emas (Scene 3–5).
+11. `warning-error.png` — Ikon peringatan `ERROR` untuk Laptop Merah (Scene 4).
+12. `no-key.png` — Ikon tidak punya kunci di atas Server (Scene 4).
+13. `check-badge.png` — Lencana centang hijau aman saat dekripsi selesai (Scene 5).
+14. `avatar-alice.png` — Avatar profil Alice untuk header layar HP pengirim.
+15. `avatar-bob.png` — Avatar profil Bob untuk header layar HP penerima.
 
 ### `assets/audio/vo/` (Voice-Over Final — 6 File MP3 + 1 Master)
-Disimpan sebagai audio terpisah per scene (`44.1 kHz, 128 kbps`, total `131.55 dtk`), dipecah *lossless* dari master `voice_over.mp3`:
+Disimpan sebagai audio terpisah per scene (`44.1 kHz, 128 kbps`, total `131.55 dtk`), dipecah *lossless* dari master `voice_over_full.mp3`:
 1. `vo_scene1.mp3` — Scene 1 (`15.88 dtk`)
 2. `vo_scene2.mp3` — Scene 2 (`20.48 dtk`)
 3. `vo_scene3.mp3` — Scene 3 (`28.73 dtk`)
