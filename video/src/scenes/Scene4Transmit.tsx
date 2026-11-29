@@ -32,7 +32,7 @@ const Scene4Inner: React.FC = () => {
   // Smooth transition from danger bg (Laptop Merah phase) to safe indigo bg (Server phase)
   const bgBlend = interpolate(
     frame,
-    [Math.round(15.3 * fps), Math.round(17.3 * fps)],
+    [Math.round(17.5 * fps), Math.round(19.2 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -40,10 +40,10 @@ const Scene4Inner: React.FC = () => {
     },
   );
 
-  // Leg 1: Alice (left) -> above Laptop Merah -> Server (0.8s -> 17.3s)
+  // Leg 1: Tuan Krabs -> above Laptop Merah -> Server (0.8s -> 18.2s)
   const leg1Progress = interpolate(
     frame,
-    [Math.round(0.8 * fps), Math.round(17.3 * fps)],
+    [Math.round(0.8 * fps), Math.round(18.2 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -52,10 +52,10 @@ const Scene4Inner: React.FC = () => {
     },
   );
 
-  // Leg 2: Server -> Bob (right) (21.3s -> 29.2s)
+  // Leg 2: Server -> SpongeBob (26.5s -> 33.2s)
   const leg2Progress = interpolate(
     frame,
-    [Math.round(21.3 * fps), Math.round(29.2 * fps)],
+    [Math.round(26.5 * fps), Math.round(33.2 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -64,11 +64,11 @@ const Scene4Inner: React.FC = () => {
     },
   );
 
-  // Laptop Merah intercepts ciphertext & fails (8.3s -> 13.8s shake)
-  const isError = frame >= Math.round(8.3 * fps);
+  // Mysterious hacker intercepts ciphertext & fails (11.2s -> 15.8s shake)
+  const isError = frame >= Math.round(11.2 * fps);
   const shakeIntensity = interpolate(
     frame,
-    [Math.round(8.3 * fps), Math.round(10.3 * fps), Math.round(13.1 * fps)],
+    [Math.round(11.2 * fps), Math.round(13.0 * fps), Math.round(15.6 * fps)],
     [0, 1, 0],
     {
       extrapolateLeft: "clamp",
@@ -78,14 +78,14 @@ const Scene4Inner: React.FC = () => {
 
   // Host smiles happily when hacker fails!
   const hostEye =
-    frame >= Math.round(10.3 * fps) && frame <= Math.round(14.8 * fps)
+    frame >= Math.round(13.5 * fps) && frame <= Math.round(16.8 * fps)
       ? "happy"
       : undefined;
 
   // Align no-key badge with VO line "Karena nggak punya kunci pembukanya"
   const noKeyPop = interpolate(
     frame,
-    [Math.round(23.8 * fps), Math.round(24.7 * fps)],
+    [Math.round(28.5 * fps), Math.round(29.4 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -94,7 +94,7 @@ const Scene4Inner: React.FC = () => {
     },
   );
 
-  // Fade capsule into Bob's screen instead of freezing on top of the chat bubble
+  // Fade capsule into SpongeBob's screen instead of freezing on top of the chat bubble
   const leg2Opacity = interpolate(leg2Progress, [0.85, 1], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -104,9 +104,9 @@ const Scene4Inner: React.FC = () => {
     extrapolateRight: "clamp",
   });
 
-  // Server routing pulse while packet passes through (16.8s -> 23.3s)
+  // Server routing pulse while packet passes through (18.2s -> 26.8s)
   const serverRouting =
-    frame >= Math.round(16.8 * fps) && frame <= Math.round(23.3 * fps);
+    frame >= Math.round(18.2 * fps) && frame <= Math.round(26.8 * fps);
   const serverPulse = serverRouting ? 1 + Math.sin(frame * 0.25) * 0.04 : 1;
 
   return (
@@ -263,7 +263,7 @@ const Scene4Inner: React.FC = () => {
       </div>
 
       {/* Animated Capsule Along Bezier Leg 1 & Leg 2 */}
-      {frame >= Math.round(0.8 * fps) && frame < Math.round(17.8 * fps) ? (
+      {frame >= Math.round(0.8 * fps) && frame < Math.round(18.6 * fps) ? (
         <MotionPacket
           p0={{ x: 555, y: 410 }}
           p1={{ x: 710, y: 560 }}
@@ -275,7 +275,7 @@ const Scene4Inner: React.FC = () => {
         />
       ) : null}
 
-      {frame >= Math.round(21.3 * fps) && frame < Math.round(29.3 * fps) ? (
+      {frame >= Math.round(26.5 * fps) && frame < Math.round(33.3 * fps) ? (
         <MotionPacket
           p0={{ x: 1110, y: 275 }}
           p1={{ x: 1280, y: 275 }}
@@ -318,105 +318,105 @@ const Scene4Inner: React.FC = () => {
           captions={[
             {
               text: "Sekarang, kapsul Ciphertext ini",
-              startMs: 150,
-              endMs: 1850,
-              timestampMs: 1000,
+              startMs: 100,
+              endMs: 2160,
+              timestampMs: 1130,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "meluncur lewat jaringan.",
-              startMs: 1900,
+              startMs: 2160,
               endMs: 3500,
-              timestampMs: 2700,
+              timestampMs: 2830,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "Lihat pas melewati Laptop Merah!",
-              startMs: 3650,
-              endMs: 5450,
-              timestampMs: 4550,
+              text: "Lihat deh pas melewati Laptop Merah!",
+              startMs: 4250,
+              endMs: 6150,
+              timestampMs: 5200,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "Si penyadap misterius nyoba nyegat...",
-              startMs: 5650,
-              endMs: 8050,
-              timestampMs: 6850,
+              text: "Si penyadap misterius langsung nyoba nyegat...",
+              startMs: 6900,
+              endMs: 9480,
+              timestampMs: 8190,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "eh, yang muncul cuma kode acak",
-              startMs: 8200,
-              endMs: 10500,
-              timestampMs: 9350,
+              text: "Eh, yang muncul cuma kode acak",
+              startMs: 10200,
+              endMs: 12500,
+              timestampMs: 11350,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "dan peringatan error! Gagal total!",
-              startMs: 10550,
-              endMs: 13700,
-              timestampMs: 12125,
+              startMs: 12500,
+              endMs: 15300,
+              timestampMs: 13900,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Lanjut, paketnya tiba di Server.",
-              startMs: 13850,
-              endMs: 15950,
-              timestampMs: 14900,
+              startMs: 16050,
+              endMs: 18380,
+              timestampMs: 17215,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Terus, Server bisa baca nggak?",
-              startMs: 16150,
-              endMs: 18100,
-              timestampMs: 17125,
+              startMs: 19100,
+              endMs: 21100,
+              timestampMs: 20100,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Nggak bisa juga!",
-              startMs: 18300,
-              endMs: 19500,
-              timestampMs: 18900,
+              startMs: 21850,
+              endMs: 22950,
+              timestampMs: 22400,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Pada End-to-End Encryption,",
-              startMs: 19550,
-              endMs: 21550,
-              timestampMs: 20550,
+              startMs: 23700,
+              endMs: 25100,
+              timestampMs: 24400,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Server cuma kurir penerus paket.",
-              startMs: 21600,
-              endMs: 23900,
-              timestampMs: 22750,
+              startMs: 25200,
+              endMs: 27550,
+              timestampMs: 26375,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Karena nggak punya kunci pembukanya,",
-              startMs: 23950,
-              endMs: 25800,
-              timestampMs: 24875,
+              startMs: 28300,
+              endMs: 29950,
+              timestampMs: 29125,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "Server pun nggak bisa ngintip pesanmu.",
-              startMs: 25850,
-              endMs: 28290,
-              timestampMs: 27070,
+              text: "Server pun nggak bisa ngintip isi pesanmu.",
+              startMs: 30150,
+              endMs: 32200,
+              timestampMs: 31175,
               confidence: null,
             },
           ]}
@@ -426,13 +426,13 @@ const Scene4Inner: React.FC = () => {
       <Sequence from={Math.round(0.8 * fps)} layout="none">
         <Audio name="SFX Capsule Leg 1" src={SFX_WHOOSH} volume={0.26} />
       </Sequence>
-      <Sequence from={Math.round(8.3 * fps)} layout="none">
+      <Sequence from={Math.round(11.2 * fps)} layout="none">
         <Audio name="SFX Hacker Error" src={SFX_ERROR_BUZZ} volume={0.32} />
       </Sequence>
-      <Sequence from={Math.round(17.0 * fps)} layout="none">
+      <Sequence from={Math.round(18.2 * fps)} layout="none">
         <Audio name="SFX Server Routing" src={SFX_SERVER_PING} volume={0.26} />
       </Sequence>
-      <Sequence from={Math.round(21.3 * fps)} layout="none">
+      <Sequence from={Math.round(26.5 * fps)} layout="none">
         <Audio name="SFX Capsule Leg 2" src={SFX_WHOOSH} volume={0.24} />
       </Sequence>
     </AbsoluteFill>

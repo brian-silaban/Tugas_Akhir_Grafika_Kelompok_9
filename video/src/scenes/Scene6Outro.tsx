@@ -121,10 +121,10 @@ const Scene6Inner: React.FC = () => {
   const { fps, durationInFrames } = useVideoConfig();
   const voStart = Math.round(0.3 * fps); // 18
 
-  // 8.1s -> 9.1s: Summary cards transition out -> Hero shield + team credits
+  // 7.7s -> 8.6s: Summary cards transition out -> Hero shield + team credits
   const cardsExit = interpolate(
     frame,
-    [Math.round(8.1 * fps), Math.round(9.1 * fps)],
+    [Math.round(7.7 * fps), Math.round(8.6 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -134,7 +134,7 @@ const Scene6Inner: React.FC = () => {
 
   const heroPop = interpolate(
     frame,
-    [Math.round(9.0 * fps), Math.round(10.1 * fps)],
+    [Math.round(8.5 * fps), Math.round(9.6 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -148,7 +148,7 @@ const Scene6Inner: React.FC = () => {
   // Ease Host wave arm up smoothly for the closing goodbye
   const waveBlend = interpolate(
     frame,
-    [Math.round(12.2 * fps), Math.round(12.8 * fps)],
+    [Math.round(12.6 * fps), Math.round(13.2 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -326,56 +326,48 @@ const Scene6Inner: React.FC = () => {
             {
               text: "Jadi, End-to-End Encryption memastikan",
               startMs: 100,
-              endMs: 2200,
-              timestampMs: 1150,
+              endMs: 2350,
+              timestampMs: 1225,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "hanya pengirim dan penerima",
-              startMs: 2250,
-              endMs: 3600,
-              timestampMs: 2925,
-              confidence: null,
-              pageBreakAfter: true,
-            },
-            {
-              text: "yang bisa membaca pesan,",
-              startMs: 3650,
-              endMs: 4900,
-              timestampMs: 4275,
+              text: "hanya pengirim dan penerima yang bisa membaca,",
+              startMs: 2350,
+              endMs: 4680,
+              timestampMs: 3515,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "bukan penyadap, bukan pula server.",
-              startMs: 4950,
-              endMs: 7600,
-              timestampMs: 6275,
+              startMs: 4850,
+              endMs: 7080,
+              timestampMs: 5965,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "Pastikan fitur enkripsi aplikasimu aktif,",
-              startMs: 7750,
-              endMs: 10150,
+              text: "Pastikan fitur enkripsi di aplikasimu aktif,",
+              startMs: 7800,
+              endMs: 10100,
               timestampMs: 8950,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "dan jaga selalu keamanan perangkatmu!",
-              startMs: 10200,
-              endMs: 12500,
-              timestampMs: 11350,
+              startMs: 10300,
+              endMs: 12200,
+              timestampMs: 11250,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Terima kasih sudah menonton.",
-              startMs: 12650,
-              endMs: 14210,
-              timestampMs: 13430,
+              startMs: 12950,
+              endMs: 14600,
+              timestampMs: 13775,
               confidence: null,
             },
           ]}
@@ -394,7 +386,7 @@ const Scene6Inner: React.FC = () => {
       <Sequence from={Math.round(4.9 * fps)} layout="none">
         <Audio name="SFX Card 4" src={SFX_POP} volume={0.16} />
       </Sequence>
-      <Sequence from={Math.round(9.0 * fps)} layout="none">
+      <Sequence from={Math.round(8.5 * fps)} layout="none">
         <Audio name="SFX Shield Chime" src={SFX_SUCCESS} volume={0.28} />
       </Sequence>
 

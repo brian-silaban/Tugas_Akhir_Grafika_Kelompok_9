@@ -3,9 +3,9 @@
 Proyek video animasi edukasi **Grafika Komputer** yang membahas cara kerja **End-to-End Encryption (E2EE)** — bagaimana chat pribadi tetap aman dan tidak bisa diintip di tengah jalan, meskipun melewati Wi-Fi publik dan server aplikasi.
 
 * **Format Video:** Horizontal 16:9 (`1920 × 1080 px`, `60 fps`) — siap untuk YouTube, presentasi kelas, dan layar *widescreen*.
-* **Durasi Final:** **2 menit 23 detik (`143 detik` / `8580 frame`)**, terdiri atas 6 *scene* berurutan dengan transisi *fade* 15 frame antar-scene.
-* **Teknologi Produksi:** **Remotion 4 (`4.0.547`)** berbasis React + TypeScript (animasi prosedural, *audio-reactive lip-sync*, transisi `@remotion/transitions`, serta *caption* transparan 1 baris `CleanCaptions`).
-* **Output Final:** [`output/BehindTheMessage.mp4`](output/BehindTheMessage.mp4) (`30.1 MB`, codec `h264`, `1920 × 1080`, `60 fps`).
+* **Durasi Final:** **2 menit 25,5 detik (`145.5 detik` / `8730 frame`)**, terdiri atas 6 *scene* berurutan dengan transisi *fade* 15 frame antar-scene.
+* **Teknologi Produksi:** **Remotion 4 (`4.0.547`)** berbasis React + TypeScript (animasi prosedural, *audio-reactive lip-sync*, transisi `@remotion/transitions`, BGM ambient + 11 SFX, serta *caption* transparan 1 baris `CleanCaptions`).
+* **Output Final:** [`output/BehindTheMessage.mp4`](output/BehindTheMessage.mp4) (`31.5 MB`, codec `h264`, `1920 × 1080`, `60 fps`).
 
 ---
 
@@ -111,23 +111,23 @@ Penjelasan ringkas tiap folder:
 
 ### 3. `video/` & `output/` (Kode Remotion & Hasil MP4 Final)
 * **`video/`:** Implementasi penuh berbasis Remotion `4.0.547` (React + TypeScript) lengkap dengan *audio-reactive lip-sync* di `HostCharacter.tsx`, simulasi *typewriter/scrambling/reverse-scrambling* di `PhoneMockup.tsx`, radar & *shake error* di `LaptopHacker.tsx`, kurva Bézier di `NetworkPath.tsx`, dan *caption* transparan 1 baris di `CleanCaptions.tsx`.
-* **`output/BehindTheMessage.mp4`:** Video final berdurasi `2 menit 23 detik` (`8580` frame, `1920 × 1080`, `60 fps`, `30.1 MB`).
+* **`output/BehindTheMessage.mp4`:** Video final berdurasi `2 menit 25,5 detik` (`8730` frame, `1920 × 1080`, `60 fps`, `31.5 MB`).
 
 ---
 
-## 🎬 Alur Video Animasi Final (6 Scene — `8580 Frame` / `2:23`)
+## 🎬 Alur Video Animasi Final (6 Scene: `8730 Frame` / `2:25`)
 
-Pacing video dirapatkan agar mengalir lancar tanpa jeda diam berlebih antar-scene (dengan lima transisi `fade` berdurasi 15 frame / `0.25 detik` di `BehindTheMessage.tsx`):
+Pacing video disinkronkan persis dengan timestamp kata VO baru (`id-ID-ArdiNeural`) dan lima transisi `fade` berdurasi 15 frame (`0.25 detik`) di `BehindTheMessage.tsx`:
 
-1. **Scene 1: Hook & Masalah ([`Scene1Hook.tsx`](video/src/scenes/Scene1Hook.tsx) | `1125 frame` / `18.75 dtk`)**  
+1. **Scene 1: Hook & Masalah ([`Scene1Hook.tsx`](video/src/scenes/Scene1Hook.tsx) | `1050 frame` / `17.50 dtk`)**  
    Host menyapa di kafe Wi-Fi (`bg-cafe.png`), lalu kamera *zoom-out* masuk ke dunia jaringan (`bg-network.png`) menampilkan perangkat Tuan Krabs (kiri), Server & Laptop Merah + sosok penyadap misterius beradar (tengah), perangkat SpongeBob (kanan), dan judul *"BEHIND THE MESSAGE"*.
-2. **Scene 2: Plaintext & Bahaya Tanpa Enkripsi ([`Scene2Plaintext.tsx`](video/src/scenes/Scene2Plaintext.tsx) | `1320 frame` / `22.00 dtk`)**  
+2. **Scene 2: Plaintext & Bahaya Tanpa Enkripsi ([`Scene2Plaintext.tsx`](video/src/scenes/Scene2Plaintext.tsx) | `1290 frame` / `21.50 dtk`)**  
    Host menunjuk perangkat Tuan Krabs yang mengetik `"Nak, resep Krabby Patty: daging segar & saus spesial!"` (**PLAINTEXT**). Saat dikirim polos melewati jaringan, penyadap misterius memindai paket dan langsung mencuri resep Krabby Patty.
-3. **Scene 3: Proses Enkripsi di Perangkat Pengirim ([`Scene3Encrypt.tsx`](video/src/scenes/Scene3Encrypt.tsx) | `1845 frame` / `30.75 dtk`)**  
+3. **Scene 3: Proses Enkripsi di Perangkat Pengirim ([`Scene3Encrypt.tsx`](video/src/scenes/Scene3Encrypt.tsx) | `1815 frame` / `30.25 dtk`)**  
    *Rewind* singkat ke perangkat Tuan Krabs, kunci emas mengorbit layar (*pertukaran kunci*), lalu teks diacak (*text scrambling*) menjadi **Ciphertext** dan disegel gembok dengan ledakan partikel ke dalam kapsul terenkripsi.
-4. **Scene 4: Transmisi Melewati Penyadap Misterius & Server ([`Scene4Transmit.tsx`](video/src/scenes/Scene4Transmit.tsx) | `1800 frame` / `30.00 dtk`)**  
+4. **Scene 4: Transmisi Melewati Penyadap Misterius & Server ([`Scene4Transmit.tsx`](video/src/scenes/Scene4Transmit.tsx) | `2040 frame` / `34.00 dtk`)**  
    Kapsul terenkripsi meluncur di jalur Bézier. Sosok penyadap misterius mencoba menyadap namun gagal (`ERROR` & bergetar). Paket diteruskan lewat Server dengan efek *routing ripple* tanpa kunci (**TANPA KUNCI**).
-5. **Scene 5: Proses Dekripsi di Perangkat Penerima ([`Scene5Decrypt.tsx`](video/src/scenes/Scene5Decrypt.tsx) | `1545 frame` / `25.75 dtk`)**  
+5. **Scene 5: Proses Dekripsi di Perangkat Penerima ([`Scene5Decrypt.tsx`](video/src/scenes/Scene5Decrypt.tsx) | `1590 frame` / `26.50 dtk`)**  
    Kapsul tiba di perangkat SpongeBob. Kunci emas SpongeBob masuk tepat ke lubang gembok dan berputar 90°, lalu *ciphertext* terurai balik (*reverse scrambling*) menjadi pesan asli disertai lencana centang hijau.
 6. **Scene 6: Penutup & Pesan Edukasi ([`Scene6Outro.tsx`](video/src/scenes/Scene6Outro.tsx) | `1020 frame` / `17.00 dtk`)**  
    Host merangkum 4 langkah (`Plaintext` -> `Enkripsi` -> `Aman di Jalur` -> `Dekripsi`), dilanjutkan perisai keamanan, kredit nama tim, dan *fade-out*.

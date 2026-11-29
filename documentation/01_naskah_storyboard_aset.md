@@ -2,7 +2,7 @@
 **Judul Proyek:** *Behind the Message: Rahasia di Balik Layar Chat*  
 **Konsep Visual:** 1 Karakter Host/Pengajar + Motion Graphics (HP Pengirim, HP Penerima, Laptop Merah Penyadap, Server)  
 **Format & Resolusi:** Horizontal 16:9 (`1920 × 1080 px`, 60 fps) untuk YouTube, Presentasi Kelas, & Layar Lebar (Widescreen)  
-**Total Durasi:** **2 menit 23 detik (143 detik / 8580 frame)** *(dirapatkan dari estimasi storyboard awal 165 detik agar jeda antar-scene lebih mengalir)*
+**Total Durasi:** **2 menit 25,5 detik (145.5 detik / 8730 frame)** *(tersinkron persis dengan VO neural terbaru `id-ID-ArdiNeural`)*
 
 ---
 

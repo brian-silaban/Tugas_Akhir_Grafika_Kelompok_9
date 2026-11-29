@@ -28,10 +28,10 @@ const Scene2Inner: React.FC = () => {
   const { fps } = useVideoConfig();
   const voStart = Math.round(0.3 * fps); // 18
 
-  // 6.1s -> 12.1s: Typewriter message in Alice phone
+  // Typewriter aligned with VO "Nak, resep Krabby Patty: daging segar dan saus spesial!"
   const typeProgress = interpolate(
     frame,
-    [Math.round(6.1 * fps), Math.round(12.1 * fps)],
+    [Math.round(7.5 * fps), Math.round(11.5 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -39,38 +39,38 @@ const Scene2Inner: React.FC = () => {
     },
   );
 
-  // Squash-and-stretch on bubble entry (6.0s) and packet launch (13.0s)
+  // Squash-and-stretch on bubble entry (7.4s) and packet launch (13.5s)
   const bubbleEnterX = interpolate(
     frame,
-    [Math.round(6.0 * fps), Math.round(6.18 * fps), Math.round(6.38 * fps), Math.round(6.55 * fps)],
+    [Math.round(7.4 * fps), Math.round(7.58 * fps), Math.round(7.78 * fps), Math.round(7.95 * fps)],
     [0.72, 1.09, 0.96, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const bubbleEnterY = interpolate(
     frame,
-    [Math.round(6.0 * fps), Math.round(6.18 * fps), Math.round(6.38 * fps), Math.round(6.55 * fps)],
+    [Math.round(7.4 * fps), Math.round(7.58 * fps), Math.round(7.78 * fps), Math.round(7.95 * fps)],
     [1.18, 0.9, 1.04, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const sendRecoilX = interpolate(
     frame,
-    [Math.round(12.95 * fps), Math.round(13.12 * fps), Math.round(13.35 * fps)],
+    [Math.round(13.45 * fps), Math.round(13.62 * fps), Math.round(13.85 * fps)],
     [1, 1.08, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const sendRecoilY = interpolate(
     frame,
-    [Math.round(12.95 * fps), Math.round(13.12 * fps), Math.round(13.35 * fps)],
+    [Math.round(13.45 * fps), Math.round(13.62 * fps), Math.round(13.85 * fps)],
     [1, 0.93, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const bubbleScaleX = bubbleEnterX * sendRecoilX;
   const bubbleScaleY = bubbleEnterY * sendRecoilY;
 
-  // 13.0s -> 17.7s: Plaintext packet launches left -> right toward Laptop Merah
+  // Plaintext packet launches left -> right toward mysterious hacker laptop
   const packetProgress = interpolate(
     frame,
-    [Math.round(13.0 * fps), Math.round(17.7 * fps)],
+    [Math.round(13.5 * fps), Math.round(17.5 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -79,12 +79,12 @@ const Scene2Inner: React.FC = () => {
     },
   );
   const showPacket =
-    frame >= Math.round(13.0 * fps) && frame <= Math.round(17.9 * fps);
+    frame >= Math.round(13.5 * fps) && frame <= Math.round(17.7 * fps);
 
-  // 17.3s -> 20.1s: Red scanning bar on Laptop Merah, then intercepted!
+  // Red scanning bar, then intercepted right on "membacanya dengan mudah!"
   const scanProgress = interpolate(
     frame,
-    [Math.round(17.3 * fps), Math.round(20.1 * fps)],
+    [Math.round(17.2 * fps), Math.round(19.0 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -93,9 +93,9 @@ const Scene2Inner: React.FC = () => {
   );
 
   const laptopState =
-    frame >= Math.round(20.1 * fps)
+    frame >= Math.round(19.0 * fps)
       ? "intercepted"
-      : frame >= Math.round(17.1 * fps)
+      : frame >= Math.round(17.0 * fps)
         ? "scanning"
         : "idle";
 
@@ -106,7 +106,7 @@ const Scene2Inner: React.FC = () => {
   });
 
   const phoneMode =
-    frame < Math.round(6.0 * fps)
+    frame < Math.round(7.4 * fps)
       ? "idle"
       : typeProgress < 1
         ? "typewriter"
@@ -230,86 +230,78 @@ const Scene2Inner: React.FC = () => {
           captions={[
             {
               text: "Semua bermula dari pesan asli",
-              startMs: 250,
-              endMs: 1850,
-              timestampMs: 1050,
+              startMs: 100,
+              endMs: 1460,
+              timestampMs: 780,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "yang disebut Plaintext,",
-              startMs: 1900,
-              endMs: 3450,
-              timestampMs: 2675,
+              startMs: 1460,
+              endMs: 2650,
+              timestampMs: 2055,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "teks yang masih bisa dibaca manusia.",
-              startMs: 3550,
-              endMs: 5750,
-              timestampMs: 4650,
+              startMs: 2850,
+              endMs: 4700,
+              timestampMs: 3775,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "Misalnya, Tuan Krabs ngetik ke SpongeBob:",
-              startMs: 5850,
-              endMs: 7850,
-              timestampMs: 6850,
+              text: "Misalnya Tuan Krabs ngetik ke SpongeBob:",
+              startMs: 5450,
+              endMs: 7250,
+              timestampMs: 6350,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Nak, resep Krabby Patty: daging segar & saus spesial!",
-              startMs: 7950,
-              endMs: 12700,
-              timestampMs: 10325,
+              startMs: 7450,
+              endMs: 11200,
+              timestampMs: 9325,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "Bayangkan kalau dikirim tanpa enkripsi.",
-              startMs: 12800,
-              endMs: 16150,
-              timestampMs: 14475,
+              text: "Bayangkan kalau dikirim polos tanpa enkripsi.",
+              startMs: 11900,
+              endMs: 15450,
+              timestampMs: 13675,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Penyadap misterius di jaringan",
-              startMs: 16250,
-              endMs: 17900,
-              timestampMs: 17075,
+              startMs: 16200,
+              endMs: 17610,
+              timestampMs: 16905,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "bisa langsung menyalin",
-              startMs: 17950,
-              endMs: 19150,
-              timestampMs: 18550,
-              confidence: null,
-              pageBreakAfter: true,
-            },
-            {
-              text: "dan membacanya dengan mudah!",
-              startMs: 19200,
-              endMs: 20480,
-              timestampMs: 19840,
+              text: "bisa langsung menyalin dan membacanya dengan mudah!",
+              startMs: 17610,
+              endMs: 19950,
+              timestampMs: 18780,
               confidence: null,
             },
           ]}
         />
       </Sequence>
 
-      <Sequence from={Math.round(6.1 * fps)} durationInFrames={Math.round(5.8 * fps)} layout="none">
+      <Sequence from={Math.round(7.5 * fps)} durationInFrames={Math.round(4.1 * fps)} layout="none">
         <Audio name="SFX Typing" src={SFX_TYPING} volume={0.22} />
       </Sequence>
-      <Sequence from={Math.round(13.0 * fps)} layout="none">
+      <Sequence from={Math.round(13.5 * fps)} layout="none">
         <Audio name="SFX Packet Launch" src={SFX_WHOOSH} volume={0.28} />
       </Sequence>
-      <Sequence from={Math.round(20.1 * fps)} layout="none">
+      <Sequence from={Math.round(19.0 * fps)} layout="none">
         <Audio name="SFX Intercept Alert" src={SFX_ALERT} volume={0.32} />
       </Sequence>
     </AbsoluteFill>
