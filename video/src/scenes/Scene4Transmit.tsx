@@ -167,7 +167,7 @@ const Scene4Inner: React.FC = () => {
       {/* Alice Phone (Far Left) */}
       <div style={{ position: "absolute", left: 325, top: 205 }}>
         <PhoneMockup
-          owner="alice"
+          owner="krabs"
           mode="ciphertext"
           badgeLabel="CIPHERTEXT"
           badgeTone="blue"
@@ -256,7 +256,7 @@ const Scene4Inner: React.FC = () => {
       {/* Bob Phone (Far Right) */}
       <div style={{ position: "absolute", left: 1500, top: 205 }}>
         <PhoneMockup
-          owner="bob"
+          owner="spongebob"
           mode={leg2Progress > 0.92 ? "ciphertext" : "idle"}
           scale={0.54}
         />
@@ -341,7 +341,7 @@ const Scene4Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "Si penyadap langsung nyoba nyegat...",
+              text: "Si penyadap misterius nyoba nyegat...",
               startMs: 5650,
               endMs: 8050,
               timestampMs: 6850,

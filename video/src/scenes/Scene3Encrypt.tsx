@@ -169,7 +169,7 @@ const Scene3Inner: React.FC = () => {
         }}
       >
         <PhoneMockup
-          owner="alice"
+          owner="krabs"
           mode={phoneMode}
           progress={scrambleProgress}
           scrambleSeed={Math.floor(frame / 3)}
@@ -309,7 +309,7 @@ const Scene3Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "Sebelum pesan keluar dari HP,",
+              text: "Sebelum pesan Tuan Krabs keluar,",
               startMs: 5650,
               endMs: 7800,
               timestampMs: 6725,
@@ -389,7 +389,7 @@ const Scene3Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "sebelum meluncur keluar dari HP!",
+              text: "sebelum meluncur keluar ke jaringan!",
               startMs: 26350,
               endMs: 28730,
               timestampMs: 27540,

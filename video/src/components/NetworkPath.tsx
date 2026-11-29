@@ -132,13 +132,13 @@ export const MotionPacket: React.FC<MotionCapsuleProps> = ({
               alignItems: "center",
               justifyContent: "center",
               color: "#FFFFFF",
-              fontSize: 22 * scale,
+              fontSize: 20 * scale,
               fontWeight: 800,
               opacity: alpha,
               boxShadow: isHead ? "0 8px 24px rgba(239, 68, 68, 0.55)" : "none",
             }}
           >
-            4829
+            RESEP
           </div>
         );
       })}

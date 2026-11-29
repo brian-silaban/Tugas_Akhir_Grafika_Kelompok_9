@@ -169,7 +169,7 @@ const Scene5Inner: React.FC = () => {
         }}
       >
         <PhoneMockup
-          owner="bob"
+          owner="spongebob"
           mode={phoneMode}
           progress={decryptProgress}
           scrambleSeed={Math.floor(frame / 3)}
@@ -284,7 +284,7 @@ const Scene5Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "sampai dengan selamat di HP Bob!",
+              text: "sampai dengan selamat di perangkat SpongeBob!",
               startMs: 1900,
               endMs: 3850,
               timestampMs: 2875,
@@ -292,7 +292,7 @@ const Scene5Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "Cuma perangkat Bob yang punya",
+              text: "Cuma perangkat SpongeBob yang punya",
               startMs: 4000,
               endMs: 6350,
               timestampMs: 5175,
@@ -348,7 +348,7 @@ const Scene5Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "Pesan rahasia Alice pun bisa dibaca",
+              text: "Pesan dari Tuan Krabs pun bisa dibaca",
               startMs: 20650,
               endMs: 22500,
               timestampMs: 21575,
@@ -356,7 +356,7 @@ const Scene5Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "Bob dengan aman.",
+              text: "SpongeBob dengan aman.",
               startMs: 22550,
               endMs: 23950,
               timestampMs: 23250,

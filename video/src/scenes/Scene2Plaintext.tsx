@@ -159,7 +159,7 @@ const Scene2Inner: React.FC = () => {
         }}
       >
         <PhoneMockup
-          owner="alice"
+          owner="krabs"
           mode={phoneMode}
           progress={typeProgress}
           badgeLabel="PLAINTEXT"
@@ -253,7 +253,7 @@ const Scene2Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "Misalnya, Alice ngetik ke Bob:",
+              text: "Misalnya, Tuan Krabs ngetik ke SpongeBob:",
               startMs: 5850,
               endMs: 7850,
               timestampMs: 6850,
@@ -261,7 +261,7 @@ const Scene2Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "Kode loker rahasia kita: 4 8 2 9.",
+              text: "Nak, resep Krabby Patty: daging segar & saus spesial!",
               startMs: 7950,
               endMs: 12700,
               timestampMs: 10325,
@@ -277,7 +277,7 @@ const Scene2Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "Laptop penyadap di jaringan",
+              text: "Penyadap misterius di jaringan",
               startMs: 16250,
               endMs: 17900,
               timestampMs: 17075,

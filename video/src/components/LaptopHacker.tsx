@@ -86,6 +86,20 @@ export const LaptopHacker: React.FC<LaptopHackerProps> = ({
           transformOrigin: "top left",
         }}
       >
+        {/* Mysterious hooded silhouette peeking behind laptop lid */}
+        <Img
+          src={staticFile("assets/icons/hacker-mysterious.png")}
+          style={{
+            position: "absolute",
+            left: 196,
+            top: -112 + Math.sin((frame / fps) * 2.2) * 3,
+            width: 148,
+            height: 148,
+            objectFit: "contain",
+            pointerEvents: "none",
+          }}
+        />
+
         <Img
           src={staticFile("assets/icons/laptop-red.png")}
           style={{
@@ -122,12 +136,12 @@ export const LaptopHacker: React.FC<LaptopHackerProps> = ({
             <span
               style={{
                 color: "#FCA5A5",
-                fontSize: 22,
+                fontSize: 21,
                 fontWeight: 700,
                 letterSpacing: 1.5,
               }}
             >
-              PENYADAP JARINGAN...
+              PENYADAP MISTERIUS...
             </span>
           ) : null}
 
@@ -148,12 +162,12 @@ export const LaptopHacker: React.FC<LaptopHackerProps> = ({
             <>
               <Img
                 src={staticFile("assets/icons/eye-open.png")}
-                style={{ width: 92, height: 62, objectFit: "contain" }}
+                style={{ width: 84, height: 56, objectFit: "contain" }}
               />
               <span
                 style={{
                   color: "#FCA5A5",
-                  fontSize: 18,
+                  fontSize: 17,
                   fontWeight: 700,
                 }}
               >
@@ -164,14 +178,14 @@ export const LaptopHacker: React.FC<LaptopHackerProps> = ({
                   fontFamily: monoFont,
                   color: "#FFFFFF",
                   backgroundColor: "rgba(239, 68, 68, 0.35)",
-                  padding: "6px 16px",
+                  padding: "6px 14px",
                   borderRadius: 10,
                   border: "2px solid #EF4444",
-                  fontSize: 28,
+                  fontSize: 20,
                   fontWeight: 700,
                 }}
               >
-                &quot;4829&quot;
+                &quot;Resep Krabby Patty&quot;
               </span>
             </>
           ) : null}

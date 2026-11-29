@@ -34,56 +34,56 @@
 | **Scene 6** | `02:25 – 02:45` | 20 dtk | `14.21 dtk` | `02:25.8` | `assets/audio/vo/vo_scene6.mp3` |
 | **Total** | `00:00 – 02:45` | **165 dtk** | **131.55 dtk** | — | 6 file (`44.1 kHz, 128 kbps`) |
 
-### Scene 1 — Hook & Masalah (`00:00 – 00:22` | 22 detik | VO: `15.88 dtk`)
-* **Narasi VO (~41 kata):**  
-  *"Setiap hari kita kirim ratusan chat pribadi lewat HP. Tapi pernah kepikiran nggak, pas kamu pencet tombol kirim di Wi-Fi kafe... sebenarnya pesanmu langsung sampai ke temanmu, atau ada yang bisa ngintip di tengah jalan? Ayo kita intip di balik layar!"*
+### Scene 1: Hook & Masalah (`00:00-00:19` | 18.75 detik)
+* **Narasi VO (~43 kata):**  
+  *"Setiap hari kita kirim ratusan chat pribadi lewat HP maupun laptop. Tapi pernah kepikiran nggak, pas kamu pencet tombol kirim di Wi-Fi kafe... sebenarnya pesanmu langsung sampai ke temanmu, atau ada yang bisa ngintip di tengah jalan? Ayo kita intip di balik layar!"*
 * **Visual & Aksi:**
-  * `00:00–00:07`: **Host** muncul besar di tengah layar menyapa penonton (mata berkedip, mulut bicara sederhana, tangan melambai).
-  * `00:07–00:16`: Kamera *zoom-out*, Host bergeser/mengecil ke pojok kiri bawah; muncul **HP Pengirim (Alice)** di sisi kiri, **HP Penerima (Bob)** di sisi kanan, dan di tengah jalur horizontal muncul **Server** (tengah-atas) serta **Laptop Merah (Penyadap)** (tengah-bawah) dengan radar merah berkedip.
-  * `00:16–00:22`: Judul *"BEHIND THE MESSAGE"* muncul membal di atas, lalu transisi ke Scene 2.
-* **Grafika Komputer:** `ctx.scale` + *easing* (`easeOutBack`), garis putus-putus bergerak (`lineDashOffset`), radar *alpha fade*.
+  * `00:00-00:07`: **Host** muncul besar di tengah layar menyapa penonton (mata berkedip, mulut bicara, tangan melambai).
+  * `00:07-00:15`: Kamera *zoom-out*, Host bergeser ke pojok kiri bawah; muncul **Perangkat Pengirim (Tuan Krabs)** di sisi kiri, **Perangkat Penerima (SpongeBob)** di sisi kanan, dan di tengah jalur horizontal muncul **Server** (tengah-atas) serta **Laptop Merah + Sosok Penyadap Misterius** (tengah-bawah) dengan radar merah berkedip.
+  * `00:15-00:19`: Judul *"BEHIND THE MESSAGE"* muncul membal di atas, lalu transisi ke Scene 2.
+* **Grafika Komputer:** `scale` + *easing* (`easeOutBack`), garis putus-putus bergerak (`strokeDashoffset`), radar *alpha fade*.
 
-### Scene 2 — Plaintext & Bahaya Tanpa Enkripsi (`00:22 – 00:48` | 26 detik | VO: `20.48 dtk`)
-* **Narasi VO (~45 kata):**  
-  *"Semua bermula dari pesan asli yang disebut **Plaintext**—teks yang masih bisa dibaca manusia. Misalnya Alice ngetik ke Bob: 'Kode loker rahasia kita: 4829.' Nah, bayangkan kalau pesan ini dikirim polos tanpa enkripsi. Laptop penyadap di jaringan bisa langsung menyalin dan membacanya dengan mudah!"*
+### Scene 2: Plaintext & Bahaya Tanpa Enkripsi (`00:19-00:40` | 22.00 detik)
+* **Narasi VO (~48 kata):**  
+  *"Semua bermula dari pesan asli yang disebut **Plaintext**, teks yang masih bisa dibaca manusia. Misalnya Tuan Krabs ngetik ke SpongeBob: 'Nak, resep Krabby Patty: daging segar dan saus spesial!' Nah, bayangkan kalau pesan ini dikirim polos tanpa enkripsi. Penyadap misterius di jaringan bisa langsung menyalin dan membacanya dengan mudah!"*
 * **Visual & Aksi:**
-  * `00:22–00:34`: **Host** tampil *waist-up* di pojok kiri bawah (di atas area subtitle), tangan kanan menunjuk ke **HP Pengirim** di sisi kiri-tengah layar. Di dalam layar HP muncul animasi ketik (*typewriter*): `"Kode loker rahasia kita: 4829."` dengan label **`PLAINTEXT`**.
-  * `00:34–00:48`: Simulasi jalur polos (garis merah): pesan meluncur ke kanan melewati **Laptop Merah** di sisi kanan → layar Laptop Merah memindai dengan garis merah dan menampilkan teks `"4829"` + ikon mata terbuka (berhasil diintip).
+  * `00:19-00:31`: **Host** tampil *waist-up* di pojok kiri bawah, tangan kanan menunjuk ke **Perangkat Tuan Krabs**. Muncul animasi ketik (*typewriter*): `"Nak, resep Krabby Patty: daging segar & saus spesial!"` dengan label **`PLAINTEXT`**.
+  * `00:31-00:40`: Simulasi jalur polos (garis merah): paket bertuliskan `"RESEP"` meluncur melewati **Laptop Merah & Sosok Penyadap Misterius** di kanan -> layar memindai dan menampilkan teks `"Resep Krabby Patty"` + ikon mata terbuka (berhasil diintip).
 * **Grafika Komputer:** Rigging lengan Host menunjuk (`translate` + `rotate`), *typewriter*, *squash & stretch* bubble chat, *scanning bar*.
 
-### Scene 3 — Proses Enkripsi di Perangkat Pengirim (`00:48 – 01:22` | 34 detik | VO: `28.73 dtk`)
+### Scene 3: Proses Enkripsi di Perangkat Pengirim (`00:40-01:11` | 30.75 detik)
 * **Narasi VO (~68 kata):**  
-  *"Nah, biar hal kayak tadi nggak kejadian, di sinilah **End-to-End Encryption** jadi penyelamat! Sebelum pesan Alice keluar dari HP, sistem langsung menjalankan proses **Enkripsi**. Lewat pertukaran kunci, terbentuklah kunci sesi rahasia yang cuma diketahui pengirim dan penerima. Hasilnya? Teks asli tadi langsung diacak jadi **Ciphertext** — kumpulan kode aneh yang nggak bakal ada artinya buat orang lain. Pesan pun langsung dikunci rapat di dalam kapsul sebelum meluncur keluar dari HP!"*
+  *"Nah, biar hal kayak tadi nggak kejadian, di sinilah **End-to-End Encryption** jadi penyelamat! Sebelum pesan Tuan Krabs keluar, sistem langsung menjalankan proses **Enkripsi**. Lewat pertukaran kunci, terbentuklah kunci sesi rahasia yang cuma diketahui pengirim dan penerima. Hasilnya? Teks asli tadi langsung diacak jadi **Ciphertext**, kumpulan kode aneh yang nggak bakal ada artinya buat orang lain. Pesan pun langsung dikunci rapat di dalam kapsul sebelum meluncur keluar ke jaringan!"*
 * **Visual & Aksi:**
-  * `00:48–00:58`: Layar rewind cepat kembali ke HP Pengirim. Host mengacungkan/menunjuk ikon gembok. Muncul label **`END-TO-END ENCRYPTION`**.
-  * `00:58–01:10`: **Kunci Emas** berputar mengorbit layar HP Pengirim.
-  * `01:10–01:22`: Teks `"Kode loker rahasia kita: 4829."` beranimasi *text scrambling* berubah menjadi ciphertext ilustrasi `"#9x!Q7@mP2$vL8*kR4"` *(beri keterangan kecil: \*ilustrasi)* lalu terbungkus kapsul dengan **Gembok Terkunci**.
-* **Grafika Komputer:** Orbit trigonometri (`sin`/`cos`), rotasi kunci, *procedural text scrambling*, *particle burst*.
+  * `00:40-00:50`: Badge `◀◀ REWIND` muncul singkat di kanan atas. Muncul label **`END-TO-END ENCRYPTION: PROSES ENKRIPSI`**.
+  * `00:50-01:02`: **Kunci Emas** berputar mengorbit perangkat Tuan Krabs.
+  * `01:02-01:11`: Teks `"Nak, resep Krabby Patty: daging segar & saus spesial!"` beranimasi *text scrambling* menjadi ciphertext ilustrasi `"#9x!Q7@mP2$vL8*kR4"` *(beri keterangan kecil: \*ilustrasi ciphertext)* lalu disegel **Gembok Terkunci** dan meluncur ke kapsul.
+* **Grafika Komputer:** Orbit trigonometri (`sin`/`cos` + depth z-order), rotasi kunci, *procedural text scrambling*, *particle burst*.
 
-### Scene 4 — Transmisi Melewati Laptop Merah & Server (`01:22 – 01:56` | 34 detik | VO: `28.29 dtk`)
+### Scene 4: Transmisi Melewati Penyadap Misterius & Server (`01:11-01:41` | 30.00 detik)
 * **Narasi VO (~72 kata):**  
-  *"Sekarang, kapsul **Ciphertext** ini meluncur lewat jaringan. Lihat deh pas melewati **Laptop Merah**! Si penyadap langsung nyoba nyegat datanya... eh, yang muncul di layarnya cuma kode acak dan peringatan error! Gagal total! Lanjut, paketnya tiba di **Server**. Terus, Server bisa baca nggak? Nggak bisa juga! Pada **End-to-End Encryption**, Server itu cuma kayak kurir yang meneruskan paket. Karena nggak punya kunci pembukanya, Server pun nggak bisa ngintip isi pesanmu."*
+  *"Sekarang, kapsul **Ciphertext** ini meluncur lewat jaringan. Lihat deh pas melewati **Laptop Merah**! Si penyadap misterius langsung nyoba nyegat datanya... eh, yang muncul di layarnya cuma kode acak dan peringatan error! Gagal total! Lanjut, paketnya tiba di **Server**. Terus, Server bisa baca nggak? Nggak bisa juga! Pada **End-to-End Encryption**, Server itu cuma kayak kurir yang meneruskan paket. Karena nggak punya kunci pembukanya, Server pun nggak bisa ngintip isi pesanmu."*
 * **Visual & Aksi:**
-  * `01:22–01:39`: Kapsul meluncur dari kiri ke kanan sepanjang jalur melengkung (dari HP Pengirim menuju area tengah). **Laptop Merah** menembakkan gelombang radar penangkap → di layar Laptop Merah cuma tampil `"#9x!Q7@mP2$vL8*kR4"` lalu laptop **bergetar (`shake`)** dan berkedip merah bertuliskan **`ERROR / UNREADABLE`**. Host di pojok kiri bawah tersenyum mengangguk.
-  * `01:39–01:56`: Kapsul masuk ke **Server**. Lampu Server berkedip saat *routing* alamat tujuan, menampilkan ikon tidak punya kunci, lalu meneruskan kapsul ke HP Penerima.
-* **Grafika Komputer:** Kurva Bézier, *motion trail/afterimage*, *shake animation*, *ripple effect*.
+  * `01:11-01:26`: Kapsul meluncur dari kiri ke kanan sepanjang jalur melengkung. **Laptop Merah + Sosok Penyadap Misterius** mencoba menyadap -> layar hanya menampilkan `"#9x!Q7@mP2$vL8*kR4"` lalu laptop **bergetar (`shake`)** dengan **`ERROR / UNREADABLE`**. Host tersenyum puas.
+  * `01:26-01:41`: Kapsul masuk ke **Server** dengan efek *routing ripple*, muncul lencana **`TANPA KUNCI`**, lalu kapsul diteruskan ke perangkat SpongeBob.
+* **Grafika Komputer:** Kurva Bézier 2 segmen, *motion trail/afterimage*, *shake animation*, *routing ripple effect*.
 
-### Scene 5 — Proses Dekripsi di Perangkat Penerima (`01:56 – 02:25` | 29 detik | VO: `23.95 dtk`)
+### Scene 5: Proses Dekripsi di Perangkat Penerima (`01:41-02:06` | 25.75 detik)
 * **Narasi VO (~64 kata):**  
-  *"Akhirnya, kapsul pesan ini sampai dengan selamat di HP Bob! Nah, cuma perangkat Bob yang punya kunci rahasia pasangan yang cocok buat ngebuka segelnya. Begitu kuncinya masuk dan diputar, sistem langsung menjalankan proses **Dekripsi** — kebalikan dari enkripsi tadi. Dalam sekejap, kode acak **Ciphertext** langsung kebuka dan balik lagi jadi **Plaintext**! Pesan rahasia Alice pun bisa dibaca Bob dengan aman."*
+  *"Akhirnya, kapsul pesan ini sampai dengan selamat di perangkat SpongeBob! Nah, cuma perangkat SpongeBob yang punya kunci rahasia pasangan yang cocok buat ngebuka segelnya. Begitu kuncinya masuk dan diputar, sistem langsung menjalankan proses **Dekripsi**, kebalikan dari enkripsi tadi. Dalam sekejap, kode acak **Ciphertext** langsung kebuka dan balik lagi jadi **Plaintext**! Pesan dari Tuan Krabs pun bisa dibaca SpongeBob dengan aman."*
 * **Visual & Aksi:**
-  * `01:56–02:05`: Fokus ke **HP Penerima (Bob)**. Kapsul terkunci masuk ke layar HP; **Kunci Emas** milik perangkat Bob muncul.
-  * `02:05–02:15`: Kunci masuk ke gembok, berputar 90°, gembok berubah terbuka (`lock-open.png`) dengan kilau partikel.
-  * `02:15–02:25`: Teks acak terurai balik (*reverse scrambling*) menjadi `"Kode loker rahasia kita: 4829."` dan HP Penerima membal halus dengan tanda centang hijau.
-* **Grafika Komputer:** Interpolasi `easeOutElastic` / `easeOutBack`, transformasi gabungan (translasi + rotasi + skala), *reverse text scrambling*.
+  * `01:41-01:50`: Fokus ke **Perangkat Penerima (SpongeBob)**. Kapsul terkunci masuk ke layar; **Kunci Emas** perangkat SpongeBob muncul dari kanan.
+  * `01:50-01:54`: Gerigi kunci masuk tepat ke lubang gembok, berputar 90° searah jarum jam, gembok terbuka (`lock-open.png`) dengan kilau partikel.
+  * `01:54-02:06`: Teks acak terurai balik (*reverse scrambling*) menjadi `"Nak, resep Krabby Patty: daging segar & saus spesial!"` disertai tanda centang hijau **`Pesan Aman!`**.
+* **Grafika Komputer:** Transformasi gabungan (translasi + rotasi pivot + flip), *particle burst*, *reverse text scrambling*, *squash & stretch*.
 
-### Scene 6 — Penutup & Pesan Edukasi (`02:25 – 02:45` | 20 detik | VO: `14.21 dtk`)
+### Scene 6: Penutup & Pesan Edukasi (`02:06-02:23` | 17.00 detik)
 * **Narasi VO (~33 kata):**  
-  *"Jadi, **End-to-End Encryption** memastikan hanya pengirim dan penerima yang bisa membaca pesan—bukan penyadap, bukan pula server. Pastikan fitur enkripsi di aplikasimu aktif, dan jaga selalu keamanan perangkatmu! Terima kasih sudah menonton."*
+  *"Jadi, **End-to-End Encryption** memastikan hanya pengirim dan penerima yang bisa membaca pesan, bukan penyadap, bukan pula server. Pastikan fitur enkripsi di aplikasimu aktif, dan jaga selalu keamanan perangkatmu! Terima kasih sudah menonton."*
 * **Visual & Aksi:**
-  * `02:25–02:36`: **Host** kembali ke tengah atas; di bawahnya muncul 4 kartu ringkas berjajar horizontal secara berurutan: `1. Plaintext` → `2. Enkripsi` → `3. Aman di Jalur` → `4. Dekripsi`.
-  * `02:36–02:45`: Ikon **Perisai (`shield-check.png`)** membesar di tengah, kredit anggota kelompok & judul **"Behind the Message"**, lalu *fade-out*.
-* **Grafika Komputer:** *Camera zoom-out*, *staggered card animation*, *alpha fade-out*.
+  * `02:06-02:15`: **Host** di panggung atas; di bawahnya muncul 4 kartu ringkas berjajar horizontal secara berurutan: `1. Plaintext` -> `2. Enkripsi` -> `3. Aman di Jalur` -> `4. Dekripsi`.
+  * `02:15-02:23`: Ikon **Perisai (`shield-check.png`)** membesar di tengah, kredit anggota kelompok & judul **"Behind the Message"**, Host melambai, lalu *fade-out*.
+* **Grafika Komputer:** *Staggered card animation*, *soft waist fade*, *smooth wave rigging*, *alpha fade-out*.
 
 ---
 
@@ -130,8 +130,9 @@ Seluruh aset disimpan langsung di dalam folder `assets/`:
 11. `warning-error.png` — Ikon peringatan `ERROR` untuk Laptop Merah (Scene 4).
 12. `no-key.png` — Ikon tidak punya kunci di atas Server (Scene 4).
 13. `check-badge.png` — Lencana centang hijau aman saat dekripsi selesai (Scene 5).
-14. `avatar-alice.png` — Avatar profil Alice untuk header layar HP pengirim.
-15. `avatar-bob.png` — Avatar profil Bob untuk header layar HP penerima.
+14. `avatar-krabs.png` (dan cadangan lama `avatar-alice.png`): Avatar profil kartun Tuan Krabs untuk header layar perangkat pengirim.
+15. `avatar-spongebob.png` (dan cadangan lama `avatar-bob.png`): Avatar profil kartun SpongeBob untuk header layar perangkat penerima.
+16. `hacker-mysterious.png`: Sosok penyadap misterius bertudung gelap beraksen merah di belakang Laptop Merah.
 
 ### `assets/audio/vo/` (Voice-Over Final — 6 File MP3 + 1 Master)
 Disimpan sebagai audio terpisah per scene (`44.1 kHz, 128 kbps`, total `131.55 dtk`), dipecah *lossless* dari master `voice_over_full.mp3`:

@@ -2,7 +2,8 @@ import React from "react";
 import { Img, staticFile } from "remotion";
 import { headingFont, monoFont } from "../fonts";
 
-export const PLAINTEXT_MESSAGE = "Kode loker rahasia kita: 4829.";
+export const PLAINTEXT_MESSAGE =
+  "Nak, resep Krabby Patty: daging segar & saus spesial!";
 export const CIPHERTEXT_MESSAGE = "#9x!Q7@mP2$vL8*kR4";
 const SCRAMBLE_POOL = "!@#$%^&*0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
@@ -52,7 +53,7 @@ export type PhoneMessageMode =
   | "decrypted";
 
 type PhoneMockupProps = {
-  readonly owner: "alice" | "bob";
+  readonly owner: "krabs" | "spongebob";
   readonly mode: PhoneMessageMode;
   readonly progress?: number; // 0..1 for typewriter / scrambling
   readonly scrambleSeed?: number;
@@ -93,11 +94,11 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
   scale = 0.62,
   style,
 }) => {
-  const isAlice = owner === "alice";
-  const avatarSrc = isAlice
-    ? staticFile("assets/icons/avatar-alice.png")
-    : staticFile("assets/icons/avatar-bob.png");
-  const ownerName = isAlice ? "Alice (Pengirim)" : "Bob (Penerima)";
+  const isSender = owner === "krabs";
+  const avatarSrc = isSender
+    ? staticFile("assets/icons/avatar-krabs.png")
+    : staticFile("assets/icons/avatar-spongebob.png");
+  const ownerName = isSender ? "Tuan Krabs (Pengirim)" : "SpongeBob (Penerima)";
 
   let displayedText = "";
   let isCipherStyle = false;
@@ -194,7 +195,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
               <span
                 style={{
                   color: "#F8FAFC",
-                  fontSize: 24,
+                  fontSize: 21,
                   fontWeight: 800,
                 }}
               >
@@ -237,7 +238,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
             {badgeLabel ? (
               <div
                 style={{
-                  alignSelf: isAlice ? "flex-end" : "flex-start",
+                  alignSelf: isSender ? "flex-end" : "flex-start",
                   padding: "6px 14px",
                   borderRadius: 999,
                   backgroundColor: badgeColors.bg,
@@ -255,13 +256,13 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
             {mode !== "idle" ? (
               <div
                 style={{
-                  alignSelf: isAlice ? "flex-end" : "flex-start",
+                  alignSelf: isSender ? "flex-end" : "flex-start",
                   width: "92%",
-                  padding: "22px 22px",
+                  padding: "20px 20px",
                   borderRadius: 22,
                   backgroundColor: isCipherStyle
                     ? "#1E293B"
-                    : isAlice
+                    : isSender
                       ? "#2563EB"
                       : "#0F766E",
                   border: isCipherStyle
@@ -272,13 +273,13 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
                   flexDirection: "column",
                   gap: 10,
                   scale: `${bubbleScaleX} ${bubbleScaleY}`,
-                  transformOrigin: isAlice ? "right center" : "left center",
+                  transformOrigin: isSender ? "right center" : "left center",
                 }}
               >
                 <span
                   style={{
                     fontFamily: isCipherStyle ? monoFont : headingFont,
-                    fontSize: isCipherStyle ? 21.5 : 26,
+                    fontSize: isCipherStyle ? 21.5 : 22.5,
                     fontWeight: 700,
                     lineHeight: 1.38,
                     color: isCipherStyle ? "#38BDF8" : "#FFFFFF",
@@ -312,7 +313,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
                   fontWeight: 700,
                 }}
               >
-                {isAlice ? "Menunggu pesan..." : "Kotak masuk Bob"}
+                {isSender ? "Menunggu pesan..." : "Kotak masuk SpongeBob"}
               </div>
             )}
 

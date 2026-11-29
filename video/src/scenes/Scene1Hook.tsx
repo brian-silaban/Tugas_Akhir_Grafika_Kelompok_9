@@ -197,7 +197,7 @@ const Scene1Inner: React.FC = () => {
             }}
           >
             <PhoneMockup
-              owner="alice"
+              owner="krabs"
               mode="idle"
               badgeTone="neutral"
               scale={0.54}
@@ -263,7 +263,7 @@ const Scene1Inner: React.FC = () => {
             }}
           >
             <PhoneMockup
-              owner="bob"
+              owner="spongebob"
               mode="idle"
               badgeTone="neutral"
               scale={0.54}
@@ -362,7 +362,7 @@ const Scene1Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "ratusan chat pribadi lewat HP.",
+              text: "ratusan chat pribadi lewat HP maupun laptop.",
               startMs: 1600,
               endMs: 3300,
               timestampMs: 2450,

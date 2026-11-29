@@ -57,6 +57,9 @@ grafika/
 │       ├── warning-error.png
 │       ├── no-key.png
 │       ├── check-badge.png
+│       ├── avatar-krabs.png
+│       ├── avatar-spongebob.png
+│       ├── hacker-mysterious.png
 │       ├── avatar-alice.png
 │       └── avatar-bob.png
 ├── documentation/                                   # Dokumen naskah, perencanaan, & proses produksi
@@ -116,18 +119,18 @@ Penjelasan ringkas tiap folder:
 
 Pacing video dirapatkan agar mengalir lancar tanpa jeda diam berlebih antar-scene (dengan lima transisi `fade` berdurasi 15 frame / `0.25 detik` di `BehindTheMessage.tsx`):
 
-1. **Scene 1 — Hook & Masalah ([`Scene1Hook.tsx`](video/src/scenes/Scene1Hook.tsx) | `1125 frame` / `18.75 dtk`)**  
-   Host menyapa di kafe Wi-Fi (`bg-cafe.png`), lalu kamera *zoom-out* masuk ke dunia jaringan (`bg-network.png`) menampilkan HP Alice (kiri), Server & Laptop Merah beradar (tengah), HP Bob (kanan), dan judul *"BEHIND THE MESSAGE"*.
-2. **Scene 2 — Plaintext & Bahaya Tanpa Enkripsi ([`Scene2Plaintext.tsx`](video/src/scenes/Scene2Plaintext.tsx) | `1320 frame` / `22.00 dtk`)**  
-   Host menunjuk HP Alice yang mengetik `"Kode loker rahasia kita: 4829."` (**PLAINTEXT**). Saat dikirim polos melewati jaringan, Laptop Merah memindai paket dan langsung mencuri isinya.
-3. **Scene 3 — Proses Enkripsi di HP Pengirim ([`Scene3Encrypt.tsx`](video/src/scenes/Scene3Encrypt.tsx) | `1845 frame` / `30.75 dtk`)**  
-   *Rewind* singkat ke HP Alice, kunci emas mengorbit HP (*pertukaran kunci*), lalu teks diacak (*text scrambling*) menjadi **Ciphertext** dan disegel gembok dengan ledakan partikel ke dalam kapsul terenkripsi.
-4. **Scene 4 — Transmisi Melewati Laptop Merah & Server ([`Scene4Transmit.tsx`](video/src/scenes/Scene4Transmit.tsx) | `1800 frame` / `30.00 dtk`)**  
-   Kapsul terenkripsi meluncur di jalur Bézier. Laptop Merah mencoba menyadap namun gagal (`ERROR` & bergetar). Paket diteruskan lewat Server yang bertindak hanya sebagai kurir (**TANPA KUNCI**).
-5. **Scene 5 — Proses Dekripsi di HP Penerima ([`Scene5Decrypt.tsx`](video/src/scenes/Scene5Decrypt.tsx) | `1545 frame` / `25.75 dtk`)**  
-   Kapsul tiba di HP Bob. Kunci emas Bob masuk dan berputar 90° membuka gembok, lalu *ciphertext* terurai balik (*reverse scrambling*) menjadi pesan asli disertai lencana centang hijau.
-6. **Scene 6 — Penutup & Pesan Edukasi ([`Scene6Outro.tsx`](video/src/scenes/Scene6Outro.tsx) | `1020 frame` / `17.00 dtk`)**  
-   Host merangkum 4 langkah (`Plaintext` → `Enkripsi` → `Aman di Jalur` → `Dekripsi`), dilanjutkan perisai keamanan, kredit nama tim, dan *fade-out*.
+1. **Scene 1: Hook & Masalah ([`Scene1Hook.tsx`](video/src/scenes/Scene1Hook.tsx) | `1125 frame` / `18.75 dtk`)**  
+   Host menyapa di kafe Wi-Fi (`bg-cafe.png`), lalu kamera *zoom-out* masuk ke dunia jaringan (`bg-network.png`) menampilkan perangkat Tuan Krabs (kiri), Server & Laptop Merah + sosok penyadap misterius beradar (tengah), perangkat SpongeBob (kanan), dan judul *"BEHIND THE MESSAGE"*.
+2. **Scene 2: Plaintext & Bahaya Tanpa Enkripsi ([`Scene2Plaintext.tsx`](video/src/scenes/Scene2Plaintext.tsx) | `1320 frame` / `22.00 dtk`)**  
+   Host menunjuk perangkat Tuan Krabs yang mengetik `"Nak, resep Krabby Patty: daging segar & saus spesial!"` (**PLAINTEXT**). Saat dikirim polos melewati jaringan, penyadap misterius memindai paket dan langsung mencuri resep Krabby Patty.
+3. **Scene 3: Proses Enkripsi di Perangkat Pengirim ([`Scene3Encrypt.tsx`](video/src/scenes/Scene3Encrypt.tsx) | `1845 frame` / `30.75 dtk`)**  
+   *Rewind* singkat ke perangkat Tuan Krabs, kunci emas mengorbit layar (*pertukaran kunci*), lalu teks diacak (*text scrambling*) menjadi **Ciphertext** dan disegel gembok dengan ledakan partikel ke dalam kapsul terenkripsi.
+4. **Scene 4: Transmisi Melewati Penyadap Misterius & Server ([`Scene4Transmit.tsx`](video/src/scenes/Scene4Transmit.tsx) | `1800 frame` / `30.00 dtk`)**  
+   Kapsul terenkripsi meluncur di jalur Bézier. Sosok penyadap misterius mencoba menyadap namun gagal (`ERROR` & bergetar). Paket diteruskan lewat Server dengan efek *routing ripple* tanpa kunci (**TANPA KUNCI**).
+5. **Scene 5: Proses Dekripsi di Perangkat Penerima ([`Scene5Decrypt.tsx`](video/src/scenes/Scene5Decrypt.tsx) | `1545 frame` / `25.75 dtk`)**  
+   Kapsul tiba di perangkat SpongeBob. Kunci emas SpongeBob masuk tepat ke lubang gembok dan berputar 90°, lalu *ciphertext* terurai balik (*reverse scrambling*) menjadi pesan asli disertai lencana centang hijau.
+6. **Scene 6: Penutup & Pesan Edukasi ([`Scene6Outro.tsx`](video/src/scenes/Scene6Outro.tsx) | `1020 frame` / `17.00 dtk`)**  
+   Host merangkum 4 langkah (`Plaintext` -> `Enkripsi` -> `Aman di Jalur` -> `Dekripsi`), dilanjutkan perisai keamanan, kredit nama tim, dan *fade-out*.
 
 ---
 

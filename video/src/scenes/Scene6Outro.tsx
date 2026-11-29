@@ -224,7 +224,7 @@ const Scene6Inner: React.FC = () => {
           <SummaryCard
             stepNum="LANGKAH 1"
             title="Plaintext"
-            desc="Pesan asli diketik di HP pengirim"
+            desc="Pesan asli diketik di perangkat pengirim"
             iconSrc="assets/icons/phone-frame.png"
             accent="#38BDF8"
             enterFrame={Math.round(0.5 * fps)}
@@ -251,7 +251,7 @@ const Scene6Inner: React.FC = () => {
           <SummaryCard
             stepNum="LANGKAH 4"
             title="Dekripsi"
-            desc="Dibuka kunci Bob & terbaca aman"
+            desc="Dibuka kunci SpongeBob & terbaca aman"
             iconSrc="assets/icons/check-badge.png"
             accent="#34D399"
             enterFrame={Math.round(4.9 * fps)}
