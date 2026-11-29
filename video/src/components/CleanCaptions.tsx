@@ -53,16 +53,12 @@ const CleanCaptionsContent: React.FC<CleanCaptionsProps> = ({
       currentTimeMs < (pages[index + 1]?.startMs ?? Infinity),
   );
 
+  // Keep each phrase visible until 220ms after its last spoken word so pauses stay crisp
+  const lastToMs =
+    activePage?.tokens[activePage.tokens.length - 1]?.toMs ??
+    (activePage ? activePage.startMs + 1200 : 0);
   const visiblePage =
-    activePage &&
-    currentTimeMs <
-      Math.max(
-        activePage.tokens[activePage.tokens.length - 1]?.toMs ??
-          activePage.startMs + 2000,
-        activePage.startMs + 1500,
-      )
-      ? activePage
-      : null;
+    activePage && currentTimeMs < lastToMs + 220 ? activePage : null;
 
   return (
     <div

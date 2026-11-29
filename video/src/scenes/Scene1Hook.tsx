@@ -27,9 +27,9 @@ const Scene1Inner: React.FC = () => {
   const { fps } = useVideoConfig();
   const voStart = Math.round(0.3 * fps); // 18
 
-  // 0s -> 7.9s: Cafe scene; 7.9s -> 9.3s: Zoom-out transition to network
-  const switchStart = Math.round(7.9 * fps);
-  const switchEnd = Math.round(9.3 * fps);
+  // 0s -> 10.3s: Cafe scene; 10.3s -> 11.7s: Zoom-out transition to network
+  const switchStart = Math.round(10.3 * fps);
+  const switchEnd = Math.round(11.7 * fps);
   const netReveal = interpolate(frame, [switchStart, switchEnd], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -40,10 +40,10 @@ const Scene1Inner: React.FC = () => {
   const hostScale = interpolate(netReveal, [0, 1], [0.88, 0.56]);
   const hostLeft = interpolate(netReveal, [0, 1], [820, 86]);
   const hostTop = interpolate(netReveal, [0, 1], [115, 368]);
-  // Ease arm back down smoothly instead of snapping at 4.0s
+  // Ease arm back down smoothly after the opening greeting
   const waveBlend = interpolate(
     frame,
-    [Math.round(3.6 * fps), Math.round(4.35 * fps)],
+    [Math.round(4.2 * fps), Math.round(5.0 * fps)],
     [1, 0],
     {
       extrapolateLeft: "clamp",
@@ -65,7 +65,7 @@ const Scene1Inner: React.FC = () => {
   // Network topology elements pop in with easeOutBack
   const topologyPop = interpolate(
     frame,
-    [Math.round(8.3 * fps), Math.round(9.9 * fps)],
+    [Math.round(10.7 * fps), Math.round(12.2 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -75,7 +75,7 @@ const Scene1Inner: React.FC = () => {
   );
   const nodesPop = interpolate(
     frame,
-    [Math.round(9.9 * fps), Math.round(11.4 * fps)],
+    [Math.round(12.6 * fps), Math.round(14.1 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -84,10 +84,10 @@ const Scene1Inner: React.FC = () => {
     },
   );
 
-  // Hero title bounce aligned with "Ayo kita intip di balik layar!"
+  // Hero title bounce aligned with "Yuk, kita intip di balik layar!"
   const titlePop = interpolate(
     frame,
-    [Math.round(13.4 * fps), Math.round(14.5 * fps)],
+    [Math.round(16.8 * fps), Math.round(17.9 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -247,7 +247,7 @@ const Scene1Inner: React.FC = () => {
           >
             <LaptopHacker
               state="idle"
-              radarActive={frame > Math.round(11.1 * fps)}
+              radarActive={frame > Math.round(13.8 * fps)}
               scale={0.68}
             />
           </div>
@@ -355,57 +355,57 @@ const Scene1Inner: React.FC = () => {
           captions={[
             {
               text: "Setiap hari kita kirim",
-              startMs: 100,
-              endMs: 1180,
-              timestampMs: 640,
+              startMs: 50,
+              endMs: 1613,
+              timestampMs: 832,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "ratusan chat pribadi lewat HP maupun laptop.",
-              startMs: 1180,
-              endMs: 3650,
-              timestampMs: 2415,
+              startMs: 1626,
+              endMs: 4887,
+              timestampMs: 3256,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Tapi pernah kepikiran nggak,",
-              startMs: 4400,
-              endMs: 5700,
-              timestampMs: 5050,
+              startMs: 5281,
+              endMs: 6993,
+              timestampMs: 6137,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "pas kamu pencet tombol kirim di Wi-Fi kafe,",
-              startMs: 5880,
-              endMs: 7950,
-              timestampMs: 6915,
+              startMs: 7387,
+              endMs: 10200,
+              timestampMs: 8794,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "sebenarnya pesanmu langsung sampai ke temanmu,",
-              startMs: 8150,
-              endMs: 10200,
-              timestampMs: 9175,
+              startMs: 10607,
+              endMs: 13338,
+              timestampMs: 11972,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "atau ada yang bisa ngintip di tengah jalan?",
-              startMs: 10400,
-              endMs: 12200,
-              timestampMs: 11300,
+              startMs: 13691,
+              endMs: 16083,
+              timestampMs: 14887,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "Ayo kita intip di balik layar!",
-              startMs: 12950,
-              endMs: 14750,
-              timestampMs: 13850,
+              text: "Yuk, kita intip di balik layar!",
+              startMs: 16477,
+              endMs: 19208,
+              timestampMs: 17842,
               confidence: null,
             },
           ]}
@@ -415,13 +415,13 @@ const Scene1Inner: React.FC = () => {
       <Sequence from={switchStart} layout="none">
         <Audio name="SFX Zoom Out" src={SFX_WHOOSH} volume={0.26} />
       </Sequence>
-      <Sequence from={Math.round(8.4 * fps)} layout="none">
+      <Sequence from={Math.round(10.8 * fps)} layout="none">
         <Audio name="SFX Phones Pop" src={SFX_POP} volume={0.2} />
       </Sequence>
-      <Sequence from={Math.round(10.0 * fps)} layout="none">
+      <Sequence from={Math.round(12.7 * fps)} layout="none">
         <Audio name="SFX Nodes Pop" src={SFX_POP} volume={0.2} />
       </Sequence>
-      <Sequence from={Math.round(13.4 * fps)} layout="none">
+      <Sequence from={Math.round(16.8 * fps)} layout="none">
         <Audio name="SFX Title Pop" src={SFX_POP} volume={0.28} />
       </Sequence>
     </AbsoluteFill>

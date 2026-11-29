@@ -121,10 +121,10 @@ const Scene6Inner: React.FC = () => {
   const { fps, durationInFrames } = useVideoConfig();
   const voStart = Math.round(0.3 * fps); // 18
 
-  // 7.7s -> 8.6s: Summary cards transition out -> Hero shield + team credits
+  // 9.8s -> 10.6s: Summary cards transition out -> Hero shield + team credits
   const cardsExit = interpolate(
     frame,
-    [Math.round(7.7 * fps), Math.round(8.6 * fps)],
+    [Math.round(9.8 * fps), Math.round(10.6 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -134,7 +134,7 @@ const Scene6Inner: React.FC = () => {
 
   const heroPop = interpolate(
     frame,
-    [Math.round(8.5 * fps), Math.round(9.6 * fps)],
+    [Math.round(10.4 * fps), Math.round(11.5 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -148,7 +148,7 @@ const Scene6Inner: React.FC = () => {
   // Ease Host wave arm up smoothly for the closing goodbye
   const waveBlend = interpolate(
     frame,
-    [Math.round(12.6 * fps), Math.round(13.2 * fps)],
+    [Math.round(16.6 * fps), Math.round(17.2 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -227,7 +227,7 @@ const Scene6Inner: React.FC = () => {
             desc="Pesan asli diketik di perangkat pengirim"
             iconSrc="assets/icons/phone-frame.png"
             accent="#38BDF8"
-            enterFrame={Math.round(0.5 * fps)}
+            enterFrame={Math.round(0.6 * fps)}
             exitProgress={cardsExit}
           />
           <SummaryCard
@@ -236,7 +236,7 @@ const Scene6Inner: React.FC = () => {
             desc="Diacak menjadi kode rahasia & digembok"
             iconSrc="assets/icons/lock-closed.png"
             accent="#FBBF24"
-            enterFrame={Math.round(1.8 * fps)}
+            enterFrame={Math.round(2.3 * fps)}
             exitProgress={cardsExit}
           />
           <SummaryCard
@@ -245,7 +245,7 @@ const Scene6Inner: React.FC = () => {
             desc="Penyadap & server tak bisa membaca"
             iconSrc="assets/icons/capsule-encrypted.png"
             accent="#60A5FA"
-            enterFrame={Math.round(3.3 * fps)}
+            enterFrame={Math.round(4.2 * fps)}
             exitProgress={cardsExit}
           />
           <SummaryCard
@@ -254,7 +254,7 @@ const Scene6Inner: React.FC = () => {
             desc="Dibuka kunci SpongeBob & terbaca aman"
             iconSrc="assets/icons/check-badge.png"
             accent="#34D399"
-            enterFrame={Math.round(4.9 * fps)}
+            enterFrame={Math.round(6.2 * fps)}
             exitProgress={cardsExit}
           />
         </div>
@@ -325,68 +325,76 @@ const Scene6Inner: React.FC = () => {
           captions={[
             {
               text: "Jadi, End-to-End Encryption memastikan",
-              startMs: 100,
-              endMs: 2350,
-              timestampMs: 1225,
+              startMs: 50,
+              endMs: 3025,
+              timestampMs: 1538,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "hanya pengirim dan penerima yang bisa membaca,",
-              startMs: 2350,
-              endMs: 4680,
-              timestampMs: 3515,
+              text: "cuma pengirim dan penerima aja",
+              startMs: 3039,
+              endMs: 4969,
+              timestampMs: 4004,
+              confidence: null,
+              pageBreakAfter: true,
+            },
+            {
+              text: "yang bisa membaca pesan,",
+              startMs: 4982,
+              endMs: 6599,
+              timestampMs: 5790,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "bukan penyadap, bukan pula server.",
-              startMs: 4850,
-              endMs: 7080,
-              timestampMs: 5965,
+              startMs: 7034,
+              endMs: 9683,
+              timestampMs: 8358,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Pastikan fitur enkripsi di aplikasimu aktif,",
-              startMs: 7800,
-              endMs: 10100,
-              timestampMs: 8950,
+              startMs: 10077,
+              endMs: 13325,
+              timestampMs: 11701,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "dan jaga selalu keamanan perangkatmu!",
-              startMs: 10300,
-              endMs: 12200,
-              timestampMs: 11250,
+              startMs: 13746,
+              endMs: 16300,
+              timestampMs: 15023,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Terima kasih sudah menonton.",
-              startMs: 12950,
-              endMs: 14600,
-              timestampMs: 13775,
+              startMs: 16694,
+              endMs: 18732,
+              timestampMs: 17713,
               confidence: null,
             },
           ]}
         />
       </Sequence>
 
-      <Sequence from={Math.round(0.5 * fps)} layout="none">
+      <Sequence from={Math.round(0.6 * fps)} layout="none">
         <Audio name="SFX Card 1" src={SFX_POP} volume={0.16} />
       </Sequence>
-      <Sequence from={Math.round(1.8 * fps)} layout="none">
+      <Sequence from={Math.round(2.3 * fps)} layout="none">
         <Audio name="SFX Card 2" src={SFX_POP} volume={0.16} />
       </Sequence>
-      <Sequence from={Math.round(3.3 * fps)} layout="none">
+      <Sequence from={Math.round(4.2 * fps)} layout="none">
         <Audio name="SFX Card 3" src={SFX_POP} volume={0.16} />
       </Sequence>
-      <Sequence from={Math.round(4.9 * fps)} layout="none">
+      <Sequence from={Math.round(6.2 * fps)} layout="none">
         <Audio name="SFX Card 4" src={SFX_POP} volume={0.16} />
       </Sequence>
-      <Sequence from={Math.round(8.5 * fps)} layout="none">
+      <Sequence from={Math.round(10.4 * fps)} layout="none">
         <Audio name="SFX Shield Chime" src={SFX_SUCCESS} volume={0.28} />
       </Sequence>
 

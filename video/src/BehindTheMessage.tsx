@@ -35,7 +35,7 @@ export const BehindTheMessage: React.FC = () => {
     <>
       <BgmTrack />
       <TransitionSeries>
-      <TransitionSeries.Sequence name="Scene 1 - Hook" durationInFrames={1050}>
+      <TransitionSeries.Sequence name="Scene 1 - Hook" durationInFrames={1260}>
         <Scene1Hook name="Scene 1 Hook" />
       </TransitionSeries.Sequence>
 
@@ -46,7 +46,7 @@ export const BehindTheMessage: React.FC = () => {
 
       <TransitionSeries.Sequence
         name="Scene 2 - Plaintext"
-        durationInFrames={1290}
+        durationInFrames={1680}
       >
         <Scene2Plaintext name="Scene 2 Plaintext" />
       </TransitionSeries.Sequence>
@@ -58,7 +58,7 @@ export const BehindTheMessage: React.FC = () => {
 
       <TransitionSeries.Sequence
         name="Scene 3 - Enkripsi"
-        durationInFrames={1815}
+        durationInFrames={2190}
       >
         <Scene3Encrypt name="Scene 3 Encrypt" />
       </TransitionSeries.Sequence>
@@ -70,7 +70,7 @@ export const BehindTheMessage: React.FC = () => {
 
       <TransitionSeries.Sequence
         name="Scene 4 - Transmisi"
-        durationInFrames={2040}
+        durationInFrames={2370}
       >
         <Scene4Transmit name="Scene 4 Transmit" />
       </TransitionSeries.Sequence>
@@ -82,7 +82,7 @@ export const BehindTheMessage: React.FC = () => {
 
       <TransitionSeries.Sequence
         name="Scene 5 - Dekripsi"
-        durationInFrames={1590}
+        durationInFrames={1920}
       >
         <Scene5Decrypt name="Scene 5 Decrypt" />
       </TransitionSeries.Sequence>
@@ -94,7 +94,7 @@ export const BehindTheMessage: React.FC = () => {
 
       <TransitionSeries.Sequence
         name="Scene 6 - Penutup"
-        durationInFrames={1020}
+        durationInFrames={1230}
       >
         <Scene6Outro name="Scene 6 Outro" />
       </TransitionSeries.Sequence>

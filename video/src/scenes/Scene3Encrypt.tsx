@@ -44,7 +44,7 @@ const Scene3Inner: React.FC = () => {
   // Orbiting gold key aligned with "Lewat pertukaran kunci..."
   const orbitAppear = interpolate(
     frame,
-    [Math.round(11.0 * fps), Math.round(12.0 * fps)],
+    [Math.round(13.5 * fps), Math.round(14.5 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -54,7 +54,7 @@ const Scene3Inner: React.FC = () => {
   );
   const orbitFadeOut = interpolate(
     frame,
-    [Math.round(23.8 * fps), Math.round(25.0 * fps)],
+    [Math.round(29.0 * fps), Math.round(30.1 * fps)],
     [1, 0],
     {
       extrapolateLeft: "clamp",
@@ -62,7 +62,7 @@ const Scene3Inner: React.FC = () => {
     },
   );
   const keyOpacity = Math.min(orbitAppear, orbitFadeOut);
-  const orbitAngle = ((frame - Math.round(11.0 * fps)) / fps) * 2.1;
+  const orbitAngle = ((frame - Math.round(13.5 * fps)) / fps) * 2.1;
   const keyCenterX = 960 + Math.cos(orbitAngle) * 320;
   const keyCenterY = 470 + Math.sin(orbitAngle) * 145;
   const keyDepthScale = 0.82 + Math.sin(orbitAngle) * 0.25;
@@ -71,7 +71,7 @@ const Scene3Inner: React.FC = () => {
   // Text scrambling aligned with "langsung diacak jadi Ciphertext"
   const scrambleProgress = interpolate(
     frame,
-    [Math.round(19.0 * fps), Math.round(24.3 * fps)],
+    [Math.round(23.5 * fps), Math.round(29.0 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -80,16 +80,16 @@ const Scene3Inner: React.FC = () => {
   );
 
   const phoneMode =
-    frame < Math.round(19.0 * fps)
+    frame < Math.round(23.5 * fps)
       ? "plaintext"
       : scrambleProgress < 1
         ? "scrambling"
         : "ciphertext";
 
-  // Lock closed snaps in at 25.0s + particle burst
+  // Lock closed snaps in at 30.0s + particle burst
   const lockPop = interpolate(
     frame,
-    [Math.round(25.0 * fps), Math.round(25.9 * fps)],
+    [Math.round(30.0 * fps), Math.round(30.9 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -99,7 +99,7 @@ const Scene3Inner: React.FC = () => {
   );
   const burstProgress = interpolate(
     frame,
-    [Math.round(25.3 * fps), Math.round(26.7 * fps)],
+    [Math.round(30.3 * fps), Math.round(31.7 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -107,10 +107,10 @@ const Scene3Inner: React.FC = () => {
     },
   );
 
-  // Sealed capsule slides out from Tuan Krabs's device right edge (26.8s -> 28.2s)
+  // Sealed capsule slides out from Tuan Krabs's device right edge (32.0s -> 33.5s)
   const capsulePop = interpolate(
     frame,
-    [Math.round(26.8 * fps), Math.round(27.8 * fps)],
+    [Math.round(32.0 * fps), Math.round(33.0 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -120,7 +120,7 @@ const Scene3Inner: React.FC = () => {
   );
   const capsuleSlideX = interpolate(
     frame,
-    [Math.round(26.8 * fps), Math.round(28.2 * fps)],
+    [Math.round(32.0 * fps), Math.round(33.5 * fps)],
     [1105, 1280],
     {
       extrapolateLeft: "clamp",
@@ -177,7 +177,7 @@ const Scene3Inner: React.FC = () => {
             scrambleProgress > 0.35 ? "CIPHERTEXT (TERENKRIPSI)" : "PLAINTEXT"
           }
           badgeTone={scrambleProgress > 0.35 ? "blue" : "red"}
-          showLock={frame >= Math.round(25.0 * fps) ? "closed" : null}
+          showLock={frame >= Math.round(30.0 * fps) ? "closed" : null}
           lockScale={lockPop}
           scale={0.76}
         />
@@ -294,105 +294,113 @@ const Scene3Inner: React.FC = () => {
           captions={[
             {
               text: "Nah, biar hal kayak tadi nggak kejadian,",
-              startMs: 100,
-              endMs: 2400,
-              timestampMs: 1250,
+              startMs: 50,
+              endMs: 3243,
+              timestampMs: 1646,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "End-to-End Encryption jadi penyelamat!",
-              startMs: 2600,
-              endMs: 4900,
-              timestampMs: 3750,
+              text: "di sinilah End-to-End Encryption",
+              startMs: 3610,
+              endMs: 5647,
+              timestampMs: 4628,
+              confidence: null,
+              pageBreakAfter: true,
+            },
+            {
+              text: "jadi penyelamat!",
+              startMs: 5661,
+              endMs: 6680,
+              timestampMs: 6170,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Sebelum pesan Tuan Krabs keluar,",
-              startMs: 5650,
-              endMs: 7220,
-              timestampMs: 6435,
+              startMs: 7074,
+              endMs: 9302,
+              timestampMs: 8188,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "sistem langsung menjalankan proses Enkripsi.",
-              startMs: 7450,
-              endMs: 9800,
-              timestampMs: 8625,
+              startMs: 9670,
+              endMs: 12726,
+              timestampMs: 11198,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Lewat pertukaran kunci,",
-              startMs: 10550,
-              endMs: 11850,
-              timestampMs: 11200,
+              startMs: 13121,
+              endMs: 14805,
+              timestampMs: 13963,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "terbentuklah kunci sesi rahasia",
-              startMs: 12050,
-              endMs: 13600,
-              timestampMs: 12825,
+              text: "terbentuk deh kunci sesi rahasia",
+              startMs: 15172,
+              endMs: 17495,
+              timestampMs: 16334,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "yang cuma diketahui pengirim dan penerima.",
-              startMs: 13600,
-              endMs: 15650,
-              timestampMs: 14625,
+              startMs: 17509,
+              endMs: 20376,
+              timestampMs: 18942,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Hasilnya? Teks asli tadi",
-              startMs: 16350,
-              endMs: 18760,
-              timestampMs: 17555,
+              startMs: 20770,
+              endMs: 23175,
+              timestampMs: 21972,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "langsung diacak jadi Ciphertext,",
-              startMs: 18760,
-              endMs: 20450,
-              timestampMs: 19605,
+              startMs: 23189,
+              endMs: 25376,
+              timestampMs: 24282,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "kumpulan kode aneh yang nggak ada artinya",
-              startMs: 20650,
-              endMs: 22560,
-              timestampMs: 21605,
+              text: "kode aneh yang nggak bakal ada artinya",
+              startMs: 25838,
+              endMs: 27930,
+              timestampMs: 26884,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "buat orang lain.",
-              startMs: 22560,
-              endMs: 23500,
-              timestampMs: 23030,
+              startMs: 27944,
+              endMs: 29058,
+              timestampMs: 28501,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "Pesan pun langsung dikunci dalam kapsul",
-              startMs: 24200,
-              endMs: 26340,
-              timestampMs: 25270,
+              text: "Pesan pun langsung dikunci rapat",
+              startMs: 29452,
+              endMs: 31640,
+              timestampMs: 30546,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "sebelum meluncur keluar ke jaringan!",
-              startMs: 26340,
-              endMs: 27950,
-              timestampMs: 27145,
+              text: "di dalam kapsul sebelum meluncur ke jaringan!",
+              startMs: 31653,
+              endMs: 34561,
+              timestampMs: 33107,
               confidence: null,
             },
           ]}
@@ -402,16 +410,16 @@ const Scene3Inner: React.FC = () => {
       <Sequence from={Math.round(0.05 * fps)} layout="none">
         <Audio name="SFX Rewind" src={SFX_REWIND} volume={0.24} />
       </Sequence>
-      <Sequence from={Math.round(11.0 * fps)} layout="none">
+      <Sequence from={Math.round(13.5 * fps)} layout="none">
         <Audio name="SFX Key Orbit" src={SFX_POP} volume={0.2} />
       </Sequence>
-      <Sequence from={Math.round(19.0 * fps)} durationInFrames={Math.round(5.2 * fps)} layout="none">
+      <Sequence from={Math.round(23.5 * fps)} durationInFrames={Math.round(5.2 * fps)} layout="none">
         <Audio name="SFX Scramble Encrypt" src={SFX_SCRAMBLE} volume={0.18} />
       </Sequence>
-      <Sequence from={Math.round(25.0 * fps)} layout="none">
+      <Sequence from={Math.round(30.0 * fps)} layout="none">
         <Audio name="SFX Lock Seal" src={SFX_LOCK_SEAL} volume={0.36} />
       </Sequence>
-      <Sequence from={Math.round(26.8 * fps)} layout="none">
+      <Sequence from={Math.round(32.0 * fps)} layout="none">
         <Audio name="SFX Capsule Emerge" src={SFX_WHOOSH} volume={0.24} />
       </Sequence>
     </AbsoluteFill>
