@@ -15,11 +15,14 @@ import { CleanCaptions } from "../components/CleanCaptions";
 import { ConceptBadge } from "../components/ConceptBadge";
 import { HostCharacter } from "../components/HostCharacter";
 import { LaptopHacker } from "../components/LaptopHacker";
-import { MotionPacket, NetworkCurve } from "../components/NetworkPath";
+import { MotionPacket, NetworkCurve, RoutingRipple } from "../components/NetworkPath";
 import { PhoneMockup } from "../components/PhoneMockup";
 import { headingFont } from "../fonts";
 
 const VO_SRC = staticFile("assets/audio/vo/vo_scene4.mp3");
+const SFX_WHOOSH = staticFile("assets/audio/sfx/sfx-whoosh.wav");
+const SFX_ERROR_BUZZ = staticFile("assets/audio/sfx/sfx-error-buzz.wav");
+const SFX_SERVER_PING = staticFile("assets/audio/sfx/sfx-server-ping.wav");
 
 const Scene4Inner: React.FC = () => {
   const frame = useCurrentFrame();
@@ -79,10 +82,10 @@ const Scene4Inner: React.FC = () => {
       ? "happy"
       : undefined;
 
-  // Server "no-key" icon pops cleanly above server (23.3s -> 30.0s)
+  // Align no-key badge with VO line "Karena nggak punya kunci pembukanya"
   const noKeyPop = interpolate(
     frame,
-    [Math.round(23.3 * fps), Math.round(24.3 * fps)],
+    [Math.round(23.8 * fps), Math.round(24.7 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -90,6 +93,16 @@ const Scene4Inner: React.FC = () => {
       easing: Easing.out(Easing.back(1.6)),
     },
   );
+
+  // Fade capsule into Bob's screen instead of freezing on top of the chat bubble
+  const leg2Opacity = interpolate(leg2Progress, [0.85, 1], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const leg2Scale = interpolate(leg2Progress, [0.85, 1], [0.62, 0.34], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   // Server routing pulse while packet passes through (16.8s -> 23.3s)
   const serverRouting =
@@ -122,7 +135,7 @@ const Scene4Inner: React.FC = () => {
       <ConceptBadge
         label={
           bgBlend < 0.5
-            ? "TRANSMISI AMAN — PENYADAP GAGAL MEMBACA"
+            ? "TRANSMISI AMAN: PENYADAP GAGAL MEMBACA"
             : "SERVER HANYA MENERUSKAN PAKET TERENKRIPSI"
         }
         tone={bgBlend < 0.5 ? "gold" : "blue"}
@@ -161,6 +174,8 @@ const Scene4Inner: React.FC = () => {
           scale={0.54}
         />
       </div>
+
+      <RoutingRipple cx={1070} cy={250} active={serverRouting} color="#34D399" />
 
       {/* Server (Center-Top) */}
       <div
@@ -260,7 +275,7 @@ const Scene4Inner: React.FC = () => {
         />
       ) : null}
 
-      {frame >= Math.round(21.3 * fps) ? (
+      {frame >= Math.round(21.3 * fps) && frame < Math.round(29.3 * fps) ? (
         <MotionPacket
           p0={{ x: 1110, y: 275 }}
           p1={{ x: 1280, y: 275 }}
@@ -268,7 +283,8 @@ const Scene4Inner: React.FC = () => {
           p3={{ x: 1545, y: 410 }}
           progress={leg2Progress}
           variant="encrypted"
-          scale={0.62}
+          scale={leg2Scale}
+          opacity={leg2Opacity}
         />
       ) : null}
 
@@ -373,30 +389,51 @@ const Scene4Inner: React.FC = () => {
               pageBreakAfter: true,
             },
             {
-              text: "Server cuma kurir penerus paket.",
+              text: "Pada End-to-End Encryption,",
               startMs: 19550,
-              endMs: 21150,
-              timestampMs: 20350,
+              endMs: 21550,
+              timestampMs: 20550,
+              confidence: null,
+              pageBreakAfter: true,
+            },
+            {
+              text: "Server cuma kurir penerus paket.",
+              startMs: 21600,
+              endMs: 23900,
+              timestampMs: 22750,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Karena nggak punya kunci pembukanya,",
-              startMs: 21250,
-              endMs: 23900,
-              timestampMs: 22575,
+              startMs: 23950,
+              endMs: 25800,
+              timestampMs: 24875,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Server pun nggak bisa ngintip pesanmu.",
-              startMs: 24050,
+              startMs: 25850,
               endMs: 28290,
-              timestampMs: 26170,
+              timestampMs: 27070,
               confidence: null,
             },
           ]}
         />
+      </Sequence>
+
+      <Sequence from={Math.round(0.8 * fps)} layout="none">
+        <Audio name="SFX Capsule Leg 1" src={SFX_WHOOSH} volume={0.26} />
+      </Sequence>
+      <Sequence from={Math.round(8.3 * fps)} layout="none">
+        <Audio name="SFX Hacker Error" src={SFX_ERROR_BUZZ} volume={0.32} />
+      </Sequence>
+      <Sequence from={Math.round(17.0 * fps)} layout="none">
+        <Audio name="SFX Server Routing" src={SFX_SERVER_PING} volume={0.26} />
+      </Sequence>
+      <Sequence from={Math.round(21.3 * fps)} layout="none">
+        <Audio name="SFX Capsule Leg 2" src={SFX_WHOOSH} volume={0.24} />
       </Sequence>
     </AbsoluteFill>
   );

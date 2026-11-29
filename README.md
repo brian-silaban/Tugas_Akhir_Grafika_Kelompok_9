@@ -5,7 +5,7 @@ Proyek video animasi edukasi **Grafika Komputer** yang membahas cara kerja **End
 * **Format Video:** Horizontal 16:9 (`1920 × 1080 px`, `60 fps`) — siap untuk YouTube, presentasi kelas, dan layar *widescreen*.
 * **Durasi Final:** **2 menit 23 detik (`143 detik` / `8580 frame`)**, terdiri atas 6 *scene* berurutan dengan transisi *fade* 15 frame antar-scene.
 * **Teknologi Produksi:** **Remotion 4 (`4.0.547`)** berbasis React + TypeScript (animasi prosedural, *audio-reactive lip-sync*, transisi `@remotion/transitions`, serta *caption* transparan 1 baris `CleanCaptions`).
-* **Output Final:** [`output/BehindTheMessage.mp4`](output/BehindTheMessage.mp4) (`24.8 MB`, codec `h264`, `1920 × 1080`, `60 fps`).
+* **Output Final:** [`output/BehindTheMessage.mp4`](output/BehindTheMessage.mp4) (`30.1 MB`, codec `h264`, `1920 × 1080`, `60 fps`).
 
 ---
 
@@ -14,8 +14,12 @@ Proyek video animasi edukasi **Grafika Komputer** yang membahas cara kerja **End
 ```text
 grafika/
 ├── README.md                                        # Dokumentasi utama proyek
-├── assets/                                          # Aset visual, karakter, ikon, & audio VO
+├── assets/                                          # Aset visual, karakter, ikon, & audio (VO, BGM, SFX)
 │   ├── audio/
+│   │   ├── bgm/                                     # Musik latar ambient-tech (loop mulus 38.4 dtk)
+│   │   │   └── bgm-ambient-tech.wav
+│   │   ├── sfx/                                     # 11 efek suara UI & animasi (44.1 kHz WAV)
+│   │   │   └── sfx-*.wav
 │   │   └── vo/                                      # Rekaman Voice-Over (ElevenLabs, 44.1 kHz 128 kbps)
 │   │       ├── voice_over_full.mp3
 │   │       └── vo_scene1.mp3 .. vo_scene6.mp3
@@ -97,11 +101,14 @@ Penjelasan ringkas tiap folder:
 * **`backgrounds/`:** `bg-cafe.png` (suasana kafe hangat), `bg-network.png` (jaringan indigo modern), dan `bg-network-danger.png` (variasi pendaran merah saat simulasi penyadapan).
 * **`characters/`:** Karakter Host *flat-vector* 2D (`host-full.svg`/`.png`) yang dipecah menjadi 4 layer *rigging* (`host-body.png`, `host-head.png`, `host-arm-left.png` dengan *smartwatch*, `host-arm-right.png` 5 jari simetris), koordinat titik sambungan di `host-rig.json`, serta 7 *sprite* wajah di `face/` (`eyes-open`, `eyes-blink`, `eyes-happy`, dan 4 bentuk mulut *lip-sync*).
 * **`icons/`:** 15 ikon PNG transparan (bingkai HP, laptop merah penyadap, server, gembok terbuka/tertutup, kunci emas, perisai keamanan, sinyal Wi-Fi, mata terbuka, kapsul terenkripsi, peringatan `ERROR`, ikon tanpa kunci, centang hijau, serta avatar Alice & Bob).
-* **`audio/vo/`:** `voice_over_full.mp3` dan potongan per scene `vo_scene1.mp3` – `vo_scene6.mp3` (`44.1 kHz, 128 kbps`).
+* **`audio/`:**
+  * `vo/`: `voice_over_full.mp3` dan potongan per scene `vo_scene1.mp3` - `vo_scene6.mp3` (`44.1 kHz, 128 kbps`).
+  * `bgm/`: `bgm-ambient-tech.wav` (musik latar pelan *ambient-tech* 38.4 detik yang berulang mulus di belakang VO).
+  * `sfx/`: 11 file WAV efek suara UI dan transisi (`sfx-pop`, `sfx-whoosh`, `sfx-typing`, `sfx-alert-intercept`, `sfx-rewind`, `sfx-scramble`, `sfx-lock-seal`, `sfx-error-buzz`, `sfx-server-ping`, `sfx-lock-unlock`, `sfx-success-chime`).
 
 ### 3. `video/` & `output/` (Kode Remotion & Hasil MP4 Final)
 * **`video/`:** Implementasi penuh berbasis Remotion `4.0.547` (React + TypeScript) lengkap dengan *audio-reactive lip-sync* di `HostCharacter.tsx`, simulasi *typewriter/scrambling/reverse-scrambling* di `PhoneMockup.tsx`, radar & *shake error* di `LaptopHacker.tsx`, kurva Bézier di `NetworkPath.tsx`, dan *caption* transparan 1 baris di `CleanCaptions.tsx`.
-* **`output/BehindTheMessage.mp4`:** Video final berdurasi `2 menit 23 detik` (`8580` frame, `1920 × 1080`, `60 fps`, `24.8 MB`).
+* **`output/BehindTheMessage.mp4`:** Video final berdurasi `2 menit 23 detik` (`8580` frame, `1920 × 1080`, `60 fps`, `30.1 MB`).
 
 ---
 
@@ -126,10 +133,13 @@ Pacing video dirapatkan agar mengalir lancar tanpa jeda diam berlebih antar-scen
 
 ## 🛠️ Cara Menjalankan Preview atau Render Ulang
 
-Pastikan **Node.js `v22`** aktif, lalu jalankan perintah berikut dari folder `video/`:
+Pastikan **Node.js `v20.19+` / `v22` / `v24`** aktif, lalu jalankan perintah berikut:
 
 ```bash
-export PATH="$HOME/.nvm/versions/node/v22.23.5/bin:$PATH"
+# Khusus Windows (jika video/public/assets terbaca sebagai file teks symlink Linux):
+# Hapus file stub video\public\assets lalu buat directory junction ke folder assets:
+cmd /c "del /f video\public\assets & mklink /J video\public\assets assets"
+
 cd video
 
 # Instal dependensi (jika belum ada node_modules)
@@ -151,10 +161,10 @@ npx remotion render BehindTheMessage ../output/BehindTheMessage.mp4
 
 | Anggota | Kontribusi |
 |---|---|
-| **Brian Decon Christoffel Silaban** | Story, riset istilah E2EE, naskah/VO, & Scene 1–2 |
-| **Samuel Halasson Lumbantoruan** | Struktur *timeline*, komponen animasi & rigging Host, render video, & Scene 3–4 |
-| **Leo Sahputra Perangin-angin** | Aset visual, pendukung audio/caption, & Scene 5–6 |
-| **Antigravity & Claude** *(AI Contributors)* | Revisi naskah/cue sheet, rigging & aset pendukung, implementasi Remotion, penyempurnaan *caption*/pacing, render MP4, & dokumentasi |
+| **Samuel Halasson Lumbantoruan** | Story, riset istilah E2EE, naskah/VO, & Scene 1-2 (`Scene1Hook.tsx`, `Scene2Plaintext.tsx`) |
+| **Brian Decon Christoffel Silaban** | Lead Remotion Engine, struktur *timeline*, komponen animasi & rigging Host, render MP4 final, & Scene 3-4 (`Scene3Encrypt.tsx`, `Scene4Transmit.tsx`) |
+| **Leo Sahputra Perangin-angin** | Aset visual, pendukung audio (VO/BGM/SFX) & caption (`CleanCaptions.tsx`), & Scene 5-6 (`Scene5Decrypt.tsx`, `Scene6Outro.tsx`) |
+| **Antigravity & Claude** *(AI Contributors)* | Revisi naskah/cue sheet, rigging & aset pendukung, implementasi Remotion, penyempurnaan *caption*/pacing/visual, sintesis BGM & SFX, render MP4, & dokumentasi |
 
 ### Status Proyek
 * [x] **Tahap 1:** Naskah, storyboard, *cue sheet* VO, 3 latar `1920 × 1080`, karakter Host *flat-vector* (+ *rigging* & 7 *sprite* wajah), 15 ikon properti, dan 6 potongan VO final.

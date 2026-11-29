@@ -12,7 +12,7 @@ Dokumentasi ini merangkum keseluruhan alur produksi video animasi edukasi **Graf
 | **Tema Edukasi** | Cara kerja **End-to-End Encryption (E2EE)** pada aplikasi pesan instan |
 | **Format & Resolusi** | Horizontal 16:9 (`1920 × 1080 px`), `60 fps` |
 | **Durasi Final** | `2 menit 23 detik` (`143 detik` / `8580 frame`, dibagi menjadi 6 scene + 5 transisi *fade* 15 frame) |
-| **File Output Final** | `output/BehindTheMessage.mp4` (`24.8 MB`, codec `h264`) |
+| **File Output Final** | `output/BehindTheMessage.mp4` (`30.1 MB`, codec `h264`) |
 | **Tim Pembuat** | Brian Decon Christoffel Silaban • Samuel Halasson Lumbantoruan • Leo Sahputra Perangin-angin |
 
 ---
@@ -103,10 +103,12 @@ Dokumentasi ini merangkum keseluruhan alur produksi video animasi edukasi **Graf
 2. **Implementasi Scene (`video/src/scenes/` & `video/src/BehindTheMessage.tsx`):**
    - Membangun `Scene1Hook.tsx` hingga `Scene6Outro.tsx` dan menggabungkannya dalam `BehindTheMessage.tsx` menggunakan `<TransitionSeries>` dengan transisi `fade()` berdurasi 15 frame antar-scene, lalu mendaftarkannya di `video/src/Root.tsx`.
 
-### Tahap 7 — Preview di Remotion Studio, Penyempurnaan Caption, & Pengetatan Pacing
+### Tahap 7 — Preview di Remotion Studio, Penyempurnaan Visual/Audio, & Pengetatan Pacing
 1. Menjalankan **Remotion Studio** (`npx remotion studio --no-open`) pada `http://localhost:3000` untuk meninjau hasil animasi, sinkronisasi suara, dan tata letak secara langsung.
-2. **Revisi berdasarkan hasil preview:**
-   - **Caption transparan 1 baris:** Mengganti kotak caption abu-abu lama dengan komponen baru `video/src/components/CleanCaptions.tsx` berlatar transparan, garis tepi gelap yang kontras, dan memecah seluruh dialog di Scene 1–6 menjadi frasa singkat 1 baris (`pageBreakAfter: true`) agar tidak menutup objek HP maupun karakter Host.
+2. **Revisi berdasarkan hasil preview & pemeriksaan frame:**
+   - **Caption transparan 1 baris:** Mengganti kotak caption abu-abu lama dengan komponen `video/src/components/CleanCaptions.tsx` berlatar transparan, garis tepi gelap yang kontras, dan menyelaraskan timestamp frasa Scene 4 (*Server cuma kurir penerus paket* & *Karena nggak punya kunci pembukanya*) tepat dengan ritme VO.
+   - **Penambahan BGM & 11 SFX:** Menambahkan track musik latar *ambient-tech* pelan (`assets/audio/bgm/bgm-ambient-tech.wav`, loop mulus dengan fade-in/out di `BehindTheMessage.tsx`) serta 11 efek suara UI & transisi di `assets/audio/sfx/` (ketikan keyboard, *whoosh* paket, peringatan penyadapan, *rewind*, *scrambling*, kunci segel/buka, *error buzz*, *server ping*, dan *chime* berhasil).
+   - **Perbaikan visual & animasi:** Meluruskan arah serta posisi kunci emas Bob di `Scene5Decrypt.tsx` agar gerigi masuk tepat ke lubang gembok dan berputar 90° di dalam layar HP; menghaluskan gerakan angkat/turun tangan Host di `Scene1Hook.tsx` dan `Scene6Outro.tsx` dengan `interpolate`; memberi *soft bottom fade* pada mode *waist-up* `HostCharacter.tsx` + garis panggung halus di Scene 6; memindahkan indikator `◀◀ REWIND` Scene 3 ke kanan atas agar tidak menabrak *bubble* chat; menambahkan *squash & stretch* pada *bubble* chat, `RoutingRipple` di Server Scene 4, *fade-out* kapsul saat masuk ke HP Bob di akhir Scene 4, serta status awal `● Online` pada HP di Scene 1.
    - **Pengetatan durasi / pacing:** Menghapus jeda diam berlebih di awal dan akhir setiap scene tanpa memaksakan durasi 2:45. Durasi diperbarui menjadi:
      - `Scene1Hook`: `1125` frame (`18.75s`)
      - `Scene2Plaintext`: `1320` frame (`22.00s`)
@@ -115,14 +117,14 @@ Dokumentasi ini merangkum keseluruhan alur produksi video animasi edukasi **Graf
      - `Scene5Decrypt`: `1545` frame (`25.75s`)
      - `Scene6Outro`: `1020` frame (`17.00s`)
      - Total akhir komposisi `BehindTheMessage` (dikurangi 5 transisi *fade* × 15 frame): **`8580` frame (`143.00 detik` / `2 menit 23 detik`)**.
-3. Memverifikasi kode dengan `npm run lint` (`exit code 0`) serta merender dan memeriksa visual beberapa frame sampel (`npx remotion still BehindTheMessage`).
+3. Memverifikasi kode dengan `npm run lint` (`exit code 0`) serta merender dan memeriksa visual frame sampel untuk setiap scene.
 
 ### Tahap 8 — Render Video MP4 Final & Verifikasi Output
 1. Memastikan Remotion Studio serta seluruh scene siap, lalu menjalankan render penuh dari direktori `video/`:
    ```bash
    npx remotion render BehindTheMessage ../output/BehindTheMessage.mp4
    ```
-2. Proses render selesai dengan seluruh `8580/8580` frame ter-encode ke codec `h264`, menghasilkan video final di **`output/BehindTheMessage.mp4`** berukuran **`24.8 MB`** (`1920 × 1080`, `60 fps`, `2 menit 23 detik`).
+2. Proses render selesai dengan seluruh `8580/8580` frame ter-encode ke codec `h264`, menghasilkan video final di **`output/BehindTheMessage.mp4`** berukuran **`30.1 MB`** (`1920 × 1080`, `60 fps`, `2 menit 23 detik`).
 
 ---
 
@@ -205,7 +207,7 @@ flowchart TD
 | **YouTube** | `[Masukkan link YouTube video di sini]` | `[Tempel screenshot halaman video YouTube]` |
 | **TikTok** | `[Masukkan link TikTok video di sini]` | `[Tempel screenshot halaman video TikTok]` |
 
-* **Sumber Video Unggahan:** `output/BehindTheMessage.mp4` (`1920 × 1080 px`, `60 fps`, durasi `2 menit 23 detik`, `24.8 MB`, codec `h264`).
+* **Sumber Video Unggahan:** `output/BehindTheMessage.mp4` (`1920 × 1080 px`, `60 fps`, durasi `2 menit 23 detik`, `30.1 MB`, codec `h264`).
 
 ---
 

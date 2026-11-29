@@ -19,6 +19,9 @@ import { MotionPacket, NetworkCurve } from "../components/NetworkPath";
 import { PhoneMockup } from "../components/PhoneMockup";
 
 const VO_SRC = staticFile("assets/audio/vo/vo_scene2.mp3");
+const SFX_TYPING = staticFile("assets/audio/sfx/sfx-typing.wav");
+const SFX_WHOOSH = staticFile("assets/audio/sfx/sfx-whoosh.wav");
+const SFX_ALERT = staticFile("assets/audio/sfx/sfx-alert-intercept.wav");
 
 const Scene2Inner: React.FC = () => {
   const frame = useCurrentFrame();
@@ -35,6 +38,34 @@ const Scene2Inner: React.FC = () => {
       extrapolateRight: "clamp",
     },
   );
+
+  // Squash-and-stretch on bubble entry (6.0s) and packet launch (13.0s)
+  const bubbleEnterX = interpolate(
+    frame,
+    [Math.round(6.0 * fps), Math.round(6.18 * fps), Math.round(6.38 * fps), Math.round(6.55 * fps)],
+    [0.72, 1.09, 0.96, 1],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+  const bubbleEnterY = interpolate(
+    frame,
+    [Math.round(6.0 * fps), Math.round(6.18 * fps), Math.round(6.38 * fps), Math.round(6.55 * fps)],
+    [1.18, 0.9, 1.04, 1],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+  const sendRecoilX = interpolate(
+    frame,
+    [Math.round(12.95 * fps), Math.round(13.12 * fps), Math.round(13.35 * fps)],
+    [1, 1.08, 1],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+  const sendRecoilY = interpolate(
+    frame,
+    [Math.round(12.95 * fps), Math.round(13.12 * fps), Math.round(13.35 * fps)],
+    [1, 0.93, 1],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+  const bubbleScaleX = bubbleEnterX * sendRecoilX;
+  const bubbleScaleY = bubbleEnterY * sendRecoilY;
 
   // 13.0s -> 17.7s: Plaintext packet launches left -> right toward Laptop Merah
   const packetProgress = interpolate(
@@ -100,7 +131,7 @@ const Scene2Inner: React.FC = () => {
         style={{ position: "absolute", inset: 0, width: 1920, height: 1080 }}
       />
 
-      <ConceptBadge label="PLAINTEXT — PESAN POLOS TANPA ENKRIPSI" tone="red" />
+      <ConceptBadge label="PLAINTEXT: PESAN POLOS TANPA ENKRIPSI" tone="red" />
 
       {/* Red Unencrypted Connection Path */}
       <svg
@@ -133,6 +164,8 @@ const Scene2Inner: React.FC = () => {
           progress={typeProgress}
           badgeLabel="PLAINTEXT"
           badgeTone="red"
+          bubbleScaleX={bubbleScaleX}
+          bubbleScaleY={bubbleScaleY}
           scale={0.76}
         />
       </div>
@@ -268,6 +301,16 @@ const Scene2Inner: React.FC = () => {
             },
           ]}
         />
+      </Sequence>
+
+      <Sequence from={Math.round(6.1 * fps)} durationInFrames={Math.round(5.8 * fps)} layout="none">
+        <Audio name="SFX Typing" src={SFX_TYPING} volume={0.22} />
+      </Sequence>
+      <Sequence from={Math.round(13.0 * fps)} layout="none">
+        <Audio name="SFX Packet Launch" src={SFX_WHOOSH} volume={0.28} />
+      </Sequence>
+      <Sequence from={Math.round(20.1 * fps)} layout="none">
+        <Audio name="SFX Intercept Alert" src={SFX_ALERT} volume={0.32} />
       </Sequence>
     </AbsoluteFill>
   );

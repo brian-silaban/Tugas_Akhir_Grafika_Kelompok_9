@@ -19,6 +19,11 @@ import { PhoneMockup } from "../components/PhoneMockup";
 import { headingFont } from "../fonts";
 
 const VO_SRC = staticFile("assets/audio/vo/vo_scene3.mp3");
+const SFX_REWIND = staticFile("assets/audio/sfx/sfx-rewind.wav");
+const SFX_POP = staticFile("assets/audio/sfx/sfx-pop.wav");
+const SFX_SCRAMBLE = staticFile("assets/audio/sfx/sfx-scramble.wav");
+const SFX_LOCK_SEAL = staticFile("assets/audio/sfx/sfx-lock-seal.wav");
+const SFX_WHOOSH = staticFile("assets/audio/sfx/sfx-whoosh.wav");
 
 const Scene3Inner: React.FC = () => {
   const frame = useCurrentFrame();
@@ -102,7 +107,7 @@ const Scene3Inner: React.FC = () => {
     },
   );
 
-  // Encrypted Capsule rises out on the right side (25.8s -> 30.75s)
+  // Sealed capsule slides out from Alice's phone right edge (25.8s -> 27.4s)
   const capsulePop = interpolate(
     frame,
     [Math.round(25.8 * fps), Math.round(26.9 * fps)],
@@ -111,6 +116,16 @@ const Scene3Inner: React.FC = () => {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.out(Easing.back(1.6)),
+    },
+  );
+  const capsuleSlideX = interpolate(
+    frame,
+    [Math.round(25.8 * fps), Math.round(27.4 * fps)],
+    [1105, 1280],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.bezier(0.22, 1, 0.36, 1),
     },
   );
 
@@ -140,7 +155,7 @@ const Scene3Inner: React.FC = () => {
         style={{ position: "absolute", inset: 0, width: 1920, height: 1080 }}
       />
 
-      <ConceptBadge label="END-TO-END ENCRYPTION — PROSES ENKRIPSI" tone="blue" />
+      <ConceptBadge label="END-TO-END ENCRYPTION: PROSES ENKRIPSI" tone="blue" />
 
       {/* Orbiting Key behind phone when on far side of ellipse */}
       {!keyInFront ? keyElement : null}
@@ -186,7 +201,7 @@ const Scene3Inner: React.FC = () => {
         <div
           style={{
             position: "absolute",
-            left: 1275,
+            left: capsuleSlideX,
             top: 390,
             display: "flex",
             flexDirection: "column",
@@ -230,28 +245,38 @@ const Scene3Inner: React.FC = () => {
         }}
       />
 
-      {/* Rewind Cue Overlay */}
+      {/* Place rewind indicator in top-right safe area so it never covers the chat bubble */}
       {rewindAlpha > 0.01 ? (
         <AbsoluteFill
           style={{
-            backgroundColor: `rgba(56, 189, 248, ${rewindAlpha * 0.35})`,
-            justifyContent: "center",
-            alignItems: "center",
+            backgroundColor: `rgba(56, 189, 248, ${rewindAlpha * 0.22})`,
             pointerEvents: "none",
           }}
         >
-          <span
+          <div
             style={{
-              fontFamily: headingFont,
-              fontSize: 52,
-              fontWeight: 800,
-              color: "#FFFFFF",
-              letterSpacing: 4,
-              opacity: rewindAlpha * 2,
+              position: "absolute",
+              top: 142,
+              right: 120,
+              padding: "12px 26px",
+              borderRadius: 14,
+              backgroundColor: "rgba(15, 29, 64, 0.92)",
+              border: "2.5px solid #38BDF8",
+              opacity: Math.min(1, rewindAlpha * 2.2),
             }}
           >
-            ◀◀ REWIND
-          </span>
+            <span
+              style={{
+                fontFamily: headingFont,
+                fontSize: 30,
+                fontWeight: 800,
+                color: "#FFFFFF",
+                letterSpacing: 3,
+              }}
+            >
+              ◀◀ REWIND
+            </span>
+          </div>
         </AbsoluteFill>
       ) : null}
 
@@ -372,6 +397,22 @@ const Scene3Inner: React.FC = () => {
             },
           ]}
         />
+      </Sequence>
+
+      <Sequence from={Math.round(0.05 * fps)} layout="none">
+        <Audio name="SFX Rewind" src={SFX_REWIND} volume={0.24} />
+      </Sequence>
+      <Sequence from={Math.round(9.8 * fps)} layout="none">
+        <Audio name="SFX Key Orbit" src={SFX_POP} volume={0.2} />
+      </Sequence>
+      <Sequence from={Math.round(17.3 * fps)} durationInFrames={Math.round(5.2 * fps)} layout="none">
+        <Audio name="SFX Scramble Encrypt" src={SFX_SCRAMBLE} volume={0.18} />
+      </Sequence>
+      <Sequence from={Math.round(24.3 * fps)} layout="none">
+        <Audio name="SFX Lock Seal" src={SFX_LOCK_SEAL} volume={0.36} />
+      </Sequence>
+      <Sequence from={Math.round(25.8 * fps)} layout="none">
+        <Audio name="SFX Capsule Emerge" src={SFX_WHOOSH} volume={0.24} />
       </Sequence>
     </AbsoluteFill>
   );

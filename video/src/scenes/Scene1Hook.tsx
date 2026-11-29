@@ -19,6 +19,8 @@ import { PhoneMockup } from "../components/PhoneMockup";
 import { headingFont } from "../fonts";
 
 const VO_SRC = staticFile("assets/audio/vo/vo_scene1.mp3");
+const SFX_WHOOSH = staticFile("assets/audio/sfx/sfx-whoosh.wav");
+const SFX_POP = staticFile("assets/audio/sfx/sfx-pop.wav");
 
 const Scene1Inner: React.FC = () => {
   const frame = useCurrentFrame();
@@ -38,7 +40,20 @@ const Scene1Inner: React.FC = () => {
   const hostScale = interpolate(netReveal, [0, 1], [0.88, 0.56]);
   const hostLeft = interpolate(netReveal, [0, 1], [820, 86]);
   const hostTop = interpolate(netReveal, [0, 1], [115, 368]);
-  const isWaving = frame < Math.round(4.0 * fps);
+  // Ease arm back down smoothly instead of snapping at 4.0s
+  const waveBlend = interpolate(
+    frame,
+    [Math.round(3.6 * fps), Math.round(4.35 * fps)],
+    [1, 0],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.inOut(Easing.cubic),
+    },
+  );
+  const hostLeftArmDeg =
+    interpolate(waveBlend, [0, 1], [12, 118]) +
+    waveBlend * Math.sin((frame / fps) * 6.5) * 16;
 
   // Cafe wifi signal pulse
   const wifiPulse = 1 + Math.sin((frame / fps) * 4) * 0.08;
@@ -181,7 +196,12 @@ const Scene1Inner: React.FC = () => {
               opacity: topologyPop,
             }}
           >
-            <PhoneMockup owner="alice" mode="idle" scale={0.54} />
+            <PhoneMockup
+              owner="alice"
+              mode="idle"
+              badgeTone="neutral"
+              scale={0.54}
+            />
           </div>
 
           {/* Server (Center-Top, clear below Hero Banner) */}
@@ -242,18 +262,21 @@ const Scene1Inner: React.FC = () => {
               opacity: topologyPop,
             }}
           >
-            <PhoneMockup owner="bob" mode="idle" scale={0.54} />
+            <PhoneMockup
+              owner="bob"
+              mode="idle"
+              badgeTone="neutral"
+              scale={0.54}
+            />
           </div>
         </div>
       ) : null}
 
-      {/* Animated Host Character */}
       <HostCharacter
         voSrc={VO_SRC}
         voStartFrame={voStart}
-        leftArmDeg={isWaving ? 118 : 12}
+        leftArmDeg={hostLeftArmDeg}
         rightArmDeg={-12}
-        waveLeftArm={isWaving}
         scale={hostScale}
         style={{
           position: "absolute",
@@ -387,6 +410,19 @@ const Scene1Inner: React.FC = () => {
             },
           ]}
         />
+      </Sequence>
+
+      <Sequence from={switchStart} layout="none">
+        <Audio name="SFX Zoom Out" src={SFX_WHOOSH} volume={0.26} />
+      </Sequence>
+      <Sequence from={Math.round(8.4 * fps)} layout="none">
+        <Audio name="SFX Phones Pop" src={SFX_POP} volume={0.2} />
+      </Sequence>
+      <Sequence from={Math.round(10.0 * fps)} layout="none">
+        <Audio name="SFX Nodes Pop" src={SFX_POP} volume={0.2} />
+      </Sequence>
+      <Sequence from={Math.round(15.1 * fps)} layout="none">
+        <Audio name="SFX Title Pop" src={SFX_POP} volume={0.28} />
       </Sequence>
     </AbsoluteFill>
   );

@@ -149,114 +149,137 @@ export const HostCharacter: React.FC<HostCharacterProps> = ({
 
   const visibleHeight = waistUp ? 535 : RIG.height;
 
+  const rigContent = (
+    <div
+      style={{
+        position: "relative",
+        width: RIG.width,
+        height: RIG.height,
+        scale: `${scale}`,
+        transformOrigin: "top left",
+      }}
+    >
+      {/* Left arm renders behind torso */}
+      <Img
+        src={staticFile("assets/characters/host-arm-left.png")}
+        style={{
+          position: "absolute",
+          left: RIG.shoulderLeft.x - RIG.arm.pivotX,
+          top: RIG.shoulderLeft.y - RIG.arm.pivotY + breathY,
+          width: RIG.arm.width,
+          height: RIG.arm.height,
+          rotate: `${effectiveLeftArm}deg`,
+          transformOrigin: `${RIG.arm.pivotX}px ${RIG.arm.pivotY}px`,
+        }}
+      />
+
+      {/* Right arm renders behind torso */}
+      <Img
+        src={staticFile("assets/characters/host-arm-right.png")}
+        style={{
+          position: "absolute",
+          left: RIG.shoulderRight.x - RIG.arm.pivotX,
+          top: RIG.shoulderRight.y - RIG.arm.pivotY + breathY,
+          width: RIG.arm.width,
+          height: RIG.arm.height,
+          rotate: `${effectiveRightArm}deg`,
+          transformOrigin: `${RIG.arm.pivotX}px ${RIG.arm.pivotY}px`,
+        }}
+      />
+
+      <Img
+        src={staticFile("assets/characters/host-body.png")}
+        style={{
+          position: "absolute",
+          left: 0,
+          top: RIG.bodyTop + breathY * 0.5,
+          width: 320,
+          height: 700,
+        }}
+      />
+
+      <div
+        style={{
+          position: "absolute",
+          left: RIG.head.left,
+          top: RIG.head.top + breathY * 0.85,
+          width: RIG.head.width,
+          height: RIG.head.height,
+          rotate: `${idleHeadTilt}deg`,
+          transformOrigin: `${RIG.head.pivotX}px ${RIG.head.pivotY}px`,
+        }}
+      >
+        <Img
+          src={staticFile("assets/characters/host-head.png")}
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: RIG.head.width,
+            height: RIG.head.height,
+          }}
+        />
+        <Img
+          src={staticFile(EYE_FILES[activeEye])}
+          style={{
+            position: "absolute",
+            left: RIG.eyesOffset.left,
+            top: RIG.eyesOffset.top,
+            width: RIG.eyesOffset.width,
+            height: RIG.eyesOffset.height,
+          }}
+        />
+        {voSrc ? (
+          <AudioReactiveMouth voSrc={voSrc} voStartFrame={voStartFrame} />
+        ) : (
+          <Img
+            src={staticFile(MOUTH_FILES.idle)}
+            style={{
+              position: "absolute",
+              left: RIG.mouthOffset.left,
+              top: RIG.mouthOffset.top,
+              width: RIG.mouthOffset.width,
+              height: RIG.mouthOffset.height,
+            }}
+          />
+        )}
+      </div>
+    </div>
+  );
+
   return (
     <div
       style={{
         position: "relative",
         width: RIG.width * scale,
         height: visibleHeight * scale,
-        clipPath: waistUp ? "inset(-140px -280px 0px -280px)" : undefined,
         pointerEvents: "none",
         ...style,
       }}
     >
-      <div
-        style={{
-          position: "relative",
-          width: RIG.width,
-          height: RIG.height,
-          scale: `${scale}`,
-          transformOrigin: "top left",
-        }}
-      >
-        {/* Left Arm (viewer-left, behind torso) */}
-        <Img
-          src={staticFile("assets/characters/host-arm-left.png")}
-          style={{
-            position: "absolute",
-            left: RIG.shoulderLeft.x - RIG.arm.pivotX,
-            top: RIG.shoulderLeft.y - RIG.arm.pivotY + breathY,
-            width: RIG.arm.width,
-            height: RIG.arm.height,
-            rotate: `${effectiveLeftArm}deg`,
-            transformOrigin: `${RIG.arm.pivotX}px ${RIG.arm.pivotY}px`,
-          }}
-        />
-
-        {/* Right Arm (viewer-right, behind torso) */}
-        <Img
-          src={staticFile("assets/characters/host-arm-right.png")}
-          style={{
-            position: "absolute",
-            left: RIG.shoulderRight.x - RIG.arm.pivotX,
-            top: RIG.shoulderRight.y - RIG.arm.pivotY + breathY,
-            width: RIG.arm.width,
-            height: RIG.arm.height,
-            rotate: `${effectiveRightArm}deg`,
-            transformOrigin: `${RIG.arm.pivotX}px ${RIG.arm.pivotY}px`,
-          }}
-        />
-
-        {/* Body */}
-        <Img
-          src={staticFile("assets/characters/host-body.png")}
-          style={{
-            position: "absolute",
-            left: 0,
-            top: RIG.bodyTop + breathY * 0.5,
-            width: 320,
-            height: 700,
-          }}
-        />
-
-        {/* Head + Procedural Face Sprites */}
+      {waistUp ? (
+        /* Wide mask box lets arms extend freely while softening the waist edge */
         <div
           style={{
             position: "absolute",
-            left: RIG.head.left,
-            top: RIG.head.top + breathY * 0.85,
-            width: RIG.head.width,
-            height: RIG.head.height,
-            rotate: `${idleHeadTilt}deg`,
-            transformOrigin: `${RIG.head.pivotX}px ${RIG.head.pivotY}px`,
+            left: -260,
+            right: -260,
+            top: -140,
+            bottom: 0,
+            paddingLeft: 260,
+            paddingTop: 140,
+            overflow: "hidden",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%)",
           }}
         >
-          <Img
-            src={staticFile("assets/characters/host-head.png")}
-            style={{
-              position: "absolute",
-              left: 0,
-              top: 0,
-              width: RIG.head.width,
-              height: RIG.head.height,
-            }}
-          />
-          <Img
-            src={staticFile(EYE_FILES[activeEye])}
-            style={{
-              position: "absolute",
-              left: RIG.eyesOffset.left,
-              top: RIG.eyesOffset.top,
-              width: RIG.eyesOffset.width,
-              height: RIG.eyesOffset.height,
-            }}
-          />
-          {voSrc ? (
-            <AudioReactiveMouth voSrc={voSrc} voStartFrame={voStartFrame} />
-          ) : (
-            <Img
-              src={staticFile(MOUTH_FILES.idle)}
-              style={{
-                position: "absolute",
-                left: RIG.mouthOffset.left,
-                top: RIG.mouthOffset.top,
-                width: RIG.mouthOffset.width,
-                height: RIG.mouthOffset.height,
-              }}
-            />
-          )}
+          {rigContent}
         </div>
-      </div>
+      ) : (
+        rigContent
+      )}
     </div>
   );
 };

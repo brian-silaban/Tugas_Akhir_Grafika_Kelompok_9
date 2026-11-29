@@ -1,8 +1,8 @@
 # Step 1: Naskah Final, Storyboard 165 Detik, & Daftar Aset
 **Judul Proyek:** *Behind the Message: Rahasia di Balik Layar Chat*  
 **Konsep Visual:** 1 Karakter Host/Pengajar + Motion Graphics (HP Pengirim, HP Penerima, Laptop Merah Penyadap, Server)  
-**Format & Resolusi:** Horizontal 16:9 (`1920 × 1080 px`, 60 fps) — untuk YouTube, Presentasi Kelas, & Layar Lebar (Widescreen)  
-**Total Durasi:** **2 menit 45 detik (165 detik)**
+**Format & Resolusi:** Horizontal 16:9 (`1920 × 1080 px`, 60 fps) untuk YouTube, Presentasi Kelas, & Layar Lebar (Widescreen)  
+**Total Durasi:** **2 menit 23 detik (143 detik / 8580 frame)** *(dirapatkan dari estimasi storyboard awal 165 detik agar jeda antar-scene lebih mengalir)*
 
 ---
 
@@ -142,3 +142,7 @@ Disimpan sebagai audio terpisah per scene (`44.1 kHz, 128 kbps`, total `131.55 d
 5. `vo_scene5.mp3` — Scene 5 (`23.95 dtk`)
 6. `vo_scene6.mp3` — Scene 6 (`14.21 dtk`)
 7. `voice_over_full.mp3` — Master VO utuh (`131.55 dtk`)
+
+### `assets/audio/bgm/` & `assets/audio/sfx/` (Musik Latar & Efek Suara)
+1. `assets/audio/bgm/bgm-ambient-tech.wav`: Musik latar *ambient-tech* 38.4 detik (44.1 kHz stereo, loop mulus, volume pelan di belakang VO).
+2. `assets/audio/sfx/` (11 file WAV): `sfx-pop.wav`, `sfx-whoosh.wav`, `sfx-typing.wav`, `sfx-alert-intercept.wav`, `sfx-rewind.wav`, `sfx-scramble.wav`, `sfx-lock-seal.wav`, `sfx-error-buzz.wav`, `sfx-server-ping.wav`, `sfx-lock-unlock.wav`, dan `sfx-success-chime.wav`.

@@ -66,6 +66,7 @@ type MotionCapsuleProps = {
   readonly progress: number;
   readonly variant: "encrypted" | "plaintext";
   readonly scale?: number;
+  readonly opacity?: number;
 };
 
 export const MotionPacket: React.FC<MotionCapsuleProps> = ({
@@ -76,12 +77,17 @@ export const MotionPacket: React.FC<MotionCapsuleProps> = ({
   progress,
   variant,
   scale = 0.65,
+  opacity = 1,
 }) => {
   const clamped = Math.max(0, Math.min(1, progress));
   const trails = [0.06, 0.04, 0.02, 0];
 
+  if (opacity <= 0.01) {
+    return null;
+  }
+
   return (
-    <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+    <div style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity }}>
       {trails.map((offset, idx) => {
         const t = Math.max(0, clamped - offset);
         const pt = evalCubicBezier(p0, p1, p2, p3, t);
@@ -186,6 +192,43 @@ export const ParticleBurst: React.FC<{
           />
         );
       })}
+    </div>
+  );
+};
+
+export const RoutingRipple: React.FC<{
+  readonly cx: number;
+  readonly cy: number;
+  readonly active: boolean;
+  readonly color?: string;
+}> = ({ cx, cy, active, color = "#34D399" }) => {
+  const frame = useCurrentFrame();
+
+  if (!active) {
+    return null;
+  }
+
+  const period = 72;
+  const phases = [(frame % period) / period, ((frame + period / 2) % period) / period];
+
+  return (
+    <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      {phases.map((phase, idx) => (
+        <div
+          key={idx}
+          style={{
+            position: "absolute",
+            left: cx - 150,
+            top: cy - 150,
+            width: 300,
+            height: 300,
+            borderRadius: "50%",
+            border: `3px solid ${color}`,
+            scale: `${0.42 + phase * 0.85}`,
+            opacity: (1 - phase) * 0.55,
+          }}
+        />
+      ))}
     </div>
   );
 };

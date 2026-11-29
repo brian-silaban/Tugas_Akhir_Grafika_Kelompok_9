@@ -16,6 +16,8 @@ import { HostCharacter } from "../components/HostCharacter";
 import { headingFont } from "../fonts";
 
 const VO_SRC = staticFile("assets/audio/vo/vo_scene6.mp3");
+const SFX_POP = staticFile("assets/audio/sfx/sfx-pop.wav");
+const SFX_SUCCESS = staticFile("assets/audio/sfx/sfx-success-chime.wav");
 
 type SummaryCardProps = {
   readonly stepNum: string;
@@ -143,6 +145,21 @@ const Scene6Inner: React.FC = () => {
 
   const shieldPulse = 1 + Math.sin((frame / fps) * 3.2) * 0.04;
 
+  // Ease Host wave arm up smoothly for the closing goodbye
+  const waveBlend = interpolate(
+    frame,
+    [Math.round(12.2 * fps), Math.round(12.8 * fps)],
+    [0, 1],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    },
+  );
+  const hostLeftArmDeg =
+    interpolate(waveBlend, [0, 1], [14, 115]) +
+    waveBlend * Math.sin((frame / fps) * 6.5) * 16;
+
   // Final alpha fade-out (last 1.0s)
   const fadeOut = interpolate(
     frame,
@@ -161,14 +178,27 @@ const Scene6Inner: React.FC = () => {
         style={{ position: "absolute", inset: 0, width: 1920, height: 1080 }}
       />
 
-      {/* Host Centered Upper Stage */}
+      {/* Grounded stage line beneath Host waist fade */}
+      <div
+        style={{
+          position: "absolute",
+          left: 790,
+          top: 432,
+          width: 340,
+          height: 3,
+          borderRadius: 2,
+          background:
+            "linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.55) 50%, transparent 100%)",
+          pointerEvents: "none",
+        }}
+      />
+
       <HostCharacter
         voSrc={VO_SRC}
         voStartFrame={voStart}
         eyeState="happy"
-        leftArmDeg={frame > Math.round(12.5 * fps) ? 115 : 14}
+        leftArmDeg={hostLeftArmDeg}
         rightArmDeg={-14}
-        waveLeftArm={frame > Math.round(12.5 * fps)}
         waistUp
         scale={0.72}
         style={{
@@ -350,6 +380,22 @@ const Scene6Inner: React.FC = () => {
             },
           ]}
         />
+      </Sequence>
+
+      <Sequence from={Math.round(0.5 * fps)} layout="none">
+        <Audio name="SFX Card 1" src={SFX_POP} volume={0.16} />
+      </Sequence>
+      <Sequence from={Math.round(1.8 * fps)} layout="none">
+        <Audio name="SFX Card 2" src={SFX_POP} volume={0.16} />
+      </Sequence>
+      <Sequence from={Math.round(3.3 * fps)} layout="none">
+        <Audio name="SFX Card 3" src={SFX_POP} volume={0.16} />
+      </Sequence>
+      <Sequence from={Math.round(4.9 * fps)} layout="none">
+        <Audio name="SFX Card 4" src={SFX_POP} volume={0.16} />
+      </Sequence>
+      <Sequence from={Math.round(9.0 * fps)} layout="none">
+        <Audio name="SFX Shield Chime" src={SFX_SUCCESS} volume={0.28} />
       </Sequence>
 
       {/* Final Curtain Fade-Out */}

@@ -57,7 +57,9 @@ type PhoneMockupProps = {
   readonly progress?: number; // 0..1 for typewriter / scrambling
   readonly scrambleSeed?: number;
   readonly badgeLabel?: string;
-  readonly badgeTone?: "red" | "blue" | "emerald";
+  readonly badgeTone?: "red" | "blue" | "emerald" | "neutral";
+  readonly bubbleScaleX?: number;
+  readonly bubbleScaleY?: number;
   readonly showLock?: "closed" | "open" | null;
   readonly showCheckBadge?: boolean;
   readonly checkScale?: number;
@@ -81,6 +83,8 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
   scrambleSeed = 0,
   badgeLabel,
   badgeTone = "blue",
+  bubbleScaleX = 1,
+  bubbleScaleY = 1,
   showLock = null,
   showCheckBadge = false,
   checkScale = 1,
@@ -198,12 +202,21 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
               </span>
               <span
                 style={{
-                  color: badgeTone === "red" ? "#F87171" : "#34D399",
+                  color:
+                    badgeTone === "red"
+                      ? "#F87171"
+                      : badgeTone === "neutral"
+                        ? "#94A3B8"
+                        : "#34D399",
                   fontSize: 16,
                   fontWeight: 700,
                 }}
               >
-                {badgeTone === "red" ? "● Tanpa Enkripsi" : "● E2EE Aktif"}
+                {badgeTone === "red"
+                  ? "● Tanpa Enkripsi"
+                  : badgeTone === "neutral"
+                    ? "● Online"
+                    : "● E2EE Aktif"}
               </span>
             </div>
           </div>
@@ -250,7 +263,7 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
                     ? "#1E293B"
                     : isAlice
                       ? "#2563EB"
-                      : "#0D9488",
+                      : "#0F766E",
                   border: isCipherStyle
                     ? "2.5px solid #38BDF8"
                     : "2px solid rgba(255,255,255,0.16)",
@@ -258,6 +271,8 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
                   display: "flex",
                   flexDirection: "column",
                   gap: 10,
+                  scale: `${bubbleScaleX} ${bubbleScaleY}`,
+                  transformOrigin: isAlice ? "right center" : "left center",
                 }}
               >
                 <span
