@@ -3,9 +3,9 @@
 Proyek video animasi edukasi **Grafika Komputer** yang membahas cara kerja **End-to-End Encryption (E2EE)** — bagaimana chat pribadi tetap aman dan tidak bisa diintip di tengah jalan, meskipun melewati Wi-Fi publik dan server aplikasi.
 
 * **Format Video:** Horizontal 16:9 (`1920 × 1080 px`, `60 fps`), siap untuk YouTube, presentasi kelas, dan layar *widescreen*.
-* **Durasi Final:** **2 menit 56 detik (`176.25 detik` / `10575 frame`)**, terdiri atas 6 *scene* berurutan dengan transisi *fade* 15 frame antar-scene.
-* **Teknologi Produksi:** **Remotion 4 (`4.0.547`)** berbasis React + TypeScript (animasi prosedural, *audio-reactive lip-sync*, transisi `@remotion/transitions`, VO neural santai, BGM ambient + 11 SFX, serta *caption* transparan 1 baris `CleanCaptions` yang 100% cocok kata per kata).
-* **Output Final:** [`output/BehindTheMessage.mp4`](output/BehindTheMessage.mp4) (`38.4 MB`, codec `h264`, `1920 × 1080`, `60 fps`).
+* **Durasi Final:** **2 menit 17 detik (`137.00 detik` / `8220 frame`)**, terdiri atas 6 *scene* berurutan dengan transisi *fade* 15 frame antar-scene.
+* **Teknologi Produksi:** **Remotion 4 (`4.0.547`)** berbasis React + TypeScript (animasi prosedural, *audio-reactive lip-sync*, transisi `@remotion/transitions`, VO ElevenLabs v2, BGM ambient + 11 SFX, serta *caption* transparan 1 baris `CleanCaptions` yang 100% cocok kata per kata).
+* **Output Final:** [`output/BehindTheMessage.mp4`](output/BehindTheMessage.mp4) (`24.2 MB`, codec `h264`, `1920 × 1080`, `60 fps`).
 
 ---
 
@@ -20,7 +20,8 @@ grafika/
 │   │   │   └── bgm-ambient-tech.wav
 │   │   ├── sfx/                                     # 11 efek suara UI & animasi (44.1 kHz WAV)
 │   │   │   └── sfx-*.wav
-│   │   └── vo/                                      # Rekaman Voice-Over (Edge Neural TTS, tempo -8%)
+│   │   └── vo/                                      # Rekaman Voice-Over (ElevenLabs v2)
+│   │       ├── voice_over_full_v2.mp3
 │   │       ├── voice_over_full.mp3
 │   │       └── vo_scene1.mp3 .. vo_scene6.mp3
 │   ├── backgrounds/                                 # 3 latar widescreen (1920 × 1080 px)
@@ -75,7 +76,7 @@ grafika/
     └── src/
         ├── index.ts
         ├── Root.tsx                                 # Registrasi komposisi utama & per-scene
-        ├── BehindTheMessage.tsx                     # Timeline 6 scene + transisi fade (10575 frame)
+        ├── BehindTheMessage.tsx                     # Timeline 6 scene + transisi fade (8220 frame)
         ├── fonts.ts                                 # Plus Jakarta Sans & JetBrains Mono
         ├── components/                              # Komponen animasi reusabel
         │   ├── CleanCaptions.tsx
@@ -105,31 +106,31 @@ Penjelasan ringkas tiap folder:
 * **`characters/`:** Karakter Host *flat-vector* 2D (`host-full.svg`/`.png`) yang dipecah menjadi 4 layer *rigging* (`host-body.png`, `host-head.png`, `host-arm-left.png` dengan *smartwatch*, `host-arm-right.png` 5 jari simetris), koordinat titik sambungan di `host-rig.json`, serta 7 *sprite* wajah di `face/` (`eyes-open`, `eyes-blink`, `eyes-happy`, dan 4 bentuk mulut *lip-sync*).
 * **`icons/`:** 18 ikon PNG transparan (bingkai HP, laptop merah penyadap, server, gembok terbuka/tertutup, kunci emas, perisai keamanan, sinyal Wi-Fi, mata terbuka, kapsul terenkripsi, peringatan `ERROR`, ikon tanpa kunci, centang hijau, avatar Tuan Krabs & SpongeBob, sosok penyadap misterius, serta cadangan avatar Alice & Bob).
 * **`audio/`:**
-  * `vo/`: `voice_over_full.mp3` dan potongan per scene `vo_scene1.mp3` - `vo_scene6.mp3` (`en-US-BrianMultilingualNeural`, tempo `-8%`, total `169.82 detik`).
+  * `vo/`: `voice_over_full_v2.mp3`, `voice_over_full.mp3`, dan potongan per scene `vo_scene1.mp3` - `vo_scene6.mp3` (ElevenLabs, total `126.75 detik`).
   * `bgm/`: `bgm-ambient-tech.wav` (musik latar pelan *ambient-tech* 38.4 detik yang berulang mulus di belakang VO).
   * `sfx/`: 11 file WAV efek suara UI dan transisi (`sfx-pop`, `sfx-whoosh`, `sfx-typing`, `sfx-alert-intercept`, `sfx-rewind`, `sfx-scramble`, `sfx-lock-seal`, `sfx-error-buzz`, `sfx-server-ping`, `sfx-lock-unlock`, `sfx-success-chime`).
 
 ### 3. `video/` & `output/` (Kode Remotion & Hasil MP4 Final)
 * **`video/`:** Implementasi penuh berbasis Remotion `4.0.547` (React + TypeScript) lengkap dengan *audio-reactive lip-sync* di `HostCharacter.tsx`, simulasi *typewriter/scrambling/reverse-scrambling* di `PhoneMockup.tsx`, radar & *shake error* di `LaptopHacker.tsx`, kurva Bézier di `NetworkPath.tsx`, dan *caption* transparan 1 baris di `CleanCaptions.tsx`.
-* **`output/BehindTheMessage.mp4`:** Video final berdurasi `2 menit 56 detik` (`10575` frame, `1920 × 1080`, `60 fps`, `38.4 MB`).
+* **`output/BehindTheMessage.mp4`:** Video final berdurasi `2 menit 17 detik` (`8220` frame, `1920 × 1080`, `60 fps`, `24.2 MB`).
 
 ---
 
-## 🎬 Alur Video Animasi Final (6 Scene: `10575 Frame` / `2:56`)
+## 🎬 Alur Video Animasi Final (6 Scene: `8220 Frame` / `2:17`)
 
-Pacing video disinkronkan persis dengan timestamp `WordBoundary` VO santai (`en-US-BrianMultilingualNeural`, `-8%`) dan lima transisi `fade` berdurasi 15 frame (`0.25 detik`) di `BehindTheMessage.tsx`:
+Pacing video disinkronkan persis dengan segmen bicara VO ElevenLabs v2 dan lima transisi `fade` berdurasi 15 frame (`0.25 detik`) di `BehindTheMessage.tsx`:
 
-1. **Scene 1: Hook & Masalah ([`Scene1Hook.tsx`](video/src/scenes/Scene1Hook.tsx) | `1260 frame` / `21.00 dtk`)**  
+1. **Scene 1: Hook & Masalah ([`Scene1Hook.tsx`](video/src/scenes/Scene1Hook.tsx) | `1080 frame` / `18.00 dtk`)**  
    Host menyapa di kafe Wi-Fi (`bg-cafe.png`), lalu kamera *zoom-out* masuk ke dunia jaringan (`bg-network.png`) menampilkan perangkat Tuan Krabs (kiri), Server & Laptop Merah + sosok penyadap misterius beradar (tengah), perangkat SpongeBob (kanan), dan judul *"BEHIND THE MESSAGE"*.
-2. **Scene 2: Plaintext & Bahaya Tanpa Enkripsi ([`Scene2Plaintext.tsx`](video/src/scenes/Scene2Plaintext.tsx) | `1680 frame` / `28.00 dtk`)**  
+2. **Scene 2: Plaintext & Bahaya Tanpa Enkripsi ([`Scene2Plaintext.tsx`](video/src/scenes/Scene2Plaintext.tsx) | `1305 frame` / `21.75 dtk`)**  
    Host menunjuk perangkat Tuan Krabs yang mengetik `"Nak, resep Krabby Patty: daging segar & saus spesial!"` (**PLAINTEXT**). Saat dikirim polos melewati jaringan, penyadap misterius memindai paket dan langsung mencuri resep Krabby Patty.
-3. **Scene 3: Proses Enkripsi di Perangkat Pengirim ([`Scene3Encrypt.tsx`](video/src/scenes/Scene3Encrypt.tsx) | `2190 frame` / `36.50 dtk`)**  
+3. **Scene 3: Proses Enkripsi di Perangkat Pengirim ([`Scene3Encrypt.tsx`](video/src/scenes/Scene3Encrypt.tsx) | `1815 frame` / `30.25 dtk`)**  
    *Rewind* singkat ke perangkat Tuan Krabs, kunci emas mengorbit layar (*pertukaran kunci*), lalu teks diacak (*text scrambling*) menjadi **Ciphertext** dan disegel gembok dengan ledakan partikel ke dalam kapsul terenkripsi.
-4. **Scene 4: Transmisi Melewati Penyadap Misterius & Server ([`Scene4Transmit.tsx`](video/src/scenes/Scene4Transmit.tsx) | `2370 frame` / `39.50 dtk`)**  
+4. **Scene 4: Transmisi Melewati Penyadap Misterius & Server ([`Scene4Transmit.tsx`](video/src/scenes/Scene4Transmit.tsx) | `1695 frame` / `28.25 dtk`)**  
    Kapsul terenkripsi meluncur di jalur Bézier. Sosok penyadap misterius mencoba menyadap namun gagal (`ERROR` & bergetar). Paket diteruskan lewat Server dengan efek *routing ripple* tanpa kunci (**TANPA KUNCI**).
-5. **Scene 5: Proses Dekripsi di Perangkat Penerima ([`Scene5Decrypt.tsx`](video/src/scenes/Scene5Decrypt.tsx) | `1920 frame` / `32.00 dtk`)**  
+5. **Scene 5: Proses Dekripsi di Perangkat Penerima ([`Scene5Decrypt.tsx`](video/src/scenes/Scene5Decrypt.tsx) | `1380 frame` / `23.00 dtk`)**  
    Kapsul tiba di perangkat SpongeBob. Kunci emas SpongeBob masuk tepat ke lubang gembok dan berputar 90°, lalu *ciphertext* terurai balik (*reverse scrambling*) menjadi pesan asli disertai lencana centang hijau.
-6. **Scene 6: Penutup & Pesan Edukasi ([`Scene6Outro.tsx`](video/src/scenes/Scene6Outro.tsx) | `1230 frame` / `20.50 dtk`)**  
+6. **Scene 6: Penutup & Pesan Edukasi ([`Scene6Outro.tsx`](video/src/scenes/Scene6Outro.tsx) | `1020 frame` / `17.00 dtk`)**  
    Host merangkum 4 langkah (`Plaintext` -> `Enkripsi` -> `Aman di Jalur` -> `Dekripsi`), dilanjutkan perisai keamanan, kredit nama tim, dan *fade-out*.
 
 ---

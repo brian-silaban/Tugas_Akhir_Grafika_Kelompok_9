@@ -29,10 +29,10 @@ const Scene5Inner: React.FC = () => {
   const { fps } = useVideoConfig();
   const voStart = Math.round(0.3 * fps); // 18
 
-  // 0.2s -> 4.6s: Encrypted capsule flies into SpongeBob's device
+  // 0.2s -> 3.6s: Encrypted capsule flies into SpongeBob's device
   const capsuleFly = interpolate(
     frame,
-    [Math.round(0.2 * fps), Math.round(4.6 * fps)],
+    [Math.round(0.2 * fps), Math.round(3.6 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -40,12 +40,12 @@ const Scene5Inner: React.FC = () => {
       easing: Easing.bezier(0.22, 1, 0.36, 1),
     },
   );
-  const capsuleVisible = frame < Math.round(5.0 * fps);
+  const capsuleVisible = frame < Math.round(3.9 * fps);
 
-  // 6.2s -> 12.9s: SpongeBob's gold key enters from right, slides into lock
+  // 4.0s -> 8.9s: SpongeBob's gold key enters from right, slides into lock
   const keyAppear = interpolate(
     frame,
-    [Math.round(6.2 * fps), Math.round(7.2 * fps)],
+    [Math.round(4.0 * fps), Math.round(4.9 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -56,7 +56,7 @@ const Scene5Inner: React.FC = () => {
   // Slide flipped key teeth directly into the padlock center at (976, 548)
   const keySlideX = interpolate(
     frame,
-    [Math.round(11.6 * fps), Math.round(12.9 * fps)],
+    [Math.round(6.9 * fps), Math.round(7.9 * fps)],
     [1260, 940],
     {
       extrapolateLeft: "clamp",
@@ -66,7 +66,7 @@ const Scene5Inner: React.FC = () => {
   );
   const keyRotate = interpolate(
     frame,
-    [Math.round(12.9 * fps), Math.round(14.0 * fps)],
+    [Math.round(7.9 * fps), Math.round(8.9 * fps)],
     [0, 90],
     {
       extrapolateLeft: "clamp",
@@ -76,7 +76,7 @@ const Scene5Inner: React.FC = () => {
   );
   const keyFadeOut = interpolate(
     frame,
-    [Math.round(14.3 * fps), Math.round(15.2 * fps)],
+    [Math.round(9.2 * fps), Math.round(10.0 * fps)],
     [1, 0],
     {
       extrapolateLeft: "clamp",
@@ -84,11 +84,11 @@ const Scene5Inner: React.FC = () => {
     },
   );
 
-  // Lock opens at 14.0s + particle burst
-  const isUnlocked = frame >= Math.round(14.0 * fps);
+  // Lock opens at 8.9s + particle burst
+  const isUnlocked = frame >= Math.round(8.9 * fps);
   const burstProgress = interpolate(
     frame,
-    [Math.round(14.0 * fps), Math.round(15.5 * fps)],
+    [Math.round(8.9 * fps), Math.round(10.3 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -99,7 +99,7 @@ const Scene5Inner: React.FC = () => {
   // Reverse text scrambling aligned with "Dalam sekejap, kode acak Ciphertext"
   const decryptProgress = interpolate(
     frame,
-    [Math.round(20.6 * fps), Math.round(25.8 * fps)],
+    [Math.round(13.5 * fps), Math.round(17.8 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -108,16 +108,16 @@ const Scene5Inner: React.FC = () => {
   );
 
   const phoneMode =
-    frame < Math.round(20.6 * fps)
+    frame < Math.round(13.5 * fps)
       ? "ciphertext"
       : decryptProgress < 1
         ? "reverse-scrambling"
         : "decrypted";
 
-  // Device bounces gently + green check badge pops at 26.4s
+  // Device bounces gently + green check badge pops at 18.2s
   const checkPop = interpolate(
     frame,
-    [Math.round(26.4 * fps), Math.round(27.4 * fps)],
+    [Math.round(18.2 * fps), Math.round(19.2 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -127,7 +127,7 @@ const Scene5Inner: React.FC = () => {
   );
   const phoneBounce = interpolate(
     frame,
-    [Math.round(26.4 * fps), Math.round(26.9 * fps), Math.round(27.6 * fps)],
+    [Math.round(18.2 * fps), Math.round(18.7 * fps), Math.round(19.4 * fps)],
     [1, 1.05, 1],
     {
       extrapolateLeft: "clamp",
@@ -136,13 +136,13 @@ const Scene5Inner: React.FC = () => {
   );
   const bubbleScaleX = interpolate(
     frame,
-    [Math.round(26.3 * fps), Math.round(26.5 * fps), Math.round(26.75 * fps)],
+    [Math.round(18.1 * fps), Math.round(18.3 * fps), Math.round(18.55 * fps)],
     [1, 1.07, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const bubbleScaleY = interpolate(
     frame,
-    [Math.round(26.3 * fps), Math.round(26.5 * fps), Math.round(26.75 * fps)],
+    [Math.round(18.1 * fps), Math.round(18.3 * fps), Math.round(18.55 * fps)],
     [1, 0.94, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
@@ -180,13 +180,13 @@ const Scene5Inner: React.FC = () => {
           bubbleScaleX={bubbleScaleX}
           bubbleScaleY={bubbleScaleY}
           showLock={
-            frame >= Math.round(4.6 * fps) && frame < Math.round(26.4 * fps)
+            frame >= Math.round(3.6 * fps) && frame < Math.round(18.2 * fps)
               ? isUnlocked
                 ? "open"
                 : "closed"
               : null
           }
-          showCheckBadge={frame >= Math.round(26.4 * fps)}
+          showCheckBadge={frame >= Math.round(18.2 * fps)}
           checkScale={checkPop}
           scale={0.76}
         />
@@ -250,7 +250,7 @@ const Scene5Inner: React.FC = () => {
       <HostCharacter
         voSrc={VO_SRC}
         voStartFrame={voStart}
-        eyeState={frame >= Math.round(26.4 * fps) ? "happy" : undefined}
+        eyeState={frame >= Math.round(18.2 * fps) ? "happy" : undefined}
         leftArmDeg={12}
         rightArmDeg={-68}
         gestureRightArm
@@ -277,89 +277,89 @@ const Scene5Inner: React.FC = () => {
           captions={[
             {
               text: "Akhirnya, kapsul pesan ini sampai",
-              startMs: 50,
-              endMs: 2903,
-              timestampMs: 1476,
+              startMs: 140,
+              endMs: 2150,
+              timestampMs: 1145,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "dengan selamat di perangkat SpongeBob!",
-              startMs: 2917,
-              endMs: 5227,
-              timestampMs: 4072,
+              text: "dengan selamat di HP SpongeBob",
+              startMs: 2160,
+              endMs: 3650,
+              timestampMs: 2905,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "Nah, cuma perangkat SpongeBob yang punya",
-              startMs: 5621,
-              endMs: 8487,
-              timestampMs: 7054,
+              text: "yang punya kunci pasangan",
+              startMs: 3660,
+              endMs: 5050,
+              timestampMs: 4355,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "kunci pasangan buat membuka segelnya.",
-              startMs: 8501,
-              endMs: 11150,
-              timestampMs: 9826,
+              text: "buat membuka segelnya.",
+              startMs: 5060,
+              endMs: 6550,
+              timestampMs: 5805,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Begitu kuncinya masuk dan diputar,",
-              startMs: 11545,
-              endMs: 13950,
-              timestampMs: 12748,
+              startMs: 6760,
+              endMs: 8570,
+              timestampMs: 7665,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "sistem langsung menjalankan proses Dekripsi,",
-              startMs: 14289,
-              endMs: 17156,
-              timestampMs: 15722,
+              startMs: 8740,
+              endMs: 11070,
+              timestampMs: 9905,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "kebalikan dari enkripsi tadi.",
-              startMs: 17536,
-              endMs: 19520,
-              timestampMs: 18528,
+              startMs: 11220,
+              endMs: 12770,
+              timestampMs: 11995,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Dalam sekejap, kode acak Ciphertext",
-              startMs: 19914,
-              endMs: 22984,
-              timestampMs: 21449,
+              startMs: 12960,
+              endMs: 14950,
+              timestampMs: 13955,
               confidence: null,
               pageBreakAfter: true,
             },
             {
-              text: "langsung kebuka dan balik jadi Plaintext!",
-              startMs: 22998,
-              endMs: 25906,
-              timestampMs: 24452,
+              text: "langsung kebuka dan balik lagi jadi Plaintext!",
+              startMs: 14960,
+              endMs: 17710,
+              timestampMs: 16335,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Pesan dari Tuan Krabs pun bisa dibaca",
-              startMs: 26300,
-              endMs: 28759,
-              timestampMs: 27530,
+              startMs: 18040,
+              endMs: 19900,
+              timestampMs: 18970,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "SpongeBob dengan aman.",
-              startMs: 28773,
-              endMs: 30499,
-              timestampMs: 29636,
+              startMs: 19910,
+              endMs: 21210,
+              timestampMs: 20560,
               confidence: null,
             },
           ]}
@@ -369,16 +369,16 @@ const Scene5Inner: React.FC = () => {
       <Sequence from={Math.round(0.2 * fps)} layout="none">
         <Audio name="SFX Incoming Capsule" src={SFX_WHOOSH} volume={0.24} />
       </Sequence>
-      <Sequence from={Math.round(6.2 * fps)} layout="none">
+      <Sequence from={Math.round(4.0 * fps)} layout="none">
         <Audio name="SFX SpongeBob Key Appear" src={SFX_POP} volume={0.2} />
       </Sequence>
-      <Sequence from={Math.round(13.9 * fps)} layout="none">
+      <Sequence from={Math.round(8.8 * fps)} layout="none">
         <Audio name="SFX Lock Unlock" src={SFX_UNLOCK} volume={0.36} />
       </Sequence>
-      <Sequence from={Math.round(20.6 * fps)} durationInFrames={Math.round(5.0 * fps)} layout="none">
+      <Sequence from={Math.round(13.5 * fps)} durationInFrames={Math.round(4.2 * fps)} layout="none">
         <Audio name="SFX Reverse Scramble" src={SFX_SCRAMBLE} volume={0.18} />
       </Sequence>
-      <Sequence from={Math.round(26.4 * fps)} layout="none">
+      <Sequence from={Math.round(18.2 * fps)} layout="none">
         <Audio name="SFX Decrypt Success" src={SFX_SUCCESS} volume={0.32} />
       </Sequence>
     </AbsoluteFill>

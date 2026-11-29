@@ -14,7 +14,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="BehindTheMessage"
         component={BehindTheMessage}
-        durationInFrames={10575}
+        durationInFrames={8220}
         fps={60}
         width={1920}
         height={1080}
@@ -23,7 +23,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene1Hook"
           component={Scene1Hook}
-          durationInFrames={1260}
+          durationInFrames={1080}
           fps={60}
           width={1920}
           height={1080}
@@ -31,7 +31,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene2Plaintext"
           component={Scene2Plaintext}
-          durationInFrames={1680}
+          durationInFrames={1305}
           fps={60}
           width={1920}
           height={1080}
@@ -39,7 +39,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene3Encrypt"
           component={Scene3Encrypt}
-          durationInFrames={2190}
+          durationInFrames={1815}
           fps={60}
           width={1920}
           height={1080}
@@ -47,7 +47,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene4Transmit"
           component={Scene4Transmit}
-          durationInFrames={2370}
+          durationInFrames={1695}
           fps={60}
           width={1920}
           height={1080}
@@ -55,7 +55,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene5Decrypt"
           component={Scene5Decrypt}
-          durationInFrames={1920}
+          durationInFrames={1380}
           fps={60}
           width={1920}
           height={1080}
@@ -63,7 +63,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene6Outro"
           component={Scene6Outro}
-          durationInFrames={1230}
+          durationInFrames={1020}
           fps={60}
           width={1920}
           height={1080}

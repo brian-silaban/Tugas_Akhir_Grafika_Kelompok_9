@@ -11,8 +11,8 @@ Dokumentasi ini merangkum keseluruhan alur produksi video animasi edukasi **Graf
 | **Judul Video** | *Behind the Message: Rahasia di Balik Layar Chat* |
 | **Tema Edukasi** | Cara kerja **End-to-End Encryption (E2EE)** pada aplikasi pesan instan |
 | **Format & Resolusi** | Horizontal 16:9 (`1920 × 1080 px`), `60 fps` |
-| **Durasi Final** | `2 menit 56 detik` (`176.25 detik` / `10575 frame`, dibagi menjadi 6 scene + 5 transisi *fade* 15 frame) |
-| **File Output Final** | `output/BehindTheMessage.mp4` (`38.4 MB`, codec `h264`) |
+| **Durasi Final** | `2 menit 17 detik` (`137.00 detik` / `8220 frame`, dibagi menjadi 6 scene + 5 transisi *fade* 15 frame) |
+| **File Output Final** | `output/BehindTheMessage.mp4` (`24.2 MB`, codec `h264`, audio `aac 48 kHz`) |
 | **Tim Pembuat** | Brian Decon Christoffel Silaban • Samuel Halasson Lumbantoruan • Leo Sahputra Perangin-angin |
 
 ---
@@ -26,9 +26,9 @@ Dokumentasi ini merangkum keseluruhan alur produksi video animasi edukasi **Graf
 2. **Claude *(Kontributor AI Tahap Awal)***
    - **Peran:** Penyempurnaan materi pra-produksi awal.
    - **Cara Penggunaan:** Membantu merevisi naskah VO serta *cue sheet* per detik, menyusun dokumentasi perencanaan awal (`README.md` & `documentation/01_naskah_storyboard_aset.md`), merancang konsep ulang karakter Host bergaya *flat-vector* beserta *rigging*, dan menyiapkan pemotongan file audio VO per scene.
-3. **Microsoft Edge Neural TTS (`edge-tts`) & ElevenLabs *(Tahap Awal)***
-   - **Peran:** Generator narasi suara (*Voice-Over*) berbahasa Indonesia yang santai dan natural.
-   - **Cara Penggunaan:** Pada iterasi awal dipakai ElevenLabs, lalu pada iterasi final seluruh naskah 6 scene (~318 kata) di-generate ulang memakai **Microsoft Edge Neural TTS** (`en-US-BrianMultilingualNeural`, tempo `-8%`) dengan ekstraksi timestamp per kata (`WordBoundary`) agar nada bicara santai tidak kaku dan caption cocok 100% kata per kata (`vo_scene1.mp3` s.d. `vo_scene6.mp3` + `voice_over_full.mp3`, total `169.82 detik`).
+3. **ElevenLabs (AI Text-to-Speech)**
+   - **Peran:** Generator narasi suara (*Voice-Over*) final berbahasa Indonesia yang natural.
+   - **Cara Penggunaan:** Seluruh naskah 6 scene (~316 kata) di-generate memakai **ElevenLabs** sebagai master `assets/audio/vo/voice_over_full_v2.mp3` (`126.75 detik`, `44.1 kHz`), lalu dipotong bersih per scene menjadi `vo_scene1.mp3` s.d. `vo_scene6.mp3` menggunakan `ffmpeg` pada titik jeda senyap hasil analisis GStreamer.
 4. **AI Image Generator**
    - **Peran:** Eksplorasi referensi visual karakter.
    - **Cara Penggunaan:** Digunakan dengan *brief* ilustrasi untuk membentuk referensi visual karakter Host edukasi teknologi yang ramah sebelum dituangkan menjadi aset vektor 2D modular.
@@ -109,23 +109,23 @@ Dokumentasi ini merangkum keseluruhan alur produksi video animasi edukasi **Graf
    - **Caption transparan 1 baris:** Mengganti kotak caption abu-abu lama dengan komponen `video/src/components/CleanCaptions.tsx` berlatar transparan, garis tepi gelap yang kontras, dan menyelaraskan timestamp frasa Scene 4 (*Server cuma kurir penerus paket* & *Karena nggak punya kunci pembukanya*) tepat dengan ritme VO.
    - **Penambahan BGM & 11 SFX:** Menambahkan track musik latar *ambient-tech* pelan (`assets/audio/bgm/bgm-ambient-tech.wav`, loop mulus dengan fade-in/out di `BehindTheMessage.tsx`) serta 11 efek suara UI & transisi di `assets/audio/sfx/` (ketikan keyboard, *whoosh* paket, peringatan penyadapan, *rewind*, *scrambling*, kunci segel/buka, *error buzz*, *server ping*, dan *chime* berhasil).
    - **Perbaikan visual & animasi:** Meluruskan arah serta posisi kunci emas penerima di `Scene5Decrypt.tsx` agar gerigi masuk tepat ke lubang gembok dan berputar 90° di dalam layar; menghaluskan gerakan angkat/turun tangan Host di `Scene1Hook.tsx` dan `Scene6Outro.tsx` dengan `interpolate`; memberi *soft bottom fade* pada mode *waist-up* `HostCharacter.tsx` + garis panggung halus di Scene 6; memindahkan indikator `◀◀ REWIND` Scene 3 ke kanan atas agar tidak menabrak *bubble* chat; menambahkan *squash & stretch* pada *bubble* chat, `RoutingRipple` di Server Scene 4, *fade-out* kapsul saat masuk ke perangkat penerima di akhir Scene 4, serta status awal `● Online` di Scene 1.
-   - **Revisi analogi karakter, sosok penyadap misterius, & VO santai 100% sinkron caption:** Mengganti contoh pengirim/penerima menjadi **Tuan Krabs** dan **SpongeBob** dengan isi pesan resep Krabby Patty (`"Nak, resep Krabby Patty: daging segar & saus spesial!"`), menambahkan avatar kartun flat-vector (`avatar-krabs.png`, `avatar-spongebob.png`) serta siluet **penyadap misterius** bertudung gelap (`hacker-mysterious.png`), memperbarui kalimat pembuka Scene 1 menjadi `"ratusan chat pribadi lewat HP maupun laptop."`, serta mengganti narator VO ke **Microsoft Edge Neural TTS (`en-US-BrianMultilingualNeural`, tempo `-8%`)** yang jauh lebih santai dan tidak kaku dengan sumber tunggal `(tts_phrase, display_caption)` + `WordBoundary` sehingga seluruh *caption* cocok 100% kata per kata dengan suara dan *cue* animasi.
-   - **Durasi final per scene (tersinkron dengan VO santai terbaru):**
-     - `Scene1Hook`: `1260` frame (`21.00s`)
-     - `Scene2Plaintext`: `1680` frame (`28.00s`)
-     - `Scene3Encrypt`: `2190` frame (`36.50s`)
-     - `Scene4Transmit`: `2370` frame (`39.50s`)
-     - `Scene5Decrypt`: `1920` frame (`32.00s`)
-     - `Scene6Outro`: `1230` frame (`20.50s`)
-     - Total akhir komposisi `BehindTheMessage` (dikurangi 5 transisi *fade* × 15 frame): **`10575` frame (`176.25 detik` / `2 menit 56 detik`)**.
-3. Memverifikasi kode dengan `npm run lint` (`exit code 0`) serta meninjau langsung seluruh hasil MP4 dari `00:00` hingga `02:56`.
+   - **Revisi analogi karakter, sosok penyadap misterius, & VO ElevenLabs v2 final 100% sinkron caption:** Mengganti contoh pengirim/penerima menjadi **Tuan Krabs** dan **SpongeBob** dengan isi pesan resep Krabby Patty (`"Nak, resep Krabby Patty: daging segar & saus spesial!"`), menambahkan avatar kartun flat-vector (`avatar-krabs.png`, `avatar-spongebob.png`) serta siluet **penyadap misterius** bertudung gelap (`hacker-mysterious.png`), memperbarui narasi final dari **ElevenLabs** (`voice_over_full_v2.mp3`, dipotong ke `vo_scene1.mp3`–`vo_scene6.mp3`), dan menyelaraskan ulang seluruh *caption* serta *cue* animasi/SFX berdasarkan segmen RMS GStreamer.
+   - **Durasi final per scene (tersinkron dengan VO ElevenLabs v2):**
+     - `Scene1Hook`: `1080` frame (`18.00s`)
+     - `Scene2Plaintext`: `1305` frame (`21.75s`)
+     - `Scene3Encrypt`: `1815` frame (`30.25s`)
+     - `Scene4Transmit`: `1695` frame (`28.25s`)
+     - `Scene5Decrypt`: `1380` frame (`23.00s`)
+     - `Scene6Outro`: `1020` frame (`17.00s`)
+     - Total akhir komposisi `BehindTheMessage` (dikurangi 5 transisi *fade* × 15 frame): **`8220` frame (`137.00 detik` / `2 menit 17 detik`)**.
+3. Memverifikasi kode dengan `npm run lint` (`exit code 0`) serta memeriksa 4 frame sampel sebelum render penuh dari `00:00` hingga `02:17`.
 
 ### Tahap 8: Render Video MP4 Final & Verifikasi Output
 1. Memastikan Remotion Studio serta seluruh scene siap, lalu menjalankan render penuh dari direktori `video/`:
    ```bash
    npx remotion render BehindTheMessage ../output/BehindTheMessage.mp4
    ```
-2. Proses render selesai dengan seluruh `10575/10575` frame ter-encode ke codec `h264`, menghasilkan video final di **`output/BehindTheMessage.mp4`** berukuran **`38.4 MB`** (`1920 × 1080`, `60 fps`, `2 menit 56 detik`).
+2. Proses render selesai dengan seluruh `8220/8220` frame ter-encode ke codec `h264`, menghasilkan video final di **`output/BehindTheMessage.mp4`** berukuran **`24.2 MB`** (`1920 × 1080`, `60 fps`, `2 menit 17 detik`).
 
 ---
 
@@ -177,7 +177,7 @@ Bagian ini merangkum konten siap pakai untuk **6 slide presentasi PowerPoint (PP
 ### Slide 3 — Latar Belakang
 1. **Kebiasaan Berkomunikasi di Jaringan Publik:** Hampir setiap hari masyarakat mengirim pesan pribadi lewat aplikasi chat saat terhubung ke Wi-Fi publik (misalnya di kafe), namun jarang menyadari risiko penyadapan di tengah jaringan.
 2. **Kurangnya Pemahaman Cara Kerja E2EE:** Banyak pengguna melihat label *End-to-End Encryption*, tetapi belum memahami perbedaan **Plaintext** dan **Ciphertext**, bagaimana pertukaran kunci bekerja, serta alasan **Server** aplikasi sekalipun tidak dapat membaca isi pesan.
-3. **Visualisasi 2D sebagai Media Edukasi Efektif:** Konsep abstrak jaringan dan kriptografi jauh lebih mudah dipahami ketika divisualisasikan melalui karakter Host yang ramah, analogi akrab **Tuan Krabs -> SpongeBob**, dan *motion graphics* alur kiri-ke-kanan (*Pengirim -> Penyadap Misterius & Server -> Penerima*) berdurasi ringkas (`2 menit 56 detik`).
+3. **Visualisasi 2D sebagai Media Edukasi Efektif:** Konsep abstrak jaringan dan kriptografi jauh lebih mudah dipahami ketika divisualisasikan melalui karakter Host yang ramah, analogi akrab **Tuan Krabs -> SpongeBob**, dan *motion graphics* alur kiri-ke-kanan (*Pengirim -> Penyadap Misterius & Server -> Penerima*) berdurasi ringkas (`2 menit 17 detik`).
 
 ---
 
@@ -208,7 +208,7 @@ flowchart TD
 | **YouTube** | `[Masukkan link YouTube video di sini]` | `[Tempel screenshot halaman video YouTube]` |
 | **TikTok** | `[Masukkan link TikTok video di sini]` | `[Tempel screenshot halaman video TikTok]` |
 
-* **Sumber Video Unggahan:** `output/BehindTheMessage.mp4` (`1920 × 1080 px`, `60 fps`, durasi `2 menit 56 detik`, `38.4 MB`, codec `h264`).
+* **Sumber Video Unggahan:** `output/BehindTheMessage.mp4` (`1920 × 1080 px`, `60 fps`, durasi `2 menit 17 detik`, `24.2 MB`, codec `h264`).
 
 ---
 
