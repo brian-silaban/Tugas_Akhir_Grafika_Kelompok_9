@@ -132,7 +132,7 @@ Jika suatu saat perlu membuka preview atau merender ulang dari direktori `video/
 
 ```bash
 export PATH="$HOME/.nvm/versions/node/v22.23.5/bin:$PATH"
-cd /home/brian/Random/grafika/video
+cd ~/Path/grafika/video
 
 # 1. Cek error TypeScript & ESLint
 npm run lint
@@ -143,3 +143,76 @@ npx remotion studio --no-open
 # 3. Render ulang video MP4 penuh
 npx remotion render BehindTheMessage ../output/BehindTheMessage.mp4
 ```
+
+---
+
+## 5. Bahan & Struktur Presentasi PPT (6 Slide Wajib)
+
+Bagian ini merangkum konten siap pakai untuk **6 slide presentasi PowerPoint (PPT)** sesuai ketentuan tugas.
+
+### Slide 1 — Slide Pembuka
+* **Judul Animasi:** *Behind the Message: Rahasia di Balik Layar Chat*
+* **Subjudul:** Video Animasi Edukasi Grafika Komputer — Cara Kerja *End-to-End Encryption (E2EE)*
+* **Identitas Kelompok:** **Kelompok 9**
+  1. Brian Decon Christoffel Silaban
+  2. Samuel Halasson Lumbantoruan
+  3. Leo Sahputra Perangin-angin
+* **Catatan Tata Letak Visual:** Pasang **logo instansi** (seperti logo **PMAT** / universitas / program studi) di pojok kanan/kiri atas slide agar terlihat formal, rapi, dan proporsional.
+
+---
+
+### Slide 2 — Uraian Pembagian Tugas
+
+| Anggota | Peran Utama | Rincian Kontribusi |
+|---|---|---|
+| **Samuel Halasson Lumbantoruan** | Story, Riset, & Scene 1–2 | • Merumuskan alur cerita serta memverifikasi akurasi konsep & istilah *End-to-End Encryption (E2EE)*.<br>• Finalisasi naskah dan pengawasan rekaman *voice-over* (`vo_scene1.mp3` – `vo_scene6.mp3`).<br>• Mengimplementasikan `Scene1Hook.tsx` (kafe & *zoom-out* peta jaringan) dan `Scene2Plaintext.tsx` (simulasi *Plaintext* disadap). |
+| **Brian Decon Christoffel Silaban** | Lead Remotion Engine & Scene 3–4 | • Membangun struktur komposisi & *timeline* Remotion (`Root.tsx`, `BehindTheMessage.tsx`).<br>• Merancang komponen animasi & *rigging* 2D Host (`HostCharacter.tsx`, `NetworkPath.tsx`, `PhoneMockup.tsx`, `LaptopHacker.tsx`).<br>• Mengimplementasikan `Scene3Encrypt.tsx` (orbit kunci & *text scrambling*) dan `Scene4Transmit.tsx` (transmisi aman melewati penyadap & server), serta mengeksekusi render MP4 final (`output/BehindTheMessage.mp4`). |
+| **Leo Sahputra Perangin-angin** | Aset Visual, Caption, & Scene 5–6 | • Menyiapkan paket aset visual: karakter Host + 7 *sprite* ekspresi wajah, 3 latar belakang `1920 × 1080`, dan 15 ikon PNG transparan.<br>• Mengimplementasikan `Scene5Decrypt.tsx` (*reverse scrambling* & buka gembok) dan `Scene6Outro.tsx` (rangkuman 4 langkah, perisai, & kredit tim).<br>• Menyelaraskan audio VO serta *caption* transparan 1 baris (`CleanCaptions.tsx`). |
+
+---
+
+### Slide 3 — Latar Belakang
+1. **Kebiasaan Berkomunikasi di Jaringan Publik:** Hampir setiap hari masyarakat mengirim pesan pribadi lewat aplikasi chat saat terhubung ke Wi-Fi publik (misalnya di kafe), namun jarang menyadari risiko penyadapan di tengah jaringan.
+2. **Kurangnya Pemahaman Cara Kerja E2EE:** Banyak pengguna melihat label *End-to-End Encryption*, tetapi belum memahami perbedaan **Plaintext** dan **Ciphertext**, bagaimana pertukaran kunci bekerja, serta alasan **Server** aplikasi sekalipun tidak dapat membaca isi pesan.
+3. **Visualisasi 2D sebagai Media Edukasi Efektif:** Konsep abstrak jaringan dan kriptografi jauh lebih mudah dipahami ketika divisualisasikan melalui karakter Host yang ramah dan *motion graphics* alur kiri-ke-kanan (*Pengirim → Penyadap & Server → Penerima*) berdurasi ringkas (`2 menit 23 detik`).
+
+---
+
+### Slide 4 — Metodologi (Flowchart / Diagram Alir)
+
+```mermaid
+flowchart TD
+    A["1. Perumusan Konsep & Tema E2EE"] --> B["2. Penulisan Naskah, Storyboard, & Safe Zone"]
+    B --> C["3. Produksi Audio VO (ElevenLabs) & Cek Segmen (GStreamer)"]
+    C --> D["4. Pembangunan Karakter Host, Rigging 2D, & 15 Ikon + 3 Latar"]
+    D --> E["5. Implementasi 6 Scene, Lip-Sync, & CleanCaptions di Remotion"]
+    E --> F["6. Preview Remotion Studio, Pengetatan Pacing, & npm run lint"]
+    F --> G["7. Render Final MP4 1080p60 (output/BehindTheMessage.mp4)"]
+```
+
+**Checklist Lampiran Screenshot saat Menyusun Slide 4 di PPT:**
+* [ ] *Screenshot* sesi *prompting* AI (**Antigravity** / **Claude**) saat merancang naskah, *rigging*, dan kode scene.
+* [ ] *Screenshot* proses pembuatan audio narasi VO di **ElevenLabs**.
+* [ ] *Screenshot* struktur aset karakter modular (`host-rig.json`, 4 layer tubuh, & 7 *sprite* wajah) serta 15 ikon di folder `assets/`.
+* [ ] *Screenshot* tampilan *preview timeline* di **Remotion Studio** (`http://localhost:3000`).
+
+---
+
+### Slide 5 — Bukti Publikasi (YouTube & TikTok)
+
+| Platform | Tautan Video *(Diisi Setelah Upload)* | Bukti Screenshot *(Tempel di PPT)* |
+|---|---|---|
+| **YouTube** | `[Masukkan link YouTube video di sini]` | `[Tempel screenshot halaman video YouTube]` |
+| **TikTok** | `[Masukkan link TikTok video di sini]` | `[Tempel screenshot halaman video TikTok]` |
+
+* **Sumber Video Unggahan:** `output/BehindTheMessage.mp4` (`1920 × 1080 px`, `60 fps`, durasi `2 menit 23 detik`, `24.8 MB`, codec `h264`).
+
+---
+
+### Slide 6 — Manfaat & Kesimpulan
+* **Tujuan & Manfaat Edukasi:**
+  1. Meningkatkan literasi keamanan digital agar penonton memahami pentingnya enkripsi saat mengirim informasi sensitif melalui internet maupun Wi-Fi publik.
+  2. Menghilangkan kesalahpahaman bahwa server aplikasi chat dapat seenaknya membaca isi pesan pengguna jika E2EE aktif.
+  3. Mendorong kebiasaan baik: memastikan fitur enkripsi pada aplikasi aktif dan selalu menjaga keamanan perangkat pribadi (*end device*).
+* **Ringkasan Alur Pembelajaran (*Key Takeaway*):**  
+  **`Plaintext` (pesan asli) → `Enkripsi` (diacak dengan kunci sesi menjadi `Ciphertext`) → `Transmisi Aman` (penyadap gagal membaca & server hanya meneruskan tanpa kunci) → `Dekripsi` (dibuka kunci penerima kembali menjadi `Plaintext`).**

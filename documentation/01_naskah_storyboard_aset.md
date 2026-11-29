@@ -15,9 +15,9 @@
 ---
 
 ## 2. Pembagian Tugas Anggota (Seimbang & Siap Presentasi)
-* **Anggota 1 — Brian Decon Christoffel Silaban (Story, Riset & Scene 1–2):** Finalisasi naskah/VO, akurasi istilah E2EE, implementasi `scene1.js` & `scene2.js`.
-* **Anggota 2 — Samuel Halasson Lumbantoruan (Lead Engine & Scene 3–4):** Bangun engine `timeline.js`, helper `animation.js`, rigging 2D Host, export video Canvas, implementasi `scene3.js` & `scene4.js`.
-* **Anggota 3 — Leo Sahputra Perangin-angin (Visual Asset, Editing & Scene 5–6):** Siapkan paket aset visual (karakter, ikon, & latar belakang), implementasi `scene5.js` & `scene6.js`, siapkan VO, SFX, BGM, dan subtitle di CapCut.
+* **Anggota 1 — Samuel Halasson Lumbantoruan (Story, Riset & Scene 1–2):** Finalisasi naskah & *voice-over* (`vo_scene1.mp3` – `vo_scene6.mp3`), verifikasi akurasi konsep End-to-End Encryption (E2EE), serta implementasi `Scene1Hook.tsx` & `Scene2Plaintext.tsx` di Remotion.
+* **Anggota 2 — Brian Decon Christoffel Silaban (Lead Remotion Engine & Scene 3–4):** Membangun struktur komposisi & *timeline* (`Root.tsx`, `BehindTheMessage.tsx`), komponen animasi & *rigging* 2D Host (`HostCharacter.tsx`, `NetworkPath.tsx`, `PhoneMockup.tsx`, `LaptopHacker.tsx`), implementasi `Scene3Encrypt.tsx` & `Scene4Transmit.tsx`, serta render video MP4 final (`output/BehindTheMessage.mp4`).
+* **Anggota 3 — Leo Sahputra Perangin-angin (Aset Visual, Caption & Scene 5–6):** Menyiapkan paket aset visual (karakter Host + 7 *sprite* wajah, 3 latar belakang `1920 × 1080`, & 15 ikon transparan), implementasi `Scene5Decrypt.tsx` & `Scene6Outro.tsx`, serta sinkronisasi audio VO dan *caption* transparan 1 baris (`CleanCaptions.tsx`).
 
 ---
 
