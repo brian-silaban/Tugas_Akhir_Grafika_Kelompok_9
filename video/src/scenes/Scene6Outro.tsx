@@ -121,10 +121,10 @@ const Scene6Inner: React.FC = () => {
   const { fps, durationInFrames } = useVideoConfig();
   const voStart = Math.round(0.3 * fps); // 18
 
-  // 9.8s -> 10.6s: Summary cards transition out -> Hero shield + team credits
+  // 7.5s -> 8.3s: Summary cards transition out -> Hero shield + team credits
   const cardsExit = interpolate(
     frame,
-    [Math.round(9.8 * fps), Math.round(10.6 * fps)],
+    [Math.round(7.5 * fps), Math.round(8.3 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -134,7 +134,7 @@ const Scene6Inner: React.FC = () => {
 
   const heroPop = interpolate(
     frame,
-    [Math.round(10.4 * fps), Math.round(11.5 * fps)],
+    [Math.round(8.1 * fps), Math.round(9.2 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -148,7 +148,7 @@ const Scene6Inner: React.FC = () => {
   // Ease Host wave arm up smoothly for the closing goodbye
   const waveBlend = interpolate(
     frame,
-    [Math.round(16.6 * fps), Math.round(17.2 * fps)],
+    [Math.round(12.9 * fps), Math.round(13.5 * fps)],
     [0, 1],
     {
       extrapolateLeft: "clamp",
@@ -208,7 +208,7 @@ const Scene6Inner: React.FC = () => {
         }}
       />
 
-      {/* 4 Staggered Horizontal Summary Cards (0.5s -> 9.1s) */}
+      {/* 4 Staggered Horizontal Summary Cards (0.5s -> 8.3s) */}
       {cardsExit < 1 ? (
         <div
           style={{
@@ -227,7 +227,7 @@ const Scene6Inner: React.FC = () => {
             desc="Pesan asli diketik di perangkat pengirim"
             iconSrc="assets/icons/phone-frame.png"
             accent="#38BDF8"
-            enterFrame={Math.round(0.6 * fps)}
+            enterFrame={Math.round(0.5 * fps)}
             exitProgress={cardsExit}
           />
           <SummaryCard
@@ -236,7 +236,7 @@ const Scene6Inner: React.FC = () => {
             desc="Diacak menjadi kode rahasia & digembok"
             iconSrc="assets/icons/lock-closed.png"
             accent="#FBBF24"
-            enterFrame={Math.round(2.3 * fps)}
+            enterFrame={Math.round(1.9 * fps)}
             exitProgress={cardsExit}
           />
           <SummaryCard
@@ -245,7 +245,7 @@ const Scene6Inner: React.FC = () => {
             desc="Penyadap & server tak bisa membaca"
             iconSrc="assets/icons/capsule-encrypted.png"
             accent="#60A5FA"
-            enterFrame={Math.round(4.2 * fps)}
+            enterFrame={Math.round(3.4 * fps)}
             exitProgress={cardsExit}
           />
           <SummaryCard
@@ -254,13 +254,13 @@ const Scene6Inner: React.FC = () => {
             desc="Dibuka kunci SpongeBob & terbaca aman"
             iconSrc="assets/icons/check-badge.png"
             accent="#34D399"
-            enterFrame={Math.round(6.2 * fps)}
+            enterFrame={Math.round(5.0 * fps)}
             exitProgress={cardsExit}
           />
         </div>
       ) : null}
 
-      {/* Hero Shield + Title & Team Credits (9.0s -> 17.0s) */}
+      {/* Hero Shield + Title & Team Credits (8.1s -> 17.0s) */}
       {heroPop > 0.01 ? (
         <div
           style={{
@@ -325,76 +325,76 @@ const Scene6Inner: React.FC = () => {
           captions={[
             {
               text: "Jadi, End-to-End Encryption memastikan",
-              startMs: 50,
-              endMs: 3025,
-              timestampMs: 1538,
+              startMs: 100,
+              endMs: 2400,
+              timestampMs: 1250,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "cuma pengirim dan penerima aja",
-              startMs: 3039,
-              endMs: 4969,
-              timestampMs: 4004,
+              startMs: 2410,
+              endMs: 4100,
+              timestampMs: 3255,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "yang bisa membaca pesan,",
-              startMs: 4982,
-              endMs: 6599,
-              timestampMs: 5790,
+              startMs: 4110,
+              endMs: 5500,
+              timestampMs: 4805,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "bukan penyadap, bukan pula server.",
-              startMs: 7034,
-              endMs: 9683,
-              timestampMs: 8358,
+              startMs: 5510,
+              endMs: 7440,
+              timestampMs: 6475,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Pastikan fitur enkripsi di aplikasimu aktif,",
-              startMs: 10077,
-              endMs: 13325,
-              timestampMs: 11701,
+              startMs: 7690,
+              endMs: 10000,
+              timestampMs: 8845,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "dan jaga selalu keamanan perangkatmu!",
-              startMs: 13746,
-              endMs: 16300,
-              timestampMs: 15023,
+              startMs: 10250,
+              endMs: 12480,
+              timestampMs: 11365,
               confidence: null,
               pageBreakAfter: true,
             },
             {
               text: "Terima kasih sudah menonton.",
-              startMs: 16694,
-              endMs: 18732,
-              timestampMs: 17713,
+              startMs: 12710,
+              endMs: 14120,
+              timestampMs: 13415,
               confidence: null,
             },
           ]}
         />
       </Sequence>
 
-      <Sequence from={Math.round(0.6 * fps)} layout="none">
+      <Sequence from={Math.round(0.5 * fps)} layout="none">
         <Audio name="SFX Card 1" src={SFX_POP} volume={0.16} />
       </Sequence>
-      <Sequence from={Math.round(2.3 * fps)} layout="none">
+      <Sequence from={Math.round(1.9 * fps)} layout="none">
         <Audio name="SFX Card 2" src={SFX_POP} volume={0.16} />
       </Sequence>
-      <Sequence from={Math.round(4.2 * fps)} layout="none">
+      <Sequence from={Math.round(3.4 * fps)} layout="none">
         <Audio name="SFX Card 3" src={SFX_POP} volume={0.16} />
       </Sequence>
-      <Sequence from={Math.round(6.2 * fps)} layout="none">
+      <Sequence from={Math.round(5.0 * fps)} layout="none">
         <Audio name="SFX Card 4" src={SFX_POP} volume={0.16} />
       </Sequence>
-      <Sequence from={Math.round(10.4 * fps)} layout="none">
+      <Sequence from={Math.round(8.1 * fps)} layout="none">
         <Audio name="SFX Shield Chime" src={SFX_SUCCESS} volume={0.28} />
       </Sequence>
 
