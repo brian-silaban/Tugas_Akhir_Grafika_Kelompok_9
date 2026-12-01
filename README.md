@@ -63,12 +63,17 @@ grafika/
 │       ├── hacker-mysterious.png
 │       ├── avatar-alice.png
 │       └── avatar-bob.png
-├── documentation/                                   # Dokumen naskah, perencanaan, & proses produksi
+├── documentation/                                   # Dokumen naskah, perencanaan, proses, & panduan PPT
 │   ├── 01_naskah_storyboard_aset.md
 │   ├── 02_dokumentasi_proses_dan_tools.md
+│   ├── 03_panduan_screenshot_ppt.md
 │   └── Perencanaan_Proyek_Behind_the_Message_REVISI.docx
 ├── output/                                          # Hasil render video final
 │   └── BehindTheMessage.mp4
+├── Screenshot/                                      # 27 screenshot proses berlabel (1_UTAMA_, 2_OPSIONAL_, 3_ARSIP_)
+│   ├── 1_UTAMA_01..08_*.png                         # 8 screenshot prioritas utama untuk PPT
+│   ├── 2_OPSIONAL_01..03_*.png                      # 3 screenshot cadangan opsional
+│   └── 3_ARSIP_01..16_*.png                         # 16 screenshot arsip riwayat lengkap
 └── video/                                           # Project Remotion (animasi, audio, & caption)
     ├── package.json
     ├── remotion.config.ts
@@ -96,9 +101,10 @@ grafika/
 
 Penjelasan ringkas tiap folder:
 
-### 1. `documentation/` (Naskah, Proses, & Laporan)
+### 1. `documentation/` & `Screenshot/` (Naskah, Proses, Panduan PPT, & Laporan)
 * **[`01_naskah_storyboard_aset.md`](documentation/01_naskah_storyboard_aset.md)** — Panduan pra-produksi: aturan tata letak layar `1920 × 1080` (*safe zone*), tabel *cue sheet* VO, naskah lengkap 6 *scene*, serta daftar aset.
-* **[`02_dokumentasi_proses_dan_tools.md`](documentation/02_dokumentasi_proses_dan_tools.md)** — Dokumentasi menyeluruh tahap-tahap pembuatan video dari penentuan tema hingga render final beserta seluruh *tools* dan AI yang dipakai beserta cara penggunaannya.
+* **[`02_dokumentasi_proses_dan_tools.md`](documentation/02_dokumentasi_proses_dan_tools.md)** — Dokumentasi menyeluruh tahap-tahap pembuatan video dari penentuan tema hingga render final, seluruh *tools*/AI yang dipakai, serta rancangan 10 slide PPT (termasuk logo **Polmed & PMAT**).
+* **[`03_panduan_screenshot_ppt.md`](documentation/03_panduan_screenshot_ppt.md)** — Panduan pemilihan 27 screenshot di folder [`Screenshot/`](Screenshot) (berlabel `1_UTAMA_`, `2_OPSIONAL_`, `3_ARSIP_`) serta catatan transparansi kolaborasi tim via *share screen* Discord & GitHub.
 * **`Perencanaan_Proyek_Behind_the_Message_REVISI.docx`** — Dokumen perencanaan versi Word untuk kebutuhan laporan/pengumpulan tugas.
 
 ### 2. `assets/` (Latar, Karakter, Ikon, & Audio VO)
@@ -171,6 +177,7 @@ npx remotion render BehindTheMessage ../output/BehindTheMessage.mp4
 | **Antigravity & Claude** *(AI Contributors)* | Revisi naskah/cue sheet, rigging & aset pendukung, implementasi Remotion, penyempurnaan *caption*/pacing/visual, sintesis BGM & SFX, render MP4, & dokumentasi |
 
 ### Status Proyek
-* [x] **Tahap 1:** Naskah, storyboard, *cue sheet* VO, 3 latar `1920 × 1080`, karakter Host *flat-vector* (+ *rigging* & 7 *sprite* wajah), 15 ikon properti, dan 6 potongan VO final.
+* [x] **Tahap 1:** Naskah, storyboard, *cue sheet* VO, 3 latar `1920 × 1080`, karakter Host *flat-vector* (+ *rigging* & 7 *sprite* wajah), 18 ikon properti, BGM + 11 SFX, dan 6 potongan VO final (`voice_over_full_v2.mp3`).
 * [x] **Tahap 2:** Implementasi penuh animasi 6 *scene*, *lip-sync* otomatis, transisi, dan *caption* transparan 1 baris di **Remotion** (`video/`).
-* [x] **Tahap 3:** Render final MP4 ([`output/BehindTheMessage.mp4`](output/BehindTheMessage.mp4)) & dokumentasi lengkap proses serta tools ([`02_dokumentasi_proses_dan_tools.md`](documentation/02_dokumentasi_proses_dan_tools.md)).
+* [x] **Tahap 3:** Render final MP4 ([`output/BehindTheMessage.mp4`](output/BehindTheMessage.mp4), `2:17`, `24.2 MB`) & dokumentasi proses ([`02_dokumentasi_proses_dan_tools.md`](documentation/02_dokumentasi_proses_dan_tools.md)).
+* [x] **Tahap 4:** Kurasi & pelabelan 27 screenshot proses ([`Screenshot/`](Screenshot)) serta panduan bahan PPT ([`03_panduan_screenshot_ppt.md`](documentation/03_panduan_screenshot_ppt.md)).

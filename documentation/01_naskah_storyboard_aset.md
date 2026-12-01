@@ -17,7 +17,7 @@
 ## 2. Pembagian Tugas Anggota (Seimbang & Siap Presentasi)
 * **Anggota 1 — Samuel Halasson Lumbantoruan (Story, Riset & Scene 1–2):** Finalisasi naskah & *voice-over* (`vo_scene1.mp3` – `vo_scene6.mp3`), verifikasi akurasi konsep End-to-End Encryption (E2EE), serta implementasi `Scene1Hook.tsx` & `Scene2Plaintext.tsx` di Remotion.
 * **Anggota 2 — Brian Decon Christoffel Silaban (Lead Remotion Engine & Scene 3–4):** Membangun struktur komposisi & *timeline* (`Root.tsx`, `BehindTheMessage.tsx`), komponen animasi & *rigging* 2D Host (`HostCharacter.tsx`, `NetworkPath.tsx`, `PhoneMockup.tsx`, `LaptopHacker.tsx`), implementasi `Scene3Encrypt.tsx` & `Scene4Transmit.tsx`, serta render video MP4 final (`output/BehindTheMessage.mp4`).
-* **Anggota 3 — Leo Sahputra Perangin-angin (Aset Visual, Caption & Scene 5–6):** Menyiapkan paket aset visual (karakter Host + 7 *sprite* wajah, 3 latar belakang `1920 × 1080`, & 15 ikon transparan), implementasi `Scene5Decrypt.tsx` & `Scene6Outro.tsx`, serta sinkronisasi audio VO dan *caption* transparan 1 baris (`CleanCaptions.tsx`).
+* **Anggota 3 — Leo Sahputra Perangin-angin (Aset Visual, Caption & Scene 5–6):** Menyiapkan paket aset visual (karakter Host + 7 *sprite* wajah, 3 latar belakang `1920 × 1080`, & 18 file ikon transparan), implementasi `Scene5Decrypt.tsx` & `Scene6Outro.tsx`, serta sinkronisasi audio (VO/BGM/SFX) dan *caption* transparan 1 baris (`CleanCaptions.tsx`).
 
 ---
 
@@ -113,7 +113,7 @@ Seluruh aset disimpan langsung di dalam folder `assets/`:
 6. `mouth-talk-open.png` — Mulut terbuka lebar dengan gigi & lidah (`80 × 60 px`).
 7. `mouth-talk-o.png` — Mulut membulat untuk vokal *"o/u"* (`80 × 60 px`).
 
-### `assets/icons/` (15 Objek & Ikon PNG Transparan)
+### `assets/icons/` (18 File PNG Transparan — 16 Ikon Aktif + 2 Cadangan Avatar)
 **Ikon Utama (7 File):**
 1. `phone-frame.png` — Bingkai HP (bagian layar transparan).
 2. `laptop-red.png` — Laptop Merah Penyadap (bagian layar gelap/transparan).
