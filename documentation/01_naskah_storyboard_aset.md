@@ -17,7 +17,7 @@
 ## 2. Pembagian Tugas Anggota (Seimbang & Siap Presentasi)
 * **Anggota 1 — Samuel Halasson Lumbantoruan (Story, Riset & Scene 1–2):** Finalisasi naskah & *voice-over* (`vo_scene1.mp3` – `vo_scene6.mp3`), verifikasi akurasi konsep End-to-End Encryption (E2EE), serta implementasi `Scene1Hook.tsx` & `Scene2Plaintext.tsx` di Remotion.
 * **Anggota 2 — Brian Decon Christoffel Silaban (Lead Remotion Engine & Scene 3–4):** Membangun struktur komposisi & *timeline* (`Root.tsx`, `BehindTheMessage.tsx`), komponen animasi & *rigging* 2D Host (`HostCharacter.tsx`, `NetworkPath.tsx`, `PhoneMockup.tsx`, `LaptopHacker.tsx`), implementasi `Scene3Encrypt.tsx` & `Scene4Transmit.tsx`, serta render video MP4 final (`output/BehindTheMessage.mp4`).
-* **Anggota 3 — Leo Sahputra Perangin-angin (Aset Visual, Caption & Scene 5–6):** Menyiapkan paket aset visual (karakter Host + 7 *sprite* wajah, 3 latar belakang `1920 × 1080`, & 18 file ikon transparan), implementasi `Scene5Decrypt.tsx` & `Scene6Outro.tsx`, serta sinkronisasi audio (VO/BGM/SFX) dan *caption* transparan 1 baris (`CleanCaptions.tsx`).
+* **Anggota 3 — Leo Sahputra Perangin-angin (Aset Visual, Caption & Scene 5–6):** Menyiapkan paket aset visual (karakter Host + 7 *sprite* wajah, 3 latar belakang `1920 × 1080`, & 16 file ikon transparan), implementasi `Scene5Decrypt.tsx` & `Scene6Outro.tsx`, serta sinkronisasi audio (VO/BGM/SFX) dan *caption* transparan 1 baris (`CleanCaptions.tsx`).
 
 ---
 
@@ -113,7 +113,7 @@ Seluruh aset disimpan langsung di dalam folder `assets/`:
 6. `mouth-talk-open.png` — Mulut terbuka lebar dengan gigi & lidah (`80 × 60 px`).
 7. `mouth-talk-o.png` — Mulut membulat untuk vokal *"o/u"* (`80 × 60 px`).
 
-### `assets/icons/` (18 File PNG Transparan — 16 Ikon Aktif + 2 Cadangan Avatar)
+### `assets/icons/` (16 File PNG Transparan)
 **Ikon Utama (7 File):**
 1. `phone-frame.png` — Bingkai HP (bagian layar transparan).
 2. `laptop-red.png` — Laptop Merah Penyadap (bagian layar gelap/transparan).
@@ -130,19 +130,19 @@ Seluruh aset disimpan langsung di dalam folder `assets/`:
 11. `warning-error.png` — Ikon peringatan `ERROR` untuk Laptop Merah (Scene 4).
 12. `no-key.png` — Ikon tidak punya kunci di atas Server (Scene 4).
 13. `check-badge.png` — Lencana centang hijau aman saat dekripsi selesai (Scene 5).
-14. `avatar-krabs.png` (dan cadangan lama `avatar-alice.png`): Avatar profil kartun Tuan Krabs untuk header layar perangkat pengirim.
-15. `avatar-spongebob.png` (dan cadangan lama `avatar-bob.png`): Avatar profil kartun SpongeBob untuk header layar perangkat penerima.
+14. `avatar-krabs.png`: Avatar profil kartun Tuan Krabs untuk header layar perangkat pengirim.
+15. `avatar-spongebob.png`: Avatar profil kartun SpongeBob untuk header layar perangkat penerima.
 16. `hacker-mysterious.png`: Sosok penyadap misterius bertudung gelap beraksen merah di belakang Laptop Merah.
 
 ### `assets/audio/vo/` (Voice-Over Final: 6 File MP3 + Master)
-Disimpan sebagai audio terpisah per scene hasil pemotongan dari `voice_over_full_v2.mp3` (ElevenLabs, total `126.75 dtk`), beserta salinan master `voice_over_full.mp3`:
+Disimpan sebagai audio terpisah per scene hasil pemotongan dari `voice_over_full_v2.mp3` (ElevenLabs, total `126.75 dtk`):
 1. `vo_scene1.mp3`: Scene 1 (`16.25 dtk`, 42 kata)
 2. `vo_scene2.mp3`: Scene 2 (`20.04 dtk`, 48 kata)
 3. `vo_scene3.mp3`: Scene 3 (`28.26 dtk`, 69 kata)
 4. `vo_scene4.mp3`: Scene 4 (`26.62 dtk`, 68 kata)
 5. `vo_scene5.mp3`: Scene 5 (`21.32 dtk`, 56 kata)
 6. `vo_scene6.mp3`: Scene 6 (`14.24 dtk`, 33 kata)
-7. `voice_over_full_v2.mp3` / `voice_over_full.mp3`: Master VO utuh (`126.75 dtk`, 316 kata)
+7. `voice_over_full_v2.mp3`: Master VO utuh (`126.75 dtk`, 316 kata)
 
 ### `assets/audio/bgm/` & `assets/audio/sfx/` (Musik Latar & Efek Suara)
 1. `assets/audio/bgm/bgm-ambient-tech.wav`: Musik latar *ambient-tech* 38.4 detik (44.1 kHz stereo, loop mulus, volume pelan di belakang VO).

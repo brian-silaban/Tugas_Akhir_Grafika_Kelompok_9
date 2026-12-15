@@ -22,7 +22,6 @@ grafika/
 │   │   │   └── sfx-*.wav
 │   │   └── vo/                                      # Rekaman Voice-Over (ElevenLabs v2)
 │   │       ├── voice_over_full_v2.mp3
-│   │       ├── voice_over_full.mp3
 │   │       └── vo_scene1.mp3 .. vo_scene6.mp3
 │   ├── backgrounds/                                 # 3 latar widescreen (1920 × 1080 px)
 │   │   ├── bg-cafe.png
@@ -44,7 +43,7 @@ grafika/
 │   │   ├── host-arm-left.png
 │   │   ├── host-arm-right.png
 │   │   └── host-rig.json
-│   └── icons/                                       # 18 ikon properti animasi (PNG transparan)
+│   └── icons/                                       # 16 ikon properti animasi (PNG transparan)
 │       ├── phone-frame.png
 │       ├── laptop-red.png
 │       ├── server-rack.png
@@ -60,9 +59,7 @@ grafika/
 │       ├── check-badge.png
 │       ├── avatar-krabs.png
 │       ├── avatar-spongebob.png
-│       ├── hacker-mysterious.png
-│       ├── avatar-alice.png
-│       └── avatar-bob.png
+│       └── hacker-mysterious.png
 ├── documentation/                                   # Dokumen naskah, perencanaan, proses, & panduan PPT
 │   ├── 01_naskah_storyboard_aset.md
 │   ├── 02_dokumentasi_proses_dan_tools.md
@@ -70,10 +67,9 @@ grafika/
 │   └── Perencanaan_Proyek_Behind_the_Message_REVISI.docx
 ├── output/                                          # Hasil render video final
 │   └── BehindTheMessage.mp4
-├── Screenshot/                                      # 27 screenshot proses berlabel (1_UTAMA_, 2_OPSIONAL_, 3_ARSIP_)
+├── Screenshot/                                      # 11 screenshot proses berlabel (1_UTAMA_, 2_OPSIONAL_)
 │   ├── 1_UTAMA_01..08_*.png                         # 8 screenshot prioritas utama untuk PPT
-│   ├── 2_OPSIONAL_01..03_*.png                      # 3 screenshot cadangan opsional
-│   └── 3_ARSIP_01..16_*.png                         # 16 screenshot arsip riwayat lengkap
+│   └── 2_OPSIONAL_01..03_*.png                      # 3 screenshot cadangan opsional
 └── video/                                           # Project Remotion (animasi, audio, & caption)
     ├── package.json
     ├── remotion.config.ts
@@ -104,15 +100,15 @@ Penjelasan ringkas tiap folder:
 ### 1. `documentation/` & `Screenshot/` (Naskah, Proses, Panduan PPT, & Laporan)
 * **[`01_naskah_storyboard_aset.md`](documentation/01_naskah_storyboard_aset.md)** — Panduan pra-produksi: aturan tata letak layar `1920 × 1080` (*safe zone*), tabel *cue sheet* VO, naskah lengkap 6 *scene*, serta daftar aset.
 * **[`02_dokumentasi_proses_dan_tools.md`](documentation/02_dokumentasi_proses_dan_tools.md)** — Dokumentasi menyeluruh tahap-tahap pembuatan video dari penentuan tema hingga render final, seluruh *tools*/AI yang dipakai, serta rancangan 10 slide PPT (termasuk logo **Polmed & PMAT**).
-* **[`03_panduan_screenshot_ppt.md`](documentation/03_panduan_screenshot_ppt.md)** — Panduan pemilihan 27 screenshot di folder [`Screenshot/`](Screenshot) (berlabel `1_UTAMA_`, `2_OPSIONAL_`, `3_ARSIP_`) serta catatan transparansi kolaborasi tim via *share screen* Discord & GitHub.
+* **[`03_panduan_screenshot_ppt.md`](documentation/03_panduan_screenshot_ppt.md)** — Panduan pemilihan 11 screenshot di folder [`Screenshot/`](Screenshot) (berlabel `1_UTAMA_` dan `2_OPSIONAL_`) serta catatan transparansi kolaborasi tim via *share screen* Discord & GitHub.
 * **`Perencanaan_Proyek_Behind_the_Message_REVISI.docx`** — Dokumen perencanaan versi Word untuk kebutuhan laporan/pengumpulan tugas.
 
 ### 2. `assets/` (Latar, Karakter, Ikon, & Audio VO)
 * **`backgrounds/`:** `bg-cafe.png` (suasana kafe hangat), `bg-network.png` (jaringan indigo modern), dan `bg-network-danger.png` (variasi pendaran merah saat simulasi penyadapan).
 * **`characters/`:** Karakter Host *flat-vector* 2D (`host-full.svg`/`.png`) yang dipecah menjadi 4 layer *rigging* (`host-body.png`, `host-head.png`, `host-arm-left.png` dengan *smartwatch*, `host-arm-right.png` 5 jari simetris), koordinat titik sambungan di `host-rig.json`, serta 7 *sprite* wajah di `face/` (`eyes-open`, `eyes-blink`, `eyes-happy`, dan 4 bentuk mulut *lip-sync*).
-* **`icons/`:** 18 ikon PNG transparan (bingkai HP, laptop merah penyadap, server, gembok terbuka/tertutup, kunci emas, perisai keamanan, sinyal Wi-Fi, mata terbuka, kapsul terenkripsi, peringatan `ERROR`, ikon tanpa kunci, centang hijau, avatar Tuan Krabs & SpongeBob, sosok penyadap misterius, serta cadangan avatar Alice & Bob).
+* **`icons/`:** 16 ikon PNG transparan (bingkai HP, laptop merah penyadap, server, gembok terbuka/tertutup, kunci emas, perisai keamanan, sinyal Wi-Fi, mata terbuka, kapsul terenkripsi, peringatan `ERROR`, ikon tanpa kunci, centang hijau, avatar Tuan Krabs & SpongeBob, serta sosok penyadap misterius).
 * **`audio/`:**
-  * `vo/`: `voice_over_full_v2.mp3`, `voice_over_full.mp3`, dan potongan per scene `vo_scene1.mp3` - `vo_scene6.mp3` (ElevenLabs, total `126.75 detik`).
+  * `vo/`: `voice_over_full_v2.mp3` dan potongan per scene `vo_scene1.mp3` - `vo_scene6.mp3` (ElevenLabs, total `126.75 detik`).
   * `bgm/`: `bgm-ambient-tech.wav` (musik latar pelan *ambient-tech* 38.4 detik yang berulang mulus di belakang VO).
   * `sfx/`: 11 file WAV efek suara UI dan transisi (`sfx-pop`, `sfx-whoosh`, `sfx-typing`, `sfx-alert-intercept`, `sfx-rewind`, `sfx-scramble`, `sfx-lock-seal`, `sfx-error-buzz`, `sfx-server-ping`, `sfx-lock-unlock`, `sfx-success-chime`).
 
@@ -177,7 +173,7 @@ npx remotion render BehindTheMessage ../output/BehindTheMessage.mp4
 | **Antigravity & Claude** *(AI Contributors)* | Revisi naskah/cue sheet, rigging & aset pendukung, implementasi Remotion, penyempurnaan *caption*/pacing/visual, sintesis BGM & SFX, render MP4, & dokumentasi |
 
 ### Status Proyek
-* [x] **Tahap 1:** Naskah, storyboard, *cue sheet* VO, 3 latar `1920 × 1080`, karakter Host *flat-vector* (+ *rigging* & 7 *sprite* wajah), 18 ikon properti, BGM + 11 SFX, dan 6 potongan VO final (`voice_over_full_v2.mp3`).
+* [x] **Tahap 1:** Naskah, storyboard, *cue sheet* VO, 3 latar `1920 × 1080`, karakter Host *flat-vector* (+ *rigging* & 7 *sprite* wajah), 16 ikon properti, BGM + 11 SFX, dan 6 potongan VO final (`voice_over_full_v2.mp3`).
 * [x] **Tahap 2:** Implementasi penuh animasi 6 *scene*, *lip-sync* otomatis, transisi, dan *caption* transparan 1 baris di **Remotion** (`video/`).
 * [x] **Tahap 3:** Render final MP4 ([`output/BehindTheMessage.mp4`](output/BehindTheMessage.mp4), `2:17`, `24.2 MB`) & dokumentasi proses ([`02_dokumentasi_proses_dan_tools.md`](documentation/02_dokumentasi_proses_dan_tools.md)).
-* [x] **Tahap 4:** Kurasi & pelabelan 27 screenshot proses ([`Screenshot/`](Screenshot)) serta panduan bahan PPT ([`03_panduan_screenshot_ppt.md`](documentation/03_panduan_screenshot_ppt.md)).
+* [x] **Tahap 4:** Kurasi & pelabelan 11 screenshot proses ([`Screenshot/`](Screenshot)) serta panduan bahan PPT ([`03_panduan_screenshot_ppt.md`](documentation/03_panduan_screenshot_ppt.md)).

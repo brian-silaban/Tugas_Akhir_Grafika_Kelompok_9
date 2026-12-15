@@ -1,0 +1,9 @@
+# Temporary & lock files
+~$*
+*.tmp
+*.bak
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db

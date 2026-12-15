@@ -39,7 +39,7 @@ Dokumentasi ini merangkum keseluruhan alur produksi video animasi edukasi **Graf
    - **Cara Penggunaan:**
      - **Latar belakang (`1920 × 1080 px`):** `bg-cafe.png`, `bg-network.png`, dan `bg-network-danger.png`.
      - **Karakter Host (`assets/characters/`):** `host-full.svg`/`.png` sebagai referensi, dipecah menjadi 4 layer *rigging* (`host-body.png`, `host-head.png`, `host-arm-left.png`, `host-arm-right.png`), 7 *sprite* ekspresi wajah di `face/` (3 variasi mata + 4 variasi mulut), serta `host-rig.json` yang menyimpan koordinat sambungan leher, bahu, dan penempatan sprite wajah.
-     - **Ikon Properti (`assets/icons/`):** 18 file PNG transparan (bingkai HP, laptop penyadap, server, gembok terbuka/tertutup, kunci emas, perisai keamanan, sinyal Wi-Fi, kapsul terenkripsi, avatar Tuan Krabs & SpongeBob, sosok penyadap misterius, indikator status, serta 2 cadangan avatar lama).
+     - **Ikon Properti (`assets/icons/`):** 16 file PNG transparan (bingkai HP, laptop penyadap, server, gembok terbuka/tertutup, kunci emas, perisai keamanan, sinyal Wi-Fi, kapsul terenkripsi, avatar Tuan Krabs & SpongeBob, sosok penyadap misterius, dan indikator status).
 6. **GStreamer (`gst`)**
    - **Peran:** Pengukuran jeda dan durasi segmen bicara pada file audio VO.
    - **Cara Penggunaan:** Digunakan melalui *command line* untuk mendeteksi segmen bicara aktif (*RMS pause detection*) pada `vo_scene1.mp3` s.d. `vo_scene6.mp3`, sehingga pergantian *caption* dan *cue* animasi (seperti ketikan pesan, kunci mengorbit, penyadapan, dan dekripsi) tepat mengikuti ritme suara narator.
@@ -81,13 +81,13 @@ Dokumentasi ini merangkum keseluruhan alur produksi video animasi edukasi **Graf
 2. Mendefinisikan aturan *safe zone* layar `1920 × 1080 px` di `documentation/01_naskah_storyboard_aset.md` (header atas, area aksi utama `x: 100–1820, y: 130–860`, area *subtitle* bersih di bagian bawah, dan margin aman bawah) serta dokumentasi Word (`documentation/Perencanaan_Proyek_Behind_the_Message_REVISI.docx`).
 
 ### Tahap 3 — Produksi Audio *Voice-Over* (*Audio-First*) & Analisis Segmen Bicara
-1. Menerapkan prinsip **Audio-First**: rekaman narasi final dibuat menggunakan **ElevenLabs** (`voice_over_full_v2.mp3` / `voice_over_full.mp3`, total narasi `126.75 detik`), lalu dipotong bersih tanpa *re-encode* menjadi 6 berkas (`vo_scene1.mp3` – `vo_scene6.mp3`).
+1. Menerapkan prinsip **Audio-First**: rekaman narasi final dibuat menggunakan **ElevenLabs** (`voice_over_full_v2.mp3`, total narasi `126.75 detik`), lalu dipotong bersih tanpa *re-encode* menjadi 6 berkas (`vo_scene1.mp3` – `vo_scene6.mp3`).
 2. Menganalisis timestamp bicara dan jeda pada keenam MP3 tersebut menggunakan **GStreamer** untuk menentukan titik masuk teks *caption* dan animasi di setiap scene.
 
 ### Tahap 4 — Pembuatan Karakter Host, Rigging 2D, & Aset Pendukung
 1. Merancang karakter Host bergaya *flat-vector* 2D berhoodie biru, lalu memecahnya menjadi 4 bagian anatomis terpisah (`host-body.png`, `host-head.png`, `host-arm-left.png` dengan smartwatch, `host-arm-right.png` 5 jari simetris) beserta 7 *sprite* wajah (`eyes-open`, `eyes-blink`, `eyes-happy`, dan 4 bentuk mulut *lip-sync*).
 2. Menyusun `assets/characters/host-rig.json` untuk menyimpan titik pivot sambungan tubuh dan koordinat wajah.
-3. Membuat 3 latar *widescreen* (`bg-cafe.png`, `bg-network.png`, `bg-network-danger.png`), 18 file ikon PNG transparan di `assets/icons/` (termasuk avatar Tuan Krabs, SpongeBob, & sosok penyadap misterius), serta BGM *ambient-tech* + 11 SFX, lalu menyinkronkan daftarnya ke `README.md`.
+3. Membuat 3 latar *widescreen* (`bg-cafe.png`, `bg-network.png`, `bg-network-danger.png`), 16 file ikon PNG transparan di `assets/icons/` (termasuk avatar Tuan Krabs, SpongeBob, & sosok penyadap misterius), serta BGM *ambient-tech* + 11 SFX, lalu menyinkronkan daftarnya ke `README.md`.
 
 ### Tahap 5 — Setup Pipeline Animasi dengan Remotion
 *(Catatan: Pada perencanaan awal sempat direncanakan memakai HTML5 Canvas + CapCut secara terpisah, namun pada tahap implementasi seluruh animasi, transisi, audio, lip-sync, dan caption dibangun langsung secara terintegrasi menggunakan **Remotion** di folder `video/`).*
@@ -153,7 +153,7 @@ npx remotion render BehindTheMessage ../output/BehindTheMessage.mp4
 
 Bagian ini merangkum struktur siap pakai untuk **10 slide presentasi PowerPoint (PPT)** sesuai ketentuan mata kuliah Komputer Grafis (Bu Miftah): desain rapi, bahasa Indonesia baku buatan sendiri (bukan *copy-paste* mentahan AI), transparansi *prompting* & koreksi hasil AI, logo **Polmed & PMAT**, bukti unggahan YouTube/TikTok, dan pemutaran singkat animasi di akhir.
 
-> **Panduan Screenshot Siap Pakai:** Daftar lengkap 27 tangkapan layar yang sudah diberi label prioritas (`1_UTAMA_`, `2_OPSIONAL_`, `3_ARSIP_`) serta catatan kolaborasi *share screen* Discord tersedia di [`03_panduan_screenshot_ppt.md`](03_panduan_screenshot_ppt.md) dan folder [`../Screenshot/`](../Screenshot).
+> **Panduan Screenshot Siap Pakai:** Daftar lengkap 11 tangkapan layar yang sudah diberi label prioritas (`1_UTAMA_` dan `2_OPSIONAL_`) serta catatan kolaborasi *share screen* Discord tersedia di [`03_panduan_screenshot_ppt.md`](03_panduan_screenshot_ppt.md) dan folder [`../Screenshot/`](../Screenshot).
 
 ### Slide 1 — Slide Pembuka
 * **Judul Animasi:** *Behind the Message: Rahasia di Balik Layar Chat*
@@ -179,13 +179,13 @@ Bagian ini merangkum struktur siap pakai untuk **10 slide presentasi PowerPoint 
 |---|---|---|
 | **Samuel Halasson Lumbantoruan** | Story, Riset, & Scene 1–2 | • Merumuskan alur cerita serta memverifikasi akurasi konsep & istilah *End-to-End Encryption (E2EE)*.<br>• Finalisasi naskah dan pengawasan rekaman *voice-over* (`vo_scene1.mp3` – `vo_scene6.mp3`).<br>• Mengimplementasikan `Scene1Hook.tsx` (kafe & *zoom-out* peta jaringan) dan `Scene2Plaintext.tsx` (simulasi *Plaintext* disadap). |
 | **Brian Decon Christoffel Silaban** | Lead Remotion Engine & Scene 3–4 | • Membangun struktur komposisi & *timeline* Remotion (`Root.tsx`, `BehindTheMessage.tsx`).<br>• Merancang komponen animasi & *rigging* 2D Host (`HostCharacter.tsx`, `NetworkPath.tsx`, `PhoneMockup.tsx`, `LaptopHacker.tsx`).<br>• Mengimplementasikan `Scene3Encrypt.tsx` (orbit kunci & *text scrambling*) dan `Scene4Transmit.tsx` (transmisi aman melewati penyadap & server), serta mengeksekusi render MP4 final (`output/BehindTheMessage.mp4`). |
-| **Leo Sahputra Perangin-angin** | Aset Visual, Caption, & Scene 5–6 | • Menyiapkan paket aset visual: karakter Host + 7 *sprite* ekspresi wajah, 3 latar belakang `1920 × 1080`, dan 18 file ikon PNG transparan.<br>• Mengimplementasikan `Scene5Decrypt.tsx` (*reverse scrambling* & buka gembok) dan `Scene6Outro.tsx` (rangkuman 4 langkah, perisai, & kredit tim).<br>• Menyelaraskan audio (VO/BGM/SFX) serta *caption* transparan 1 baris (`CleanCaptions.tsx`). |
+| **Leo Sahputra Perangin-angin** | Aset Visual, Caption, & Scene 5–6 | • Menyiapkan paket aset visual: karakter Host + 7 *sprite* ekspresi wajah, 3 latar belakang `1920 × 1080`, dan 16 file ikon PNG transparan.<br>• Mengimplementasikan `Scene5Decrypt.tsx` (*reverse scrambling* & buka gembok) dan `Scene6Outro.tsx` (rangkuman 4 langkah, perisai, & kredit tim).<br>• Menyelaraskan audio (VO/BGM/SFX) serta *caption* transparan 1 baris (`CleanCaptions.tsx`). |
 
 ---
 
 ### Slide 4 — Konsep Karakter, Aset 2D, & Alur 6 Scene
 * **Karakter Host (*Rigging* 2D):** 4 layer tubuh terpisah (`host-body`, `host-head`, `host-arm-left`, `host-arm-right`) + `host-rig.json` + 7 *sprite* wajah untuk kedipan mata dan *lip-sync* otomatis.
-* **Properti & Analogi:** Perangkat **Tuan Krabs** (pengirim), **Laptop Merah & Penyadap Misterius**, **Server**, dan perangkat **SpongeBob** (penerima) dengan pesan rahasia resep Krabby Patty.
+* **Properti & Analogi:** Perangkat **Tuan Krabs** (pengirim), **Laptop Merah & Penyadap Misterius**, **Server**, dan perangkat **SpongeBob** (penerima) dengan pesan rahasia resep Krabby Patty (`16` ikon PNG transparan).
 * **Alur Ringkas 6 Scene (`2 menit 17 detik` / `8220 frame` @ `60 fps`):** `1. Hook Kafe & Jaringan` → `2. Plaintext Disadap` → `3. Enkripsi & Kapsul` → `4. Transmisi Aman & Server Tanpa Kunci` → `5. Dekripsi di Penerima` → `6. Rangkuman & Pesan Keamanan`.
 
 ---
@@ -196,7 +196,7 @@ Bagian ini merangkum struktur siap pakai untuk **10 slide presentasi PowerPoint 
 flowchart TD
     A["1. Perumusan Konsep & Tema E2EE"] --> B["2. Penulisan Naskah, Storyboard, & Safe Zone 16:9"]
     B --> C["3. Produksi Audio VO (ElevenLabs) & Cek Segmen (GStreamer)"]
-    C --> D["4. Pembangunan Karakter Host, Rigging 2D, 18 Ikon, & 3 Latar"]
+    C --> D["4. Pembangunan Karakter Host, Rigging 2D, 16 Ikon, & 3 Latar"]
     D --> E["5. Implementasi 6 Scene, BGM/SFX, Lip-Sync, & CleanCaptions di Remotion"]
     E --> F["6. Preview Remotion Studio, Koreksi Bug/Pacing, & npm run lint"]
     F --> G["7. Render Final MP4 1080p60 (output/BehindTheMessage.mp4)"]

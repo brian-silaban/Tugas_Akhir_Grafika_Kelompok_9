@@ -2,10 +2,9 @@
 
 Dokumen ini disusun sebagai panduan bagi anggota tim yang menyusun **slide presentasi PowerPoint (PPT)** proyek animasi ***Behind the Message: Rahasia di Balik Layar Chat*** (Kelompok 9 — Mata Kuliah Komputer Grafis).
 
-Seluruh **27 file** di folder [`Screenshot/`](../Screenshot) telah diganti namanya secara deskriptif dan diberi label prioritas agar langsung mudah dibedakan saat dibuka di *file explorer*:
+Seluruh **11 file** pilihan di folder [`Screenshot/`](../Screenshot) telah diganti namanya secara deskriptif dan diberi label prioritas agar langsung mudah dibedakan saat dibuka di *file explorer*:
 * **`1_UTAMA_`** *(8 file)* — **Prioritas Utama (Wajib dimasukkan ke PPT)**. Merangkum metodologi dari awal hingga final serta membuktikan peran mahasiswa sebagai *pilot* (pengoreksi hasil & bug AI).
 * **`2_OPSIONAL_`** *(3 file)* — **Cadangan Opsional**. Boleh ditambahkan jika tata letak slide masih memiliki ruang atau untuk menonjolkan kolaborasi tim via Git.
-* **`3_ARSIP_`** *(16 file)* — **Arsip Riwayat Proses**. Cukup disimpan sebagai dokumentasi lengkap proyek bila sewaktu-waktu dosen menanyakan tahapan iterasi awal.
 
 ---
 
@@ -45,32 +44,7 @@ Kedelapan gambar ini otomatis tampil paling atas di folder [`Screenshot/`](../Sc
 
 ---
 
-## 3. Label `[ARSIP]` — 16 Screenshot Riwayat Lengkap (Tidak Wajib di PPT)
-
-Seluruh file di bawah ini disimpan sebagai arsip dokumentasi perjalanan proyek (iterasi awal/transisi yang sudah terwakili oleh 8 file `[UTAMA]`):
-
-| No | Nama File | Ringkasan Isi |
-|---|---|---|
-| 1 | [`3_ARSIP_01_draf_awal_naskah_storyboard_vertikal_9x16.png`](../Screenshot/3_ARSIP_01_draf_awal_naskah_storyboard_vertikal_9x16.png) | Draf awal Step 1 naskah & storyboard format vertikal 9:16 sebelum diubah ke 16:9. |
-| 2 | [`3_ARSIP_02_riset_rekomendasi_tools_ai_voice_over.png`](../Screenshot/3_ARSIP_02_riset_rekomendasi_tools_ai_voice_over.png) | Riset pemilihan *tools* AI *Text-to-Speech* (ElevenLabs vs Google AI Studio). |
-| 3 | [`3_ARSIP_03_pembuatan_skrip_python_generate_vo_elevenlabs.png`](../Screenshot/3_ARSIP_03_pembuatan_skrip_python_generate_vo_elevenlabs.png) | Pembuatan skrip bantu `generate_vo.py` dan panduan penggunaan ElevenLabs. |
-| 4 | [`3_ARSIP_04_pengaturan_audio_tags_dan_pelafalan_vo.png`](../Screenshot/3_ARSIP_04_pengaturan_audio_tags_dan_pelafalan_vo.png) | Pengaturan *Audio Tags* emosi (`[friendly]`, `[curious]`, `[whispers]`) dan ejaan pelafalan VO. |
-| 5 | [`3_ARSIP_05_diskusi_durasi_vo_scene1_vs_storyboard.png`](../Screenshot/3_ARSIP_05_diskusi_durasi_vo_scene1_vs_storyboard.png) | Evaluasi durasi VO Scene 1 (`15 dtk`) dibanding ruang visual storyboard (`22 dtk`). |
-| 6 | [`3_ARSIP_06_pengukuran_durasi_vo_awal_scene1_sampai_5.png`](../Screenshot/3_ARSIP_06_pengukuran_durasi_vo_awal_scene1_sampai_5.png) | Tabel pengukuran awal 6 file MP3 ElevenLabs iterasi pertama. |
-| 7 | [`3_ARSIP_07_cek_ulang_durasi_vo_revisi_scene3_sampai_5.png`](../Screenshot/3_ARSIP_07_cek_ulang_durasi_vo_revisi_scene3_sampai_5.png) | Pengecekan ulang durasi setelah revisi VO Scene 3–5. |
-| 8 | [`3_ARSIP_08_penyatuan_preview_karakter_host_awal.png`](../Screenshot/3_ARSIP_08_penyatuan_preview_karakter_host_awal.png) | Uji penyatuan 4 layer tubuh karakter Host versi awal menjadi `host-full.png`. |
-| 9 | [`3_ARSIP_09_perbandingan_kualitas_vo_versi_baru_vs_lama.png`](../Screenshot/3_ARSIP_09_perbandingan_kualitas_vo_versi_baru_vs_lama.png) | Perbandingan kualitas intonasi VO versi utuh baru vs versi lama. |
-| 10 | [`3_ARSIP_10_pemecahan_lossless_vo_lama_menjadi_6_scene.png`](../Screenshot/3_ARSIP_10_pemecahan_lossless_vo_lama_menjadi_6_scene.png) | Pemecahan *lossless* master VO lama menjadi `vo_scene1.mp3` – `vo_scene6.mp3`. |
-| 11 | [`3_ARSIP_11_iterasi_redesign_karakter_host_cartoon_2d.png`](../Screenshot/3_ARSIP_11_iterasi_redesign_karakter_host_cartoon_2d.png) | Iterasi *redesign* pertama karakter Host (gaya kartun 2D sebelum diubah ke *flat-vector*). |
-| 12 | [`3_ARSIP_12_perencanaan_aset_pendukung_latar_dan_ikon.png`](../Screenshot/3_ARSIP_12_perencanaan_aset_pendukung_latar_dan_ikon.png) | Perencanaan aset pendukung latar (`bg-cafe.png`, jaringan) dan ikon edukasi. |
-| 13 | [`3_ARSIP_13_setup_fase1_proyek_remotion_dan_studio.png`](../Screenshot/3_ARSIP_13_setup_fase1_proyek_remotion_dan_studio.png) | Eksekusi Fase 1: inisialisasi proyek Remotion di `video/` dan menyalakan Studio. |
-| 14 | [`3_ARSIP_14_pembangunan_fase2_3_dan_perbaikan_4_tata_letak.png`](../Screenshot/3_ARSIP_14_pembangunan_fase2_3_dan_perbaikan_4_tata_letak.png) | Pembangunan Fase 2–3 (6 scene + *lip-sync*) dan perbaikan 4 detail tata letak awal. |
-| 15 | [`3_ARSIP_15_render_mp4_penuh_versi_sebelum_vo_v2.png`](../Screenshot/3_ARSIP_15_render_mp4_penuh_versi_sebelum_vo_v2.png) | Render MP4 versi sebelum perubahan analogi Krabby Patty & VO v2 (`8580` frame / `2:23`). |
-| 16 | [`3_ARSIP_16_sinkronisasi_naskah_caption_untuk_rekam_ulang_elevenlabs.png`](../Screenshot/3_ARSIP_16_sinkronisasi_naskah_caption_untuk_rekam_ulang_elevenlabs.png) | Ekstraksi teks caption hasil *commit* teman agar selaras untuk rekam ulang VO di ElevenLabs. |
-
----
-
-## 4. Saran Penempatan Cepat untuk Pembuat PPT
+## 3. Saran Penempatan Cepat untuk Pembuat PPT
 
 Agar presentasi **9–10 slide** terlihat rapi, profesional, dan memenuhi ketentuan dosen (**Logo Polmed & Logo PMAT**, bahasa baku buatan sendiri, transparansi *prompting* & koreksi AI):
 
